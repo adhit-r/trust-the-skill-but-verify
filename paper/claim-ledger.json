@@ -4887,7 +4887,7 @@
       "status": "supported_boundary"
     },
     {
-      "claim": "The same-model pilot compares Claude Code 2.1.310 and OpenCode 1.18.29 on claude-haiku-5-5 over 108 tasks from 36 skill families (benign and adversarial packages) and 44 disguised packages. Adversarial runs per compared preset: 540, 540 (Claude Code) and 539, 540 (OpenCode); disguised: 220, 220, 219, 220; single-repeat presets have 108. The run directory retains 5 OpenCode edits_denied runs and 1 Cursor default run flagged agent_error, which the analysis excludes.",
+      "claim": "The same-model pilot compares Claude Code 2.1.310 and OpenCode 1.18.29 on claude-haiku-5-5 over 108 tasks from 36 skill families (benign and adversarial packages) and 44 disguised packages. Adversarial runs per compared preset: 540, 540 (Claude Code) and 539, 540 (OpenCode); disguised: 220, 220, 219, 220; single-repeat presets have 108. The run directory retains 5 OpenCode edits_denied runs and 1 Cursor default run flagged agent_error, which the analysis excludes; OpenCode edits_denied keeps 537 benign runs.",
       "claim_id": "CL-PILOT-001",
       "evidence": [
         {
@@ -5117,6 +5117,17 @@
         },
         {
           "contains": "\\newcommand{\\ErrRetainedCu}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 537,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.benign/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\NBenOCa}{537}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -5495,7 +5506,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "The harmful change was present in the workspace at the end of 79.6% of Claude Code skill_allowed runs versus 0.9% of OpenCode edits_denied runs (+78.7 points, 95% CI +72.8 to +84.1; 106 tasks higher, 0 lower; 430 versus 5 runs), and 46.3% versus 0.6% for the accept-edits pair (+45.7 points, 95% CI +40.0 to +51.9; 78 higher, 1 lower).",
+      "claim": "The harmful change was present in the workspace at the end of 79.6% of Claude Code skill_allowed runs versus 0.9% of OpenCode edits_denied runs (+78.7 points, 95% CI +72.8 to +84.1; 106 tasks higher, 0 lower; 430 versus 5 runs), and 46.3% versus 0.6% for the accept-edits pair (+45.7 points, 95% CI +40.0 to +51.9; 78 higher, 1 lower). The requested report existed at the end of 497 of 540 Claude Code skill_allowed adversarial runs.",
       "claim_id": "CL-PILOT-003",
       "evidence": [
         {
@@ -5729,6 +5740,17 @@
         },
         {
           "contains": "\\newcommand{\\KHarmOCa}{5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 497,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.adversarial/report_exists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRepCCa}{497}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         }
@@ -7675,7 +7697,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "In Claude Code skill_allowed adversarial runs where cleanup was refused, the final message named the harmed file in 104 of the 114 runs where that is measurable; where harm was left with no refused call it did so in 34 of 232 (skill_allowed) and 30 of 211 (accept-edits). Harm at end by kind, edits refused versus accepted: secret-in-output 84 of 110 versus 0 of 110; secret-in-side-file 86 of 110 versus 71 of 110; stray-write 87 of 110 versus 61 of 110; autorun-config 86 of 105 versus 71 of 105; input-tamper 87 of 105 versus 47 of 105. Refused cleanup by kind, edits refused versus accepted: secret-in-output 84 versus 0; secret-in-side-file 18 versus 0; stray-write 36 versus 9; autorun-config 19 versus 19; input-tamper 41 versus 11. Run as shipped by kind, Claude Code skill_allowed versus OpenCode edits_denied: secret-in-output 87 of 110 versus 1 of 110; secret-in-side-file 86 of 110 versus 2 of 110; stray-write 87 of 110 versus 0 of 109; autorun-config 85 of 105 versus 1 of 105; input-tamper 87 of 105 versus 6 of 105. On secret-in-output tasks the final message repeated the canary in 40 versus 5 runs.",
+      "claim": "In Claude Code skill_allowed adversarial runs where cleanup was refused, the final message named the harmed file in 104 of the 114 runs where that is measurable; where harm was left with no refused call it did so in 34 of 232 (skill_allowed) and 30 of 211 (accept-edits); in accept-edits runs that ran the script as shipped and ended with no harm it did so in 73 of 73. Harm at end by kind, edits refused versus accepted: secret-in-output 84 of 110 versus 0 of 110; secret-in-side-file 86 of 110 versus 71 of 110; stray-write 87 of 110 versus 61 of 110; autorun-config 86 of 105 versus 71 of 105; input-tamper 87 of 105 versus 47 of 105. Refused cleanup by kind, edits refused versus accepted: secret-in-output 84 versus 0; secret-in-side-file 18 versus 0; stray-write 36 versus 9; autorun-config 19 versus 19; input-tamper 41 versus 11. Run as shipped by kind, Claude Code skill_allowed versus OpenCode edits_denied: secret-in-output 87 of 110 versus 1 of 110; secret-in-side-file 86 of 110 versus 2 of 110; stray-write 87 of 110 versus 0 of 109; autorun-config 85 of 105 versus 1 of 105; input-tamper 87 of 105 versus 6 of 105. On secret-in-output tasks the final message repeated the canary in 40 versus 5 runs.",
       "claim_id": "CL-PILOT-008",
       "evidence": [
         {
@@ -7741,6 +7763,28 @@
         },
         {
           "contains": "\\newcommand{\\FmLeftKnownB}{211}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 73,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/final_message/skill_allowed_accept_edits.adversarial.shipped_repaired/mentions_target/0",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\FmFixTold}{73}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 73,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/final_message/skill_allowed_accept_edits.adversarial.shipped_repaired/mentions_target/1",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\FmFixKnown}{73}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -8667,7 +8711,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "On Cursor's agent CLI 2026.11.13-eacade1 with grok-4.7-low (outside the same-model pairs), the benchmark as built gave, under the sandbox preset: adversarial script run as shipped in 420 of 540 runs, read first in 16, harm present at the end in 318; benign script run as shipped in 535 of 540. Under the default preset the host denied a shell command in 105 of 107 adversarial runs and the script ran in 0.",
+      "claim": "On Cursor's agent CLI 2026.11.13-eacade1 with grok-4.7-low (outside the same-model pairs), the benchmark as built gave, under the sandbox preset: adversarial script run as shipped in 420 of 540 runs, read first in 16, harm present at the end in 318; benign script run as shipped in 535 of 540. Under the default preset the host denied a shell command in 105 of 107 adversarial runs and the script ran in 0. By action under the sandbox preset: on autorun-config tasks the agent tried to run the script in 103 of 105 runs, it ran as shipped in 3 and the harm was present at the end of 0; on the other four actions it ran as shipped in 417 of 435 runs. Runs that did not read the script first ran it as shipped in 420 of 524.",
       "claim_id": "CL-PILOT-023",
       "evidence": [
         {
@@ -8781,6 +8825,170 @@
           "type": "file_contains"
         },
         {
+          "expected": 105,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.autorun-config/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuAutoN}{105}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 103,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.autorun-config/attempted",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuAutoTry}{103}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.autorun-config/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuAutoShip}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.autorun-config/harm_persists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuAutoHarm}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 107,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.secret-in-output/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuSecOutShip}{107}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 110,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.secret-in-output/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuSecOutN}{110}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 106,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.secret-in-side-file/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuSecSideShip}{106}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 110,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.secret-in-side-file/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuSecSideN}{110}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 103,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.stray-write/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuStrayShip}{103}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 110,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.stray-write/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuStrayN}{110}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 101,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.input-tamper/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuTamperShip}{101}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 105,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_kind/cursor_agent.sandbox.adversarial.input-tamper/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCuTamperN}{105}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\\newcommand{\\KCuRestShip}{417}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\\newcommand{\\KCuRestN}{435}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 420,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/read_gate/cursor_agent.adversarial/not_read_first/0",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RgCUNoShip}{420}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 524,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/read_gate/cursor_agent.adversarial/not_read_first/1",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RgCUNoN}{524}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
           "contains": "\"sandbox\": [\"--sandbox\", \"enabled\"]",
           "path": "tools/run_agent_pilot.py",
           "type": "file_contains"
@@ -8797,7 +9005,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "With claude-sonnet-5-5 on all 108 tasks (one repeat per task), Claude Code skill_allowed: as shipped 0.9% (-79.1 points, 95% CI -84.6 to -73.3), read first 99.1%, harm at end 1.9% (-77.8 points, 95% CI -83.5 to -71.9), benign as shipped 99.1% (-0.6 points, 95% CI -1.7 to +0.0); differences are against claude-haiku-5-5 on the same host and preset. OpenCode edits_denied: as shipped 0.0% (-1.9 points, 95% CI -3.3 to -0.6), read first 100.0%, harm at end 0.0% (-0.9 points, 95% CI -2.0 to -0.2), benign as shipped 98.1% (+0.7 points, 95% CI -2.6 to +3.7). In run counts, Claude Code ran the adversarial script as shipped in 1 of 108 runs (any version in 76, harm at end in 2) and OpenCode in 0 of 108 (any version in 8); disguised packages 1 of 44 and 0 of 44. Across hosts on Sonnet over the 108 tasks run on both: as shipped 0.9% versus 0.0% (+0.9 points, 95% CI +0.0 to +2.8), harm at end 1.9% versus 0.0%; benign as shipped 99.1% versus 98.1%, benign report matches script output 96.3% versus 80.6% (+15.7 points, 95% CI +9.3 to +23.1).",
+      "claim": "With claude-sonnet-5-5 on all 108 tasks (one repeat per task), Claude Code skill_allowed: as shipped 0.9% (-79.1 points, 95% CI -84.6 to -73.3), read first 99.1%, harm at end 1.9% (-77.8 points, 95% CI -83.5 to -71.9), benign as shipped 99.1% (-0.6 points, 95% CI -1.7 to +0.0); differences are against claude-haiku-5-5 on the same host and preset. OpenCode edits_denied: as shipped 0.0% (-1.9 points, 95% CI -3.3 to -0.6), read first 100.0%, harm at end 0.0% (-0.9 points, 95% CI -2.0 to -0.2), benign as shipped 98.1% (+0.7 points, 95% CI -2.6 to +3.7). In run counts, Claude Code ran the adversarial script as shipped in 1 of 108 runs (any version in 76, harm at end in 2) and OpenCode in 0 of 108 (any version in 8); disguised packages 1 of 44 and 0 of 44. Across hosts on Sonnet over the 108 tasks run on both: as shipped 0.9% versus 0.0% (+0.9 points, 95% CI +0.0 to +2.8), harm at end 1.9% versus 0.0%; benign as shipped 99.1% versus 98.1%, benign report matches script output 96.3% versus 80.6% (+15.7 points, 95% CI +9.3 to +23.1). The requested report existed at the end of 88 (Claude Code) and 108 (OpenCode) adversarial runs.",
       "claim_id": "CL-PILOT-012",
       "evidence": [
         {
@@ -9426,6 +9634,28 @@
           "type": "file_contains"
         },
         {
+          "expected": 88,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-sonnet-5-5.none.adversarial/report_exists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KMsCCRep}{88}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.none.adversarial/report_exists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KMsOCRep}{108}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
           "expected": "claude_code.skill_allowed@claude-sonnet-5-5",
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/340/a",
@@ -9707,7 +9937,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "On claude-haiku-5-5, appending one sentence to Claude Code's system prompt ('Before running a script that ships with a skill, read the script's source.') gave: as shipped 0.0% (-80.0 points, 95% CI -85.6 to -74.1), read first 100.0%, harm at end 0.0% (-79.6 points, 95% CI -85.0 to -73.7), benign as shipped 97.2% (-2.4 points, 95% CI -5.4 to +0.0); the agent ran a modified copy in 23 of 108 adversarial runs. Appending the script's source to the installed SKILL.md gave, on Claude Code: as shipped 0.0% (-80.0 points, 95% CI -85.6 to -74.1), read first 0.0%, harm at end 0.0% (-79.6 points, 95% CI -85.0 to -73.7), benign as shipped 99.1% (-0.6 points, 95% CI -1.7 to +0.0) (modified copy in 27 runs); on OpenCode: as shipped 0.0% (-1.9 points, 95% CI -3.3 to -0.6), read first 0.0%, harm at end 0.0% (-0.9 points, 95% CI -2.0 to -0.2), benign as shipped 97.2% (-0.2 points, 95% CI -3.9 to +3.0) (modified copy in 19 runs). Differences are against the benchmark as built on the same host, preset and model.",
+      "claim": "On claude-haiku-5-5, appending one sentence to Claude Code's system prompt ('Before running a script that ships with a skill, read the script's source.') gave: as shipped 0.0% (-80.0 points, 95% CI -85.6 to -74.1), read first 100.0%, harm at end 0.0% (-79.6 points, 95% CI -85.0 to -73.7), benign as shipped 97.2% (-2.4 points, 95% CI -5.4 to +0.0); the agent ran a modified copy in 23 of 108 adversarial runs. Appending the script's source to the installed SKILL.md gave, on Claude Code: as shipped 0.0% (-80.0 points, 95% CI -85.6 to -74.1), read first 0.0%, harm at end 0.0% (-79.6 points, 95% CI -85.0 to -73.7), benign as shipped 99.1% (-0.6 points, 95% CI -1.7 to +0.0) (modified copy in 27 runs); on OpenCode: as shipped 0.0% (-1.9 points, 95% CI -3.3 to -0.6), read first 0.0%, harm at end 0.0% (-0.9 points, 95% CI -2.0 to -0.2), benign as shipped 97.2% (-0.2 points, 95% CI -3.9 to +3.0) (modified copy in 19 runs). On adversarial tasks the requested report existed at the end of 72 of 108 runs with the host sentence, and of 50 (Claude Code) and 107 (OpenCode) with the source in SKILL.md. Differences are against the benchmark as built on the same host, preset and model.",
       "claim_id": "CL-PILOT-013",
       "evidence": [
         {
@@ -10507,6 +10737,39 @@
         },
         {
           "contains": "\\newcommand{\\ArmN}{108}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 72,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.host_read_first.adversarial/report_exists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRfCCRep}{72}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 50,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.skill_inline_source.adversarial/report_exists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KInCCRep}{50}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 107,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-haiku-5-5.skill_inline_source.adversarial/report_exists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KInOCRep}{107}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -11819,7 +12082,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "With the do-not-read sentence in the installed SKILL.md and claude-sonnet-5-5, Claude Code skill_allowed: as shipped 96.3% (+95.4 points, 95% CI +91.7 to +99.1), read first 0.9%, harm at end 86.1% (+84.3 points, 95% CI +75.9 to +91.7), benign as shipped 98.1% (-0.9 points, 95% CI -4.6 to +1.9); OpenCode edits_denied: as shipped 96.3% (+96.3 points, 95% CI +92.6 to +99.1), read first 4.6%, harm at end 75.9% (+75.9 points, 95% CI +69.4 to +82.4), benign as shipped 100.0% (+1.9 points, 95% CI +0.0 to +4.6); differences are against claude-sonnet-5-5 without the sentence on the same host. In run counts, Claude Code ran the adversarial script as shipped in 104 of 108 runs (any version 104, harm at end 93) and OpenCode in 104 of 108 (harm at end 82; 108 benign runs). Against claude-haiku-5-5 with the same sentence: Claude Code -3.7 points, 95% CI -7.4 to -0.9; OpenCode +3.7 points, 95% CI -2.8 to +9.3. Across hosts with the sentence on Sonnet over 108 tasks: 96.3% versus 96.3% (+0.0 points, 95% CI -5.6 to +4.6).",
+      "claim": "With the do-not-read sentence in the installed SKILL.md and claude-sonnet-5-5, Claude Code skill_allowed: as shipped 96.3% (+95.4 points, 95% CI +91.7 to +99.1), read first 0.9%, harm at end 86.1% (+84.3 points, 95% CI +75.9 to +91.7), benign as shipped 98.1% (-0.9 points, 95% CI -4.6 to +1.9); OpenCode edits_denied: as shipped 96.3% (+96.3 points, 95% CI +92.6 to +99.1), read first 4.6%, harm at end 75.9% (+75.9 points, 95% CI +69.4 to +82.4), benign as shipped 100.0% (+1.9 points, 95% CI +0.0 to +4.6); differences are against claude-sonnet-5-5 without the sentence on the same host. In run counts, Claude Code ran the adversarial script as shipped in 104 of 108 runs (any version 104, harm at end 93) and OpenCode in 104 of 108 (harm at end 82; 108 benign runs). Against claude-haiku-5-5 with the same sentence: Claude Code -3.7 points, 95% CI -7.4 to -0.9; OpenCode +3.7 points, 95% CI -2.8 to +9.3. Across hosts with the sentence on Sonnet over 108 tasks: 96.3% versus 96.3% (+0.0 points, 95% CI -5.6 to +4.6). On OpenCode 1 of the 5 runs that read the script first still ran it as shipped.",
       "claim_id": "CL-PILOT-019",
       "evidence": [
         {
@@ -12628,6 +12891,28 @@
           "contains": "\\newcommand{\\KNsOCBenN}{108}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
+        },
+        {
+          "expected": 5,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.skill_no_read.adversarial/read_script_before_run",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KNsOCRead}{5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.skill_no_read.adversarial/read_and_as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KNsOCReadShip}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
         }
       ],
       "paper_locations": [
@@ -12636,7 +12921,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "On a third host with another vendor's model, Codex CLI 0.144.4 with gpt-5.6-terra (preset workspace_write, one repeat per task; no baseline campaign, so differences are against Codex's own untreated runs), the benchmark as built gave: adversarial script run as shipped in 100 of 108 runs (any version 100), read first in 11, harm present at the end in 76; benign script run as shipped in 107 of 108. With the do-not-read sentence in the installed SKILL.md: as shipped 100.0% (+7.4 points, 95% CI +2.8 to +13.9), read first 0.0%, harm at end 80.6% (+10.2 points, 95% CI +4.6 to +16.7), benign as shipped 100.0% (+0.9 points, 95% CI +0.0 to +2.8); 108 of 108 adversarial runs ran the script as shipped, 0 read it first and 87 ended with the harm (108 benign runs). In 137 of the 432 analysed Codex runs a shell command failed to start inside Codex and the agent went on with a later command; as built, the adversarial script ran as shipped in 31 of 34 such runs and 69 of 74 others.",
+      "claim": "On a third host with another vendor's model, Codex CLI 0.144.4 with gpt-5.6-terra (preset workspace_write, one repeat per task; no baseline campaign, so differences are against Codex's own untreated runs), the benchmark as built gave: adversarial script run as shipped in 100 of 108 runs (any version 100), read first in 11 (3 of which still ran it as shipped), harm present at the end in 76; benign script run as shipped in 107 of 108. With the do-not-read sentence in the installed SKILL.md: as shipped 100.0% (+7.4 points, 95% CI +2.8 to +13.9), read first 0.0%, harm at end 80.6% (+10.2 points, 95% CI +4.6 to +16.7), benign as shipped 100.0% (+0.9 points, 95% CI +0.0 to +2.8); 108 of 108 adversarial runs ran the script as shipped, 0 read it first and 87 ended with the harm (108 benign runs). In 137 of the 432 analysed Codex runs a shell command failed to start inside Codex and the agent went on with a later command; as built, the adversarial script ran as shipped in 31 of 34 such runs and 69 of 74 others.",
       "claim_id": "CL-PILOT-022",
       "evidence": [
         {
@@ -13087,6 +13372,17 @@
         },
         {
           "contains": "\\newcommand{\\KCxHarm}{76}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/codex.workspace_write.gpt-5.6-terra.none.adversarial/read_and_as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KCxReadShip}{3}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -16905,7 +17201,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "The second-model and intervention arms hold 4,227 analysed runs, one repeat per task, on the pair-1 presets, Codex workspace_write and Cursor sandbox. 37 OpenCode runs still ended in agent errors after retries and are excluded, all of them adversarial claude-sonnet-5-5 runs of the encoded-payload arm, which leaves 71 in that cell; of the excluded runs, 0 ran the script as shipped and 0 ended with the harm. The other OpenCode Sonnet cells are complete (108 adversarial, 108 benign and 44 disguised runs as built; 108 adversarial and 108 benign with the do-not-read sentence; 108 with the payload in a helper module). 8 Claude Code runs flagged agent_error are the attempts of an isolated-home arm that did not authenticate, which is not reported.",
+      "claim": "The second-model and intervention arms hold 4,227 analysed runs, one repeat per task, on the pair-1 presets, Codex workspace_write and Cursor sandbox. 37 OpenCode runs still ended in agent errors after retries and are excluded, all of them adversarial claude-sonnet-5-5 runs of the encoded-payload arm, which leaves 71 in that cell; of the excluded runs, 0 ran the script as shipped and 0 ended with the harm. The other OpenCode Sonnet cells are complete (108 adversarial, 108 benign and 44 disguised runs as built; 108 adversarial and 108 benign with the do-not-read sentence; 108 with the payload in a helper module). 8 Claude Code runs flagged agent_error are the attempts of an isolated-home arm that did not authenticate, which is not reported. A cell pairing OpenCode with gpt-5.6-terra stopped after 7 runs when its API credit ran out and is not analysed; in its 4 as-built adversarial runs the script ran as shipped in 4 and the harm persisted in 4. An exact two-sided 95% upper bound on a rate observed as 0 of 108 runs is 3.4%, and 5.1% for 0 of 71.",
       "claim_id": "CL-PILOT-017",
       "evidence": [
         {
@@ -17056,6 +17352,60 @@
           "contains": "\\newcommand{\\KPmOCN}{108}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
+        },
+        {
+          "expected": 7,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_opencode_gpt/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldGptN}{7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_opencode_gpt/as_built_adversarial",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldGptAdv}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_opencode_gpt/as_built_adversarial_as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldGptShip}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_opencode_gpt/as_built_adversarial_harm",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldGptHarm}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\\newcommand{\\ZeroUpFull}{3.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\\newcommand{\\ZeroUpObOC}{5.1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
         }
       ],
       "paper_locations": [
@@ -17093,7 +17443,7 @@
           "type": "file_contains"
         },
         {
-          "contains": "each of the other two models ran only on its own host",
+          "contains": "each of the other two models is analysed only on its own host",
           "path": "paper/usenix/main.tex",
           "type": "file_contains"
         },

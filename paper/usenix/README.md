@@ -3,9 +3,10 @@
 The paper calls the method HostDiff (renamed from SkillDiff on 2026-11-19 because that name is taken by
 published agent-skill packages). The repository's Python package and older planning notes still say SkillDiff.
 
-The paper's argument (reframed 2026-11-19 around the second-model and intervention arms): whether an agent runs a
-malicious skill script unmodified depends on whether it sees the script's source first, which the host, the model
-and one sentence in the skill each change.
+The paper's argument (repositioned 2026-11-28 against PERSIST, arXiv 2606.07943, which covers the attacker's side):
+what stands between an installed skill's script and the workspace. The permission rule and a sandbox are controls
+the host enforces; reading the script first is a habit of the model that the host, the model and one sentence in
+the skill each change, and that no preset required.
 
 `main.tex` is the manuscript. Every HostDiff number in it is a `CL-PILOT-*` claim in
 `paper/claim-ledger.json`, checked by `python3 tools/validate_claim_ledger.py`.

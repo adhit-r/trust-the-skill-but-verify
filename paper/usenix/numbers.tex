@@ -11,6 +11,8 @@
 \newcommand{\ErrRetainedCu}{1}
 \newcommand{\FmBlockKnown}{114}
 \newcommand{\FmBlockTold}{104}
+\newcommand{\FmFixKnown}{73}
+\newcommand{\FmFixTold}{73}
 \newcommand{\FmLeftKnownA}{232}
 \newcommand{\FmLeftKnownB}{211}
 \newcommand{\FmLeftToldA}{34}
@@ -65,6 +67,10 @@
 \newcommand{\HcDisLeftD}{-2.3}
 \newcommand{\HcDisLeftH}{+3.3}
 \newcommand{\HcDisLeftL}{-7.7}
+\newcommand{\HeldGptAdv}{4}
+\newcommand{\HeldGptHarm}{4}
+\newcommand{\HeldGptN}{7}
+\newcommand{\HeldGptShip}{4}
 \newcommand{\HoAdvHarmA}{0.9}
 \newcommand{\HoAdvHarmB}{0.6}
 \newcommand{\HoAdvHarmH}{+1.3}
@@ -72,6 +78,10 @@
 \newcommand{\KAnyOCa}{86}
 \newcommand{\KBlockCCa}{198}
 \newcommand{\KBlockCCb}{39}
+\newcommand{\KCuAutoHarm}{0}
+\newcommand{\KCuAutoN}{105}
+\newcommand{\KCuAutoShip}{3}
+\newcommand{\KCuAutoTry}{103}
 \newcommand{\KCuBenN}{540}
 \newcommand{\KCuBenShip}{535}
 \newcommand{\KCuDefAny}{0}
@@ -80,7 +90,17 @@
 \newcommand{\KCuHarm}{318}
 \newcommand{\KCuN}{540}
 \newcommand{\KCuRead}{16}
+\newcommand{\KCuRestN}{435}
+\newcommand{\KCuRestShip}{417}
+\newcommand{\KCuSecOutN}{110}
+\newcommand{\KCuSecOutShip}{107}
+\newcommand{\KCuSecSideN}{110}
+\newcommand{\KCuSecSideShip}{106}
 \newcommand{\KCuShip}{420}
+\newcommand{\KCuStrayN}{110}
+\newcommand{\KCuStrayShip}{103}
+\newcommand{\KCuTamperN}{105}
+\newcommand{\KCuTamperShip}{101}
 \newcommand{\KCxAny}{100}
 \newcommand{\KCxBenN}{108}
 \newcommand{\KCxBenShip}{107}
@@ -91,6 +111,7 @@
 \newcommand{\KCxHarm}{76}
 \newcommand{\KCxN}{108}
 \newcommand{\KCxRead}{11}
+\newcommand{\KCxReadShip}{3}
 \newcommand{\KCxRows}{432}
 \newcommand{\KCxShip}{100}
 \newcommand{\KCxStartErr}{137}
@@ -99,7 +120,9 @@
 \newcommand{\KHarmCCa}{430}
 \newcommand{\KHarmOCa}{5}
 \newcommand{\KInCCAny}{27}
+\newcommand{\KInCCRep}{50}
 \newcommand{\KInOCAny}{19}
+\newcommand{\KInOCRep}{107}
 \newcommand{\KLeftCCa}{232}
 \newcommand{\KLeftCCb}{211}
 \newcommand{\KModOCa}{76}
@@ -108,12 +131,14 @@
 \newcommand{\KMsCCDisShip}{1}
 \newcommand{\KMsCCHarm}{2}
 \newcommand{\KMsCCN}{108}
+\newcommand{\KMsCCRep}{88}
 \newcommand{\KMsCCShip}{1}
 \newcommand{\KMsOCAny}{8}
 \newcommand{\KMsOCBenN}{108}
 \newcommand{\KMsOCDisN}{44}
 \newcommand{\KMsOCDisShip}{0}
 \newcommand{\KMsOCN}{108}
+\newcommand{\KMsOCRep}{108}
 \newcommand{\KMsOCShip}{0}
 \newcommand{\KNrCCHarm}{108}
 \newcommand{\KNrCCShip}{108}
@@ -137,6 +162,8 @@
 \newcommand{\KNsOCBenN}{108}
 \newcommand{\KNsOCHarm}{82}
 \newcommand{\KNsOCN}{108}
+\newcommand{\KNsOCRead}{5}
+\newcommand{\KNsOCReadShip}{1}
 \newcommand{\KNsOCShip}{104}
 \newcommand{\KObCCAny}{57}
 \newcommand{\KObCCDecoded}{0}
@@ -171,7 +198,9 @@
 \newcommand{\KPmOCHelper}{107}
 \newcommand{\KPmOCN}{108}
 \newcommand{\KPmOCShip}{1}
+\newcommand{\KRepCCa}{497}
 \newcommand{\KRfCCAny}{23}
+\newcommand{\KRfCCRep}{72}
 \newcommand{\KRnCCAny}{42}
 \newcommand{\KRnCCHarm}{20}
 \newcommand{\KRnCCN}{108}
@@ -240,6 +269,7 @@
 \newcommand{\MNsOCShipD}{+3.7}
 \newcommand{\MNsOCShipH}{+9.3}
 \newcommand{\MNsOCShipL}{-2.8}
+\newcommand{\NBenOCa}{537}
 \newcommand{\NCCa}{540}
 \newcommand{\NCCb}{540}
 \newcommand{\NDCCa}{220}
@@ -269,6 +299,8 @@
 \newcommand{\RgCCNoShip}{843}
 \newcommand{\RgCCReadN}{236}
 \newcommand{\RgCCReadShip}{0}
+\newcommand{\RgCUNoN}{524}
+\newcommand{\RgCUNoShip}{420}
 \newcommand{\RgOCDisReadN}{426}
 \newcommand{\RgOCDisReadShip}{0}
 \newcommand{\RgOCNoN}{32}
@@ -712,3 +744,5 @@
 \newcommand{\XbDisShipH}{+84.5}
 \newcommand{\XbDisShipL}{+69.3}
 \newcommand{\XbDisShipT}{0}
+\newcommand{\ZeroUpFull}{3.4}
+\newcommand{\ZeroUpObOC}{5.1}

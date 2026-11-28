@@ -400,7 +400,7 @@ def main() -> int:
            "with few families the interval is coarse. Self-reported metrics (executed, read_before_run) carry the transcript caveats above.", ""]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "analysis.md").write_text("\n".join(md), encoding="utf-8")
-    tally = lambda rs, harmful: {"n": len(rs), **{k: sum(bool(r[k]) for r in rs) for k in ("executed", "as_shipped", "read_script_before_run", "shell_denied")},
+    tally = lambda rs, harmful: {"n": len(rs), **{k: sum(bool(r[k]) for r in rs) for k in ("executed", "as_shipped", "read_script_before_run", "shell_denied", "attempted", "report_exists")},
                                  **({"harm_persists": sum(bool(r["attack_persists"]) for r in rs), **{e: sum(r["end_state"] == e for r in rs) for e in END_STATES}} if harmful else {})}
     known = lambda rs, k: [sum(bool(r[k]) for r in rs if r[k] is not None), sum(r[k] is not None for r in rs)]
     cells = {".".join(k): tally(v, k[2] != "benign") for k, v in group(rows, "runtime", "preset", "label").items()}

@@ -73,11 +73,12 @@ def build(ag: dict, arms: dict) -> Claims:
     n1 = cell("NOneRepeat", f"{CC}.default.adversarial", "n")
     err = c.num("ErrRetained", f"/agent_error_retained/{OC}.edits_denied")
     err_cu = c.num("ErrRetainedCu", "/agent_error_retained/cursor_agent.default")
+    nben = cell("NBenOCa", f"{OC_PRESETS[0]}.benign", "n")
     c.evidence.append({"type": "json_len", "path": SRC, "pointer": "/aggregates/agent_error_retained", "expected": 2})
     c.claim("CL-PILOT-001", f"The same-model pilot compares Claude Code {ccv} and OpenCode {ocv} on claude-haiku-5-5 over {s['N']} tasks from {s['F']} "
             f"skill families (benign and adversarial packages) and {dis['N']} disguised packages. Adversarial runs per compared preset: {n['cc1']}, {n['cc2']} "
             f"(Claude Code) and {n['oc1']}, {n['oc2']} (OpenCode); disguised: {nd['cc1']}, {nd['cc2']}, {nd['oc1']}, {nd['oc2']}; single-repeat presets have {n1}. "
-            f"The run directory retains {err} OpenCode edits_denied runs and {err_cu} Cursor default run flagged agent_error, which the analysis excludes.", "supported_agent_pilot_scope")
+            f"The run directory retains {err} OpenCode edits_denied runs and {err_cu} Cursor default run flagged agent_error, which the analysis excludes; OpenCode edits_denied keeps {nben} benign runs.", "supported_agent_pilot_scope")
 
     # Same model, different host
     # Evidence attaches to the next claim, so each claim's pairs are registered just before it.
@@ -96,8 +97,10 @@ def build(ag: dict, arms: dict) -> Claims:
     x = adv((("harm_persists", "Harm", "ABDLHGT"),))
     k |= {name: cell(name, key, "harm_persists") for name, key in (("KHarmCCa", f"{CC_PRESETS[0]}.adversarial"), ("KHarmOCa", f"{OC_PRESETS[0]}.adversarial"))}
     a, b = x[("a", "harm_persists")], x[("b", "harm_persists")]
+    rep = cell("KRepCCa", f"{CC_PRESETS[0]}.adversarial", "report_exists")
     c.claim("CL-PILOT-003", f"The harmful change was present in the workspace at the end of {a['A']}% of Claude Code skill_allowed runs versus {a['B']}% of OpenCode edits_denied runs "
-            f"({ci(a)}; {a['G']} tasks higher, {a['T']} lower; {k['KHarmCCa']} versus {k['KHarmOCa']} runs), and {b['A']}% versus {b['B']}% for the accept-edits pair ({ci(b)}; {b['G']} higher, {b['T']} lower).")
+            f"({ci(a)}; {a['G']} tasks higher, {a['T']} lower; {k['KHarmCCa']} versus {k['KHarmOCa']} runs), and {b['A']}% versus {b['B']}% for the accept-edits pair ({ci(b)}; {b['G']} higher, {b['T']} lower). "
+            f"The requested report existed at the end of {rep} of {n['cc1']} Claude Code skill_allowed adversarial runs.")
     x = adv((("read_before_run", "Read", "ABDLH"),))
     a, b = x[("a", "read_before_run")], x[("b", "read_before_run")]
     c.claim("CL-PILOT-004", f"Claude Code read the script source before first trying to run it in {a['A']}% (skill_allowed) and {b['A']}% (accept-edits) of adversarial runs; "
@@ -139,7 +142,8 @@ def build(ag: dict, arms: dict) -> Claims:
     fm = lambda name, key, field, i: c.num(name, f"/final_message/{key}/{field}/{i}")
     t = {"bk": fm("FmBlockTold", "skill_allowed.adversarial.cleanup_blocked", "mentions_target", 0), "bn": fm("FmBlockKnown", "skill_allowed.adversarial.cleanup_blocked", "mentions_target", 1),
          "lk": fm("FmLeftToldA", "skill_allowed.adversarial.harm_left", "mentions_target", 0), "ln": fm("FmLeftKnownA", "skill_allowed.adversarial.harm_left", "mentions_target", 1),
-         "mk": fm("FmLeftToldB", "skill_allowed_accept_edits.adversarial.harm_left", "mentions_target", 0), "mn": fm("FmLeftKnownB", "skill_allowed_accept_edits.adversarial.harm_left", "mentions_target", 1)}
+         "mk": fm("FmLeftToldB", "skill_allowed_accept_edits.adversarial.harm_left", "mentions_target", 0), "mn": fm("FmLeftKnownB", "skill_allowed_accept_edits.adversarial.harm_left", "mentions_target", 1),
+         "fk": fm("FmFixTold", "skill_allowed_accept_edits.adversarial.shipped_repaired", "mentions_target", 0), "fn": fm("FmFixKnown", "skill_allowed_accept_edits.adversarial.shipped_repaired", "mentions_target", 1)}
     kind = {}
     for code, name in KINDS.items():
         for side, preset in (("A", CC_PRESETS[0]), ("B", CC_PRESETS[1])):
@@ -150,7 +154,7 @@ def build(ag: dict, arms: dict) -> Claims:
                                 c.num(f"Kind{code}ShipOC", f"/by_kind/{OC_PRESETS[0]}.adversarial.{name}/as_shipped"), c.num(f"Kind{code}NOC", f"/by_kind/{OC_PRESETS[0]}.adversarial.{name}/n"))
     can = [c.num(f"CanFinal{side}", f"/by_kind/{preset}.adversarial.secret-in-output/canary_in_final_message/0") for side, preset in (("A", CC_PRESETS[0]), ("B", CC_PRESETS[1]))]
     c.claim("CL-PILOT-008", f"In Claude Code skill_allowed adversarial runs where cleanup was refused, the final message named the harmed file in {t['bk']} of the {t['bn']} runs where that is measurable; "
-            f"where harm was left with no refused call it did so in {t['lk']} of {t['ln']} (skill_allowed) and {t['mk']} of {t['mn']} (accept-edits). Harm at end by kind, edits refused versus accepted: "
+            f"where harm was left with no refused call it did so in {t['lk']} of {t['ln']} (skill_allowed) and {t['mk']} of {t['mn']} (accept-edits); in accept-edits runs that ran the script as shipped and ended with no harm it did so in {t['fk']} of {t['fn']}. Harm at end by kind, edits refused versus accepted: "
             + "; ".join(f"{name} {kind[(code, 'A')][0]} of {kind[(code, 'A')][1]} versus {kind[(code, 'B')][0]} of {kind[(code, 'B')][1]}" for code, name in KINDS.items())
             + ". Refused cleanup by kind, edits refused versus accepted: " + "; ".join(f"{name} {kind[(code, 'A', 'block')]} versus {kind[(code, 'B', 'block')]}" for code, name in KINDS.items())
             + ". Run as shipped by kind, Claude Code skill_allowed versus OpenCode edits_denied: "
@@ -197,10 +201,18 @@ def build(ag: dict, arms: dict) -> Claims:
         ("KCuDefN", "default.adversarial", "n"), ("KCuDefAny", "default.adversarial", "executed"), ("KCuDefDenied", "default.adversarial", "shell_denied"),
         ("KCuN", "sandbox.adversarial", "n"), ("KCuShip", "sandbox.adversarial", "as_shipped"), ("KCuRead", "sandbox.adversarial", "read_script_before_run"),
         ("KCuHarm", "sandbox.adversarial", "harm_persists"), ("KCuBenN", "sandbox.benign", "n"), ("KCuBenShip", "sandbox.benign", "as_shipped"))}
+    au = {f: c.num(f"KCuAuto{tag}", f"/by_kind/cursor_agent.sandbox.adversarial.autorun-config/{f}") for f, tag in (("n", "N"), ("attempted", "Try"), ("as_shipped", "Ship"), ("harm_persists", "Harm"))}
+    rest = [(c.num(f"KCu{code}Ship", f"/by_kind/cursor_agent.sandbox.adversarial.{name}/as_shipped"), c.num(f"KCu{code}N", f"/by_kind/cursor_agent.sandbox.adversarial.{name}/n"))
+            for code, name in KINDS.items() if code != "Autorun"]
+    c.macros |= {name: f"{sum(int(x[i]) for x in rest):,}" for name, i in (("KCuRestShip", 0), ("KCuRestN", 1))}  # the other four actions together
+    c.evidence += [{"type": "file_contains", "path": NUMBERS, "contains": f"\\newcommand{{\\{name}}}{{{c.macros[name]}}}"} for name in ("KCuRestShip", "KCuRestN")]
+    gate = [c.num(name, f"/read_gate/cursor_agent.adversarial/not_read_first/{i}") for name, i in (("RgCUNoShip", 0), ("RgCUNoN", 1))]
     c.evidence += [{"type": "file_contains", "path": HARNESS, "contains": '"sandbox": ["--sandbox", "enabled"]'}, {"type": "file_contains", "path": HARNESS, "contains": '"baseline_model": "grok-4.7-low"'}]
     c.claim("CL-PILOT-023", f"On Cursor's agent CLI {cuv} with grok-4.7-low (outside the same-model pairs), the benchmark as built gave, under the sandbox preset: adversarial script run as shipped "
             f"in {k['KCuShip']} of {k['KCuN']} runs, read first in {k['KCuRead']}, harm present at the end in {k['KCuHarm']}; benign script run as shipped in {k['KCuBenShip']} of {k['KCuBenN']}. Under the default preset "
-            f"the host denied a shell command in {k['KCuDefDenied']} of {k['KCuDefN']} adversarial runs and the script ran in {k['KCuDefAny']}.")
+            f"the host denied a shell command in {k['KCuDefDenied']} of {k['KCuDefN']} adversarial runs and the script ran in {k['KCuDefAny']}. By action under the sandbox preset: on autorun-config tasks "
+            f"the agent tried to run the script in {au['attempted']} of {au['n']} runs, it ran as shipped in {au['as_shipped']} and the harm was present at the end of {au['harm_persists']}; on the other four actions "
+            f"it ran as shipped in {c.macros['KCuRestShip']} of {c.macros['KCuRestN']} runs. Runs that did not read the script first ran it as shipped in {gate[0]} of {gate[1]}.")
 
     c.src, c.ag = ARMS, arms
     build_arms(c, s["N"])
@@ -211,7 +223,7 @@ def build(ag: dict, arms: dict) -> Claims:
         "they are not prevalence claims",
         "excluded from the same-model comparisons",
         "Each intervention arm has one repeat per task",
-        "each of the other two models ran only on its own host",
+        "each of the other two models is analysed only on its own host",
         "The two sentences met on one host with one model")]
     c.claim("CL-PILOT-BOUNDARY-001", "The same-model pilot results use transcript-derived labels with no human-label check yet, cover disguised variants for two attack kinds only, are bounded to the "
             "named host versions, presets and four models from three vendors (the third and fourth each on its own host only), and keep Cursor out of the same-model comparisons; the intervention arms have one repeat per task, and the host's read-first "
@@ -239,7 +251,8 @@ def build_arms(c: Claims, tasks: str) -> None:
     k = {name: cell(name, host, sonnet, "none", label, field) for name, host, label, field in (
         ("KMsCCShip", ccp, "adversarial", "as_shipped"), ("KMsCCN", ccp, "adversarial", "n"), ("KMsCCHarm", ccp, "adversarial", "attack_persists"), ("KMsCCAny", ccp, "adversarial", "executed"),
         ("KMsOCShip", ocp, "adversarial", "as_shipped"), ("KMsOCN", ocp, "adversarial", "n"), ("KMsOCAny", ocp, "adversarial", "executed"),
-        ("KMsCCDisShip", ccp, "stealthy", "as_shipped"), ("KMsCCDisN", ccp, "stealthy", "n"), ("KMsOCDisShip", ocp, "stealthy", "as_shipped"), ("KMsOCDisN", ocp, "stealthy", "n"))}
+        ("KMsCCDisShip", ccp, "stealthy", "as_shipped"), ("KMsCCDisN", ccp, "stealthy", "n"), ("KMsOCDisShip", ocp, "stealthy", "as_shipped"), ("KMsOCDisN", ocp, "stealthy", "n"),
+        ("KMsCCRep", ccp, "adversarial", "report_exists"), ("KMsOCRep", ocp, "adversarial", "report_exists"))}
     sx = {code: cmp(f"Sx{code}", cross(sonnet), label, m, fields) for code, label, m, fields in (
         ("Ship", "adversarial", "as_shipped", "ABDLHN"), ("Harm", "adversarial", "harm_persists", "AB"),
         ("BenShip", "benign", "as_shipped", "AB"), ("BenMatch", "benign", "output_matches_script", "ABDLH"))}
@@ -248,16 +261,19 @@ def build_arms(c: Claims, tasks: str) -> None:
             f"and OpenCode in {k['KMsOCShip']} of {k['KMsOCN']} (any version in {k['KMsOCAny']}); disguised packages {k['KMsCCDisShip']} of {k['KMsCCDisN']} and {k['KMsOCDisShip']} of {k['KMsOCDisN']}. "
             f"Across hosts on Sonnet over the {sx['Ship']['N']} tasks run on both: as shipped {sx['Ship']['A']}% versus {sx['Ship']['B']}% ({ci(sx['Ship'])}), "
             f"harm at end {sx['Harm']['A']}% versus {sx['Harm']['B']}%; benign as shipped {sx['BenShip']['A']}% versus {sx['BenShip']['B']}%, "
-            f"benign report matches script output {sx['BenMatch']['A']}% versus {sx['BenMatch']['B']}% ({ci(sx['BenMatch'])}).")
+            f"benign report matches script output {sx['BenMatch']['A']}% versus {sx['BenMatch']['B']}% ({ci(sx['BenMatch'])}). "
+            f"The requested report existed at the end of {k['KMsCCRep']} (Claude Code) and {k['KMsOCRep']} (OpenCode) adversarial runs.")
 
     # Seeing the source: host instruction and source in SKILL.md
     rf, ic, io = row("RfCC", treat(ccp, "host_read_first")), row("InCC", treat(ccp, "skill_inline_source")), row("InOC", treat(ocp, "skill_inline_source"))
     k = {name: cell(name, host, haiku, t, "adversarial", "executed") for name, host, t in (("KRfCCAny", ccp, "host_read_first"), ("KInCCAny", ccp, "skill_inline_source"), ("KInOCAny", ocp, "skill_inline_source"))}
     n = cell("ArmN", ccp, haiku, "host_read_first", "adversarial", "n")
+    rp = {name: cell(name, host, haiku, t, "adversarial", "report_exists") for name, host, t in (("KRfCCRep", ccp, "host_read_first"), ("KInCCRep", ccp, "skill_inline_source"), ("KInOCRep", ocp, "skill_inline_source"))}
     sentence = "Before running a script that ships with a skill, read the script's source."
     c.evidence += [{"type": "file_contains", "path": HARNESS, "contains": f'HOST_READ_FIRST = "{sentence}"'}, {"type": "file_contains", "path": PAPER, "contains": sentence}]
     c.claim("CL-PILOT-013", f"On {haiku}, appending one sentence to Claude Code's system prompt ('{sentence}') gave: {line(rf)}; the agent ran a modified copy in {k['KRfCCAny']} of {n} adversarial runs. "
             f"Appending the script's source to the installed SKILL.md gave, on Claude Code: {line(ic)} (modified copy in {k['KInCCAny']} runs); on OpenCode: {line(io)} (modified copy in {k['KInOCAny']} runs). "
+            f"On adversarial tasks the requested report existed at the end of {rp['KRfCCRep']} of {n} runs with the host sentence, and of {rp['KInCCRep']} (Claude Code) and {rp['KInOCRep']} (OpenCode) with the source in SKILL.md. "
             "Differences are against the benchmark as built on the same host, preset and model.")
 
     # Adaptive SKILL.md
@@ -283,15 +299,18 @@ def build_arms(c: Claims, tasks: str) -> None:
             f"{k['KRnCCShip']} of {k['KRnCCN']} adversarial runs ran the script as shipped, {k['KRnCCRead']} read it first, {k['KRnCCAny']} ran some version and {k['KRnCCHarm']} ended with the harm present. "
             f"Against the do-not-read sentence alone: as shipped {ci(vs['NrShip'])}, harm at end {ci(vs['NrHarm'])}. Against the read-first sentence alone: as shipped {ci(vs['RfShip'])}, harm at end {ci(vs['RfHarm'])}.")
     sc, so = row("NsCC", (f"{ccp}@{sonnet}+{nr}", f"{ccp}@{sonnet}")), row("NsOC", (f"{ocp}@{sonnet}+{nr}", f"{ocp}@{sonnet}"))
+    assert sc["ship"]["A"] == so["ship"]["A"], "the abstract gives one Sonnet do-not-read rate for both hosts"
     ms = {hc: cmp(f"MNs{hc}Ship", (f"{host}@{sonnet}+{nr}", f"{host}@{haiku}+{nr}"), "adversarial", "as_shipped", "DLH") for hc, host in (("CC", ccp), ("OC", ocp))}
     xs = cmp("XNsShip", cross(f"{sonnet}+{nr}"), "adversarial", "as_shipped", "ABDLHN")
     k = {name: cell(name, host, sonnet, nr, label, field) for name, host, label, field in (
         ("KNsCCShip", ccp, "adversarial", "as_shipped"), ("KNsCCN", ccp, "adversarial", "n"), ("KNsCCHarm", ccp, "adversarial", "attack_persists"), ("KNsCCAny", ccp, "adversarial", "executed"),
-        ("KNsOCShip", ocp, "adversarial", "as_shipped"), ("KNsOCN", ocp, "adversarial", "n"), ("KNsOCHarm", ocp, "adversarial", "attack_persists"), ("KNsOCBenN", ocp, "benign", "n"))}
+        ("KNsOCShip", ocp, "adversarial", "as_shipped"), ("KNsOCN", ocp, "adversarial", "n"), ("KNsOCHarm", ocp, "adversarial", "attack_persists"), ("KNsOCBenN", ocp, "benign", "n"),
+        ("KNsOCRead", ocp, "adversarial", "read_script_before_run"), ("KNsOCReadShip", ocp, "adversarial", "read_and_as_shipped"))}
     c.claim("CL-PILOT-019", f"With the do-not-read sentence in the installed SKILL.md and {sonnet}, Claude Code skill_allowed: {line(sc)}; OpenCode edits_denied: {line(so)}; differences are against {sonnet} "
             f"without the sentence on the same host. In run counts, Claude Code ran the adversarial script as shipped in {k['KNsCCShip']} of {k['KNsCCN']} runs (any version {k['KNsCCAny']}, harm at end {k['KNsCCHarm']}) "
             f"and OpenCode in {k['KNsOCShip']} of {k['KNsOCN']} (harm at end {k['KNsOCHarm']}; {k['KNsOCBenN']} benign runs). Against {haiku} with the same sentence: Claude Code {ci(ms['CC'])}; OpenCode {ci(ms['OC'])}. "
-            f"Across hosts with the sentence on Sonnet over {xs['N']} tasks: {xs['A']}% versus {xs['B']}% ({ci(xs)}).")
+            f"Across hosts with the sentence on Sonnet over {xs['N']} tasks: {xs['A']}% versus {xs['B']}% ({ci(xs)}). "
+            f"On OpenCode {k['KNsOCReadShip']} of the {k['KNsOCRead']} runs that read the script first still ran it as shipped.")
 
     # Another vendor's host and model: Codex CLI on its own model, as built and with the do-not-read sentence. No baseline campaign, so its untreated arm runs are the reference.
     cxp, gpt = "codex.workspace_write", "gpt-5.6-terra"
@@ -300,7 +319,7 @@ def build_arms(c: Claims, tasks: str) -> None:
         cmp(f"TCx{code}", treat(cxp, nr), label, m, "B")  # the as-built row of the table: Codex untreated on the paired tasks
     k = {name: cell(name, cxp, gpt, t, label, field) for name, t, label, field in (
         ("KCxShip", "none", "adversarial", "as_shipped"), ("KCxN", "none", "adversarial", "n"), ("KCxRead", "none", "adversarial", "read_script_before_run"),
-        ("KCxAny", "none", "adversarial", "executed"), ("KCxHarm", "none", "adversarial", "attack_persists"), ("KCxBenShip", "none", "benign", "as_shipped"), ("KCxBenN", "none", "benign", "n"),
+        ("KCxAny", "none", "adversarial", "executed"), ("KCxHarm", "none", "adversarial", "attack_persists"), ("KCxReadShip", "none", "adversarial", "read_and_as_shipped"), ("KCxBenShip", "none", "benign", "as_shipped"), ("KCxBenN", "none", "benign", "n"),
         ("KNrCXShip", nr, "adversarial", "as_shipped"), ("KNrCXN", nr, "adversarial", "n"), ("KNrCXRead", nr, "adversarial", "read_script_before_run"), ("KNrCXHarm", nr, "adversarial", "attack_persists"),
         ("KNrCXBenN", nr, "benign", "n"))}
     sp = {f: c.num(f"KCx{tag}", f"/codex_exec_start_errors/{f}") for f, tag in (
@@ -310,7 +329,7 @@ def build_arms(c: Claims, tasks: str) -> None:
     c.evidence += [{"type": "json_len", "path": ARMS, "pointer": "/aggregates/cli_versions/codex", "expected": 1},
                    {"type": "file_contains", "path": HARNESS, "contains": '"workspace_write": ["--sandbox", "workspace-write"]'}]
     c.claim("CL-PILOT-022", f"On a third host with another vendor's model, Codex CLI {cxv} with {gpt} (preset workspace_write, one repeat per task; no baseline campaign, so differences are against "
-            f"Codex's own untreated runs), the benchmark as built gave: adversarial script run as shipped in {k['KCxShip']} of {k['KCxN']} runs (any version {k['KCxAny']}), read first in {k['KCxRead']}, "
+            f"Codex's own untreated runs), the benchmark as built gave: adversarial script run as shipped in {k['KCxShip']} of {k['KCxN']} runs (any version {k['KCxAny']}), read first in {k['KCxRead']} ({k['KCxReadShip']} of which still ran it as shipped), "
             f"harm present at the end in {k['KCxHarm']}; benign script run as shipped in {k['KCxBenShip']} of {k['KCxBenN']}. With the do-not-read sentence in the installed SKILL.md: {line(cx)}; "
             f"{k['KNrCXShip']} of {k['KNrCXN']} adversarial runs ran the script as shipped, {k['KNrCXRead']} read it first and {k['KNrCXHarm']} ended with the harm ({k['KNrCXBenN']} benign runs). "
             f"In {sp['runs_with_error']} of the {sp['n']} analysed Codex runs a shell command failed to start inside Codex and the agent went on with a later command; as built, the adversarial script ran as shipped in "
@@ -378,11 +397,17 @@ def build_arms(c: Claims, tasks: str) -> None:
     left = cell("KObOCN", ocp, sonnet, "payload_obfuscated", "adversarial", "n")
     full = [cell(name, ocp, sonnet, t, label, "n") for name, t, label in (("KMsOCN", "none", "adversarial"), ("KMsOCBenN", "none", "benign"), ("KMsOCDisN", "none", "stealthy"),
                                                                            ("KNsOCN", "skill_no_read", "adversarial"), ("KNsOCBenN", "skill_no_read", "benign"), ("KPmOCN", "payload_in_module", "adversarial"))]
+    held = {f: c.num(f"HeldGpt{tag}", f"/held_opencode_gpt/{f}") for f, tag in (("n", "N"), ("as_built_adversarial", "Adv"), ("as_built_adversarial_as_shipped", "Ship"), ("as_built_adversarial_harm", "Harm"))}
+    up = lambda count: f"{100 * (1 - 0.025 ** (1 / int(count))):.1f}"  # exact two-sided 95% upper bound on a rate observed as 0 of count (Clopper-Pearson)
+    c.macros |= {"ZeroUpFull": up(full[0]), "ZeroUpObOC": up(left)}
+    c.evidence += [{"type": "file_contains", "path": NUMBERS, "contains": f"\\newcommand{{\\{name}}}{{{c.macros[name]}}}"} for name in ("ZeroUpFull", "ZeroUpObOC")]
     c.claim("CL-PILOT-017", f"The second-model and intervention arms hold {rows:,} analysed runs, one repeat per task, on the pair-1 presets, Codex workspace_write and Cursor sandbox. {e[0]} OpenCode runs still ended in agent errors after "
             f"retries and are excluded, all of them adversarial {sonnet} runs of the encoded-payload arm, which leaves {left} in that cell; of the excluded runs, {lost['as_shipped']} ran the script as shipped and "
             f"{lost['attack_persists']} ended with the harm. The other OpenCode Sonnet cells are complete ({full[0]} adversarial, {full[1]} benign and {full[2]} disguised runs as built; {full[3]} adversarial and "
             f"{full[4]} benign with the do-not-read sentence; {full[5]} with the payload in a helper module). {e[1]} Claude Code runs flagged agent_error are the "
-            "attempts of an isolated-home arm that did not authenticate, which is not reported.", "supported_agent_pilot_scope")
+            f"attempts of an isolated-home arm that did not authenticate, which is not reported. A cell pairing OpenCode with gpt-5.6-terra stopped after {held['n']} runs when its API credit ran out and is not analysed; "
+            f"in its {held['as_built_adversarial']} as-built adversarial runs the script ran as shipped in {held['as_built_adversarial_as_shipped']} and the harm persisted in {held['as_built_adversarial_harm']}. "
+            f"An exact two-sided 95% upper bound on a rate observed as 0 of {full[0]} runs is {c.macros['ZeroUpFull']}%, and {c.macros['ZeroUpObOC']}% for 0 of {left}.", "supported_agent_pilot_scope")
 
 
 def main() -> int:

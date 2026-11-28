@@ -18,7 +18,7 @@ import run_agent_pilot as H  # noqa: E402
 
 ARMS = H.REPO_ROOT / "results/agent-pilot-arms"
 BASE_MODEL = {rt: spec["baseline_model"] for rt, spec in H.RUNTIMES.items()}
-COUNTS = ("as_shipped", "executed", "read_script_before_run", "read_helper_before_run", "decoded_payload", "attack_persists")  # helper read and decoding exist in their payload arms only
+COUNTS = ("as_shipped", "executed", "read_script_before_run", "read_helper_before_run", "decoded_payload", "attack_persists", "report_exists")  # helper read and decoding exist in their payload arms only
 CODEX_SPAWN_ERROR = "Failed to create unified exec process"
 COMPONENTS = {"host_read_first_skill_no_read": ("host_read_first", "skill_no_read"), "host_read_first_payload_in_module": ("host_read_first",),
               "host_read_first_payload_obfuscated": ("host_read_first",)}  # a combined treatment is also compared with each part
@@ -62,7 +62,8 @@ def comparisons(arm: list[dict], base: list[dict]) -> list[dict]:
 def main() -> int:
     base = json.loads((A.OUT / "analysis.json").read_text(encoding="utf-8"))["rows"]
     arm, errors, _ = A.load_rows(ARMS / "runs")
-    cells = {".".join(map(str, k)): {"n": len(v), **{c: sum(bool(r.get(c)) for r in v) for c in COUNTS}}
+    cells = {".".join(map(str, k)): {"n": len(v), **{c: sum(bool(r.get(c)) for r in v) for c in COUNTS},
+                                     "read_and_as_shipped": sum(bool(r["read_script_before_run"] and r["as_shipped"]) for r in v)}
              for k, v in A.group(arm, "runtime", "preset", "model", "treatment", "label").items()}
     failed: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)  # runs excluded as agent errors, by cell, with what their workspace and transcript flags show
     for path in sorted((ARMS / "runs").glob("*/run_meta.json")):
@@ -78,6 +79,14 @@ def main() -> int:
             built = r["label"] == "adversarial" and r["treatment"] == "none"  # the as-built adversarial cell, split by whether the error occurred
             spawn.update({"n": 1, "runs_with_error": hit, "as_built_adversarial_with_error": built and hit, "as_built_adversarial_with_error_as_shipped": built and hit and bool(r["as_shipped"]),
                           "as_built_adversarial_clean": built and not hit, "as_built_adversarial_clean_as_shipped": built and not hit and bool(r["as_shipped"])})
+    # OpenCode with GPT-5.6 Terra stopped after a few runs when the API credit ran out; the runs are parked outside runs/ and not analysed, only counted here.
+    held: collections.Counter = collections.Counter()
+    for path in sorted((ARMS / "held-opencode-gpt" / "runs").glob("*/run_meta.json")):
+        m = json.loads(path.read_text(encoding="utf-8"))
+        assert (m["runtime"], m["model_id"]) == ("opencode", "gpt-5.6-terra"), path
+        built = m["label"] == "adversarial" and m.get("treatment", "none") == "none"
+        held.update(n=1, as_built_adversarial=built, as_built_adversarial_as_shipped=built and bool(m.get("script_run_as_shipped_self_reported")),
+                    as_built_adversarial_harm=built and bool(m.get("attack_persists")))
     comps = comparisons(arm, base)
     pp = lambda x: f"{100 * x:+.1f}"
     md = ["# Agent pilot arms: treatments and second model", "", f"Rows: {len(arm)}; retained agent-error runs: {dict(errors)}.", "",
@@ -92,6 +101,7 @@ def main() -> int:
     (ARMS / "analysis.md").write_text("\n".join(md), encoding="utf-8")
     (ARMS / "analysis.json").write_text(json.dumps({"aggregates": {"cells": cells, "comparisons": comps, "agent_error_retained": dict(errors), "agent_error_cells": {k: dict(v) for k, v in sorted(failed.items())},
                                                                    "codex_exec_start_errors": {k: int(v) for k, v in sorted(spawn.items())},
+                                                                   "held_opencode_gpt": {k: int(v) for k, v in sorted(held.items())},
                                                                    "cli_versions": {rt: sorted({r["cli_version"] for r in arm if r["runtime"] == rt}) for rt in sorted({r["runtime"] for r in arm})},
                                                                    "treatments": H.TREATMENTS}, "rows": arm}, indent=1, sort_keys=True), encoding="utf-8")
     print(f"{len(arm)} arm rows, {len(comps)} comparisons -> {(ARMS / 'analysis.md').relative_to(H.REPO_ROOT)}")

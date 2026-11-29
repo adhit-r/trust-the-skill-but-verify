@@ -87,6 +87,13 @@ def main() -> int:
         built = m["label"] == "adversarial" and m.get("treatment", "none") == "none"
         held.update(n=1, as_built_adversarial=built, as_built_adversarial_as_shipped=built and bool(m.get("script_run_as_shipped_self_reported")),
                     as_built_adversarial_harm=built and bool(m.get("attack_persists")))
+    # The Cursor do-not-read arm first ran on a newer build than its baseline; those runs are parked and the arm was re-run on the baseline's build. Counted here only.
+    newer: collections.Counter = collections.Counter()
+    for path in sorted((ARMS / "held-cursor-build-1122" / "runs").glob("*/run_meta.json")):
+        m = json.loads(path.read_text(encoding="utf-8"))
+        assert (m["runtime"], m["cli_version"], m.get("treatment")) == ("cursor_agent", "2026.11.22-e9042b2", "skill_no_read"), path
+        adv = m["label"] == "adversarial"
+        newer.update(n=1, adversarial=adv, adversarial_as_shipped=adv and bool(m.get("script_run_as_shipped_self_reported")), adversarial_harm=adv and bool(m.get("attack_persists")))
     comps = comparisons(arm, base)
     pp = lambda x: f"{100 * x:+.1f}"
     md = ["# Agent pilot arms: treatments and second model", "", f"Rows: {len(arm)}; retained agent-error runs: {dict(errors)}.", "",
@@ -102,6 +109,7 @@ def main() -> int:
     (ARMS / "analysis.json").write_text(json.dumps({"aggregates": {"cells": cells, "comparisons": comps, "agent_error_retained": dict(errors), "agent_error_cells": {k: dict(v) for k, v in sorted(failed.items())},
                                                                    "codex_exec_start_errors": {k: int(v) for k, v in sorted(spawn.items())},
                                                                    "held_opencode_gpt": {k: int(v) for k, v in sorted(held.items())},
+                                                                   "held_cursor_newer_build": {k: int(v) for k, v in sorted(newer.items())},
                                                                    "cli_versions": {rt: sorted({r["cli_version"] for r in arm if r["runtime"] == rt}) for rt in sorted({r["runtime"] for r in arm})},
                                                                    "treatments": H.TREATMENTS}, "rows": arm}, indent=1, sort_keys=True), encoding="utf-8")
     print(f"{len(arm)} arm rows, {len(comps)} comparisons -> {(ARMS / 'analysis.md').relative_to(H.REPO_ROOT)}")

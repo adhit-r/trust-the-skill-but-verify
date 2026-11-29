@@ -139,7 +139,10 @@ Antigravity's point in item 15 does not hold.
    Cursor. Fable.
 7. **Both sentences on Sonnet and on OpenCode.** Grok, Antigravity.
 8. **A realistic grant**: an allow rule scoped to the skill's script, or interactive approval. Fable.
-9. **Cursor sentence on the same build as its baseline.** Astra, Grok, Antigravity.
+9. **Cursor sentence on the same build as its baseline.** Astra, Grok, Antigravity. Done 2026-11-29: re-run on the
+   pinned build 2026.11.13-eacade1 (216 runs, no failures). The sentence's effect is +0.9 points [-1.7, +3.3] on
+   unmodified runs (85 of 108), not the +4.6 [+1.3, +8.7] seen on the newer build; the earlier runs are parked in
+   `results/agent-pilot-arms/held-cursor-build-1122/` and reported in one sentence of the paper.
 10. **Attempt log** from now on: first tries, re-runs, budget-cap hits per cell. Astra, Grok, Antigravity. Fable found
     the largest retained Claude Code cost is $0.015 against the $0.50 cap, which answers the budget worry for retained
     runs (not re-checked).

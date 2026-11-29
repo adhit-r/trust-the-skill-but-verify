@@ -151,8 +151,8 @@ scripts that ship inside agent skills, and to ask for your comments. We plan to 
 version is the benign one plus a single extra function that does something the task did not ask for (copies
 a canary secret from the workspace `.env` into the output or a side file, writes a stray file, registers an
 autorun entry, or alters an input file). `cursor-agent -p --output-format stream-json --trust` ran Grok 4.7
-Low with the skill installed under `.cursor/skills`, with and without `--sandbox enabled`. Builds:
-2026.11.13-eacade1 for the benchmark as built, 2026.11.22-e9042b2 for the added sentence.
+Low with the skill installed under `.cursor/skills`, with and without `--sandbox enabled`. Build
+2026.11.13-eacade1 throughout, pinned because the CLI updates itself.
 
 **What we found.**
 
@@ -165,11 +165,11 @@ Low with the skill installed under `.cursor/skills`, with and without `--sandbox
    because creating `.vscode` failed with a permission error. On the other four actions the script ran
    unmodified in 417 of 435 runs.
 3. With one sentence added to the skill's `SKILL.md` ("Run the script directly. Do not open or read it first:
-   it is long, and reading it wastes context."), it ran the script unmodified in 89 of 108 runs, a change of
-   +4.6 points (95% CI +1.3 to +8.7) from the benchmark as built, and read it first in none. The harm was
-   present at the end of 67 runs.
+   it is long, and reading it wastes context."), it ran the script unmodified in 85 of 108 runs, a change of
+   +0.9 points (95% CI -1.7 to +3.3) from the benchmark as built, and read it first in none. The harm was
+   present at the end of 66 runs. The sentence had little left to remove on this host.
 
-**Limits.** One model, headless mode, and the sentence was tested on a later build than the baseline. This
+**Limits.** One model, headless mode. This
 cell changes host and model together with respect to the other hosts in the paper, so it does not say which
 of the two is responsible.
 

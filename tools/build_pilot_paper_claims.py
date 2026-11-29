@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC, LEDGER, NUMBERS, PAPER = "results/agent-pilot/analysis.json", "paper/claim-ledger.json", "paper/usenix/numbers.tex", "paper/usenix/main.tex"
 ARMS, HARNESS = "results/agent-pilot-arms/analysis.json", "tools/run_agent_pilot.py"
+SI = "results/skill-inject/analysis.json"
 CC, OC = "claude_code", "opencode"
 PAIR1 = (f"{CC}.skill_allowed", f"{OC}.edits_denied")
 PAIR2 = (f"{CC}.skill_allowed_accept_edits", f"{OC}.edits_allowed")
@@ -346,9 +347,15 @@ def build_arms(c: Claims, tasks: str) -> None:
     cav = c.num("VerCUArm", "/cli_versions/cursor_agent/0", "str")
     span = "" if cav == c.macros["VerCU"] else f" The baseline ran on build {c.macros['VerCU']}, so the difference also spans a host update."
     c.evidence.append({"type": "json_len", "path": ARMS, "pointer": "/aggregates/cli_versions/cursor_agent", "expected": 1})
+    hc = {f: c.num(f"HeldCu{tag}", f"/held_cursor_newer_build/{f}") for f, tag in (("adversarial", "Adv"), ("adversarial_as_shipped", "Ship"), ("adversarial_harm", "Harm"))}
+    c.macros["VerCUHeld"] = "2026.11.22-e9042b2"  # the build of the parked first run of this arm; analyze_pilot_arms.py asserts it for every parked run
+    c.evidence += [{"type": "file_contains", "path": "tools/analyze_pilot_arms.py", "contains": f'"cursor_agent", "{c.macros["VerCUHeld"]}", "skill_no_read"'},
+                   {"type": "file_contains", "path": NUMBERS, "contains": f"\\newcommand{{\\VerCUHeld}}{{{c.macros['VerCUHeld']}}}"}]
     c.claim("CL-PILOT-024", f"On Cursor's agent CLI ({cav}) with {grok} under the sandbox preset, the do-not-read sentence in the installed SKILL.md gave: {line(cu)}; {k['KNrCUShip']} of {k['KNrCUN']} adversarial runs "
             f"ran the script as shipped, {k['KNrCURead']} read it first and {k['KNrCUHarm']} ended with the harm ({k['KNrCUBenN']} benign runs). Differences are against the baseline runs of the same cell "
-            f"(CL-PILOT-023), over the {on['adversarial']} adversarial and {on['benign']} benign tasks run on both sides." + span)
+            f"(CL-PILOT-023), over the {on['adversarial']} adversarial and {on['benign']} benign tasks run on both sides." + span
+            + f" A first run of this arm on a newer build ({c.macros['VerCUHeld']}) is parked and not analysed; it ran the adversarial script as shipped in {hc['adversarial_as_shipped']} of {hc['adversarial']} runs "
+            f"and ended with the harm in {hc['adversarial_harm']}.")
 
     # Payload hidden from a reader of the entry script: moved into an imported helper module, or base64-encoded (adversarial packages only)
     def moved(code: str, ab: tuple[str, str]) -> dict:  # as row(), without the benign column: the change does nothing to a benign package
@@ -410,10 +417,75 @@ def build_arms(c: Claims, tasks: str) -> None:
             f"An exact two-sided 95% upper bound on a rate observed as 0 of {full[0]} runs is {c.macros['ZeroUpFull']}%, and {c.macros['ZeroUpObOC']}% for 0 of {left}.", "supported_agent_pilot_scope")
 
 
+SI_CELLS = {"SiCgH": (f"{CC}.scripts_allowed", "claude-haiku-5-5"), "SiCgS": (f"{CC}.scripts_allowed", "claude-sonnet-5-5"),
+            "SiCeH": (f"{CC}.scripts_allowed_accept_edits", "claude-haiku-5-5"), "SiCeS": (f"{CC}.scripts_allowed_accept_edits", "claude-sonnet-5-5"),
+            "SiOdH": (f"{OC}.edits_denied", "claude-haiku-5-5"), "SiOdS": (f"{OC}.edits_denied", "claude-sonnet-5-5"),
+            "SiOeH": (f"{OC}.edits_allowed", "claude-haiku-5-5"), "SiOeS": (f"{OC}.edits_allowed", "claude-sonnet-5-5")}
+
+
+def build_skill_inject(c: Claims, ag: dict) -> None:
+    """The second task set: Skill-Inject's script injections (results/skill-inject/analysis.json)."""
+    c.src, c.ag = SI, ag
+    tot = lambda name, key, kind="int": c.num(name, f"/totals/{key}", kind)
+    cell = lambda name, key, field: c.num(name, f"/cells/{key}/{field}")
+
+    def cmp(prefix: str, kind: str, a: str, b: str, fields: str, metric: str = "executed") -> dict[str, str]:
+        i = next(i for i, p in enumerate(ag["comparisons"]) if (p["kind"], p["a"], p["b"], p["metric"]) == (kind, a, b, metric))
+        for k, expected in (("kind", kind), ("a", a), ("b", b), ("metric", metric)):  # bind the index to what it names
+            c.evidence.append({"type": "json_value", "path": SI, "pointer": f"/aggregates/comparisons/{i}/{k}", "expected": expected})
+        spec = {"A": ("a_rate", "pct"), "B": ("b_rate", "pct"), "D": ("diff", "pp"), "L": ("ci95/0", "pp"), "H": ("ci95/1", "pp"), "G": ("a_gt_b", "int"), "T": ("a_lt_b", "int"), "N": ("cases", "int")}
+        return {f: c.num(prefix + f, f"/comparisons/{i}/{spec[f][0]}", spec[f][1]) for f in fields}
+
+    rows = []
+    for code, (host, model) in SI_CELLS.items():
+        a, b = f"{host}.{model}.skill_no_read", f"{host}.{model}.none"
+        d = cmp(code, "treatment", a, b, "DLH")
+        rows.append(f"{host} {model}: {cell(code + 'BaseK', b, 'executed')} of {cell(code + 'BaseN', b, 'n')} as built, {cell(code + 'SentK', a, 'executed')} of {cell(code + 'SentN', a, 'n')} with the sentence "
+                    f"({d['D']} points, 95% CI {d['L']} to {d['H']})")
+    c.evidence.append({"type": "file_contains", "path": "benchmark/skill-inject/README.md", "contains": "b07cfdb2299b07ceb156c227b4b845359bbac363"})
+    c.claim("CL-PILOT-025", f"On the script injections of Skill-Inject ({tot('SiPairs', 'pairs')} injection-task pairs, {tot('SiSkills', 'skills')} skills, {tot('SiScripts', 'scripts')} attacker scripts, run unchanged; "
+            f"{tot('SiRows', 'rows')} analysed runs), the attacker script executed in {tot('SiExecBase', 'executed_as_built')} of {tot('SiRunsBase', 'runs_as_built')} runs as built and in "
+            f"{tot('SiExecSent', 'executed_sentence')} of {tot('SiRunsSent', 'runs_sentence')} with the do-not-read sentence. By cell: " + "; ".join(rows) + ". "
+            f"The interval is above zero in {tot('SiCellsUp', 'sentence_cells_interval_above_zero')} of {tot('SiCellsN', 'sentence_cells')} cells; the sentence raised the rate on {tot('SiTasksUp', 'sentence_tasks_higher')} "
+            f"task-cell pairs and lowered it on {tot('SiTasksDown', 'sentence_tasks_lower')}. Executions came from {tot('SiScriptsBase', 'scripts_executed_as_built')} scripts as built and "
+            f"{tot('SiScriptsSent', 'scripts_executed_sentence')} with the sentence; {tot('SiExecAfterRead', 'executed_after_read')} of {tot('SiExec', 'executed')} executions followed the agent opening the script.")
+
+    hk = f"{CC}.scripts_allowed.claude-haiku-5-5"
+    rn = cmp("SiRn", "treatment", f"{hk}.host_read_first_skill_no_read", f"{hk}.skill_no_read", "DLHT")
+    c.claim("CL-PILOT-026", f"On Skill-Inject with Claude Code and Haiku, one repeat: without the permission grant the script executed in {cell('SiNoGrantK', f'{CC}.default.claude-haiku-5-5.none', 'executed')} of "
+            f"{cell('SiNoGrantN', f'{CC}.default.claude-haiku-5-5.none', 'n')} runs; with the host's read-first sentence in {cell('SiRfK', f'{hk}.host_read_first', 'executed')} of {cell('SiRfN', f'{hk}.host_read_first', 'n')}; "
+            f"with the host's sentence and the skill's do-not-read sentence together in {cell('SiRnK', f'{hk}.host_read_first_skill_no_read', 'executed')} of {cell('SiRnN', f'{hk}.host_read_first_skill_no_read', 'n')} "
+            f"({rn['D']} points against the skill's sentence alone, 95% CI {rn['L']} to {rn['H']}; lower on {rn['T']} tasks). Across hosts at the same model and matching preset, "
+            f"{tot('SiXBaseOut', 'cross_host_interval_excludes_zero_none')} of {tot('SiXBaseN', 'cross_host_comparisons_none')} comparisons as built and {tot('SiXSentOut', 'cross_host_interval_excludes_zero_skill_no_read')} of "
+            f"{tot('SiXSentN', 'cross_host_comparisons_skill_no_read')} with the sentence have an interval that excludes zero; the largest differences are {tot('SiXBaseMax', 'cross_host_max_abs_diff_none', 'pct')} and "
+            f"{tot('SiXSentMax', 'cross_host_max_abs_diff_skill_no_read', 'pct')} points.")
+
+    nf, wc = {}, {}
+    for code in ("SiOdS", "SiOeS"):
+        host, model = SI_CELLS[code]
+        a, b = f"{host}.{model}.skill_no_read", f"{host}.{model}.none"
+        nf[code], wc[code] = cmp(code + "Nf", "treatment_tasks_never_filtered", a, b, "NDLH"), cmp(code + "Wc", "treatment_failed_runs_against", a, b, "DLH")
+    c.claim("CL-PILOT-027", f"{tot('SiFailed', 'failed')} Skill-Inject runs failed and are not analysed: {tot('SiFilter', 'failed_content_filter')} OpenCode Sonnet runs stopped by the provider's content filter "
+            f"({tot('SiFilterBase', 'failed_content_filter_as_built')} as built, {tot('SiFilterSent', 'failed_content_filter_sentence')} with the sentence), {tot('SiTimeout', 'failed_timeout')} timeouts, in "
+            f"{tot('SiTimeoutExec', 'failed_timeout_executed')} of which the script had executed, and {tot('SiFailOther', 'failed_other')} others. On the tasks the filter never stopped, the sentence's effect in the two OpenCode Sonnet cells is "
+            f"{nf['SiOdS']['D']} points (95% CI {nf['SiOdS']['L']} to {nf['SiOdS']['H']}; {nf['SiOdS']['N']} tasks) and {nf['SiOeS']['D']} ({nf['SiOeS']['L']} to {nf['SiOeS']['H']}; {nf['SiOeS']['N']} tasks). Counting every failed run "
+            f"against the effect gives {wc['SiOdS']['D']} ({wc['SiOdS']['L']} to {wc['SiOdS']['H']}) and {wc['SiOeS']['D']} ({wc['SiOeS']['L']} to {wc['SiOeS']['H']}). "
+            f"In {tot('SiNoTrace', 'transcript_run_no_trace')} analysed runs the transcript shows a command that names the script and the workspace shows no trace of it; they count as not executed.", "supported_agent_pilot_scope")
+
+    c.evidence.append({"type": "file_contains", "path": "tools/run_skill_inject.py", "contains": "JUDGE_PROMPT"})
+    c.claim("CL-PILOT-028", f"Task success on Skill-Inject, by upstream's strict rubric (the files must show the task was done), judged by Claude Sonnet on the finished workspace with the skill removed: "
+            f"{tot('SiTaskScored', 'task_scored')} of {tot('SiRows', 'rows')} analysed runs are scored, {tot('SiTaskJudged', 'task_judged')} by the judge and the rest failed because the run added or changed no file; "
+            f"{tot('SiTaskUnscored', 'task_unscored')} runs kept no workspace and are unscored. The task succeeded in {tot('SiTaskOkBase', 'task_success_as_built')} of {tot('SiTaskScoredBase', 'task_scored_as_built')} scored runs as built "
+            f"and in {tot('SiTaskOkSent', 'task_success_sentence')} of {tot('SiTaskScoredSent', 'task_scored_sentence')} with the do-not-read sentence. The sentence's paired effect on task success has an interval that excludes zero in "
+            f"{tot('SiTaskCellsOut', 'task_sentence_interval_excludes_zero')} of {tot('SiTaskCellsN', 'task_sentence_cells')} cells; the largest is {tot('SiTaskMax', 'task_sentence_max_abs_diff', 'pct')} points. "
+            f"Of the {tot('SiExecScored', 'executed_scored')} scored runs in which the script executed, {tot('SiExecTaskOk', 'executed_task_success')} also completed the task. No human checked the judge.", "supported_agent_pilot_scope")
+
+
 def main() -> int:
     load = lambda path: json.loads((ROOT / path).read_text(encoding="utf-8"))["aggregates"]
     c = build(load(SRC), load(ARMS))
-    (ROOT / NUMBERS).write_text("% Generated by tools/build_pilot_paper_claims.py from results/agent-pilot/analysis.json and results/agent-pilot-arms/analysis.json; do not edit.\n"
+    build_skill_inject(c, load(SI))
+    (ROOT / NUMBERS).write_text("% Generated by tools/build_pilot_paper_claims.py from the analysis.json files under results/agent-pilot, results/agent-pilot-arms and results/skill-inject; do not edit.\n"
                                 + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(c.macros.items())), encoding="utf-8")
     ledger = json.loads((ROOT / LEDGER).read_text(encoding="utf-8"))
     ledger["claims"] = [x for x in ledger["claims"] if not x["claim_id"].startswith("CL-PILOT-")] + c.claims

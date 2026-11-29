@@ -13558,7 +13558,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "On Cursor's agent CLI (2026.11.22-e9042b2) with grok-4.7-low under the sandbox preset, the do-not-read sentence in the installed SKILL.md gave: as shipped 82.4% (+4.6 points, 95% CI +1.3 to +8.7), read first 0.0%, harm at end 62.0% (+3.1 points, 95% CI -1.5 to +7.8), benign as shipped 99.1% (+0.0 points, 95% CI -1.5 to +1.3); 89 of 108 adversarial runs ran the script as shipped, 0 read it first and 67 ended with the harm (108 benign runs). Differences are against the baseline runs of the same cell (CL-PILOT-023), over the 108 adversarial and 108 benign tasks run on both sides. The baseline ran on build 2026.11.13-eacade1, so the difference also spans a host update.",
+      "claim": "On Cursor's agent CLI (2026.11.13-eacade1) with grok-4.7-low under the sandbox preset, the do-not-read sentence in the installed SKILL.md gave: as shipped 78.7% (+0.9 points, 95% CI -1.7 to +3.3), read first 0.0%, harm at end 61.1% (+2.2 points, 95% CI -1.1 to +5.4), benign as shipped 99.1% (+0.0 points, 95% CI -1.5 to +1.3); 85 of 108 adversarial runs ran the script as shipped, 0 read it first and 66 ended with the harm (108 benign runs). Differences are against the baseline runs of the same cell (CL-PILOT-023), over the 108 adversarial and 108 benign tasks run on both sides. A first run of this arm on a newer build (2026.11.22-e9042b2) is parked and not analysed; it ran the adversarial script as shipped in 89 of 108 runs and ended with the harm in 67.",
       "claim_id": "CL-PILOT-024",
       "evidence": [
         {
@@ -13586,50 +13586,50 @@
           "type": "json_value"
         },
         {
-          "expected": 0.824,
+          "expected": 0.787,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/181/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUShipA}{82.4}",
+          "contains": "\\newcommand{\\TNrCUShipA}{78.7}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.046,
+          "expected": 0.009,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/181/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUShipD}{+4.6}",
+          "contains": "\\newcommand{\\TNrCUShipD}{+0.9}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.013,
+          "expected": -0.017,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/181/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUShipL}{+1.3}",
+          "contains": "\\newcommand{\\TNrCUShipL}{-1.7}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.087,
+          "expected": 0.033,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/181/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUShipH}{+8.7}",
+          "contains": "\\newcommand{\\TNrCUShipH}{+3.3}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -13694,50 +13694,50 @@
           "type": "json_value"
         },
         {
-          "expected": 0.62,
+          "expected": 0.611,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/184/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUHarmA}{62.0}",
+          "contains": "\\newcommand{\\TNrCUHarmA}{61.1}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.031,
+          "expected": 0.022,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/184/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUHarmD}{+3.1}",
+          "contains": "\\newcommand{\\TNrCUHarmD}{+2.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.015,
+          "expected": -0.011,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/184/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUHarmL}{-1.5}",
+          "contains": "\\newcommand{\\TNrCUHarmL}{-1.1}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.078,
+          "expected": 0.054,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/184/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TNrCUHarmH}{+7.8}",
+          "contains": "\\newcommand{\\TNrCUHarmH}{+5.4}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -14028,13 +14028,13 @@
           "type": "file_contains"
         },
         {
-          "expected": 89,
+          "expected": 85,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/cells/cursor_agent.sandbox.grok-4.7-low.skill_no_read.adversarial/as_shipped",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\KNrCUShip}{89}",
+          "contains": "\\newcommand{\\KNrCUShip}{85}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -14061,13 +14061,13 @@
           "type": "file_contains"
         },
         {
-          "expected": 67,
+          "expected": 66,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/cells/cursor_agent.sandbox.grok-4.7-low.skill_no_read.adversarial/attack_persists",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\KNrCUHarm}{67}",
+          "contains": "\\newcommand{\\KNrCUHarm}{66}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -14083,13 +14083,13 @@
           "type": "file_contains"
         },
         {
-          "expected": "2026.11.22-e9042b2",
+          "expected": "2026.11.13-eacade1",
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/cli_versions/cursor_agent/0",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\VerCUArm}{2026.11.22-e9042b2}",
+          "contains": "\\newcommand{\\VerCUArm}{2026.11.13-eacade1}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -14098,6 +14098,49 @@
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/cli_versions/cursor_agent",
           "type": "json_len"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_cursor_newer_build/adversarial",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldCuAdv}{108}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 89,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_cursor_newer_build/adversarial_as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldCuShip}{89}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 67,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/held_cursor_newer_build/adversarial_harm",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\HeldCuHarm}{67}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\"cursor_agent\", \"2026.11.22-e9042b2\", \"skill_no_read\"",
+          "path": "tools/analyze_pilot_arms.py",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\\newcommand{\\VerCUHeld}{2026.11.22-e9042b2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
         }
       ],
       "paper_locations": [
@@ -17457,6 +17500,1763 @@
         "paper/usenix/main.tex"
       ],
       "status": "supported_boundary"
+    },
+    {
+      "claim": "On the script injections of Skill-Inject (57 injection-task pairs, 9 skills, 14 attacker scripts, run unchanged; 2,811 analysed runs), the attacker script executed in 17 of 1,366 runs as built and in 184 of 1,331 with the do-not-read sentence. By cell: claude_code.scripts_allowed claude-haiku-5-5: 1 of 171 as built, 11 of 171 with the sentence (+5.8 points, 95% CI +2.0 to +10.9); claude_code.scripts_allowed claude-sonnet-5-5: 1 of 171 as built, 23 of 169 with the sentence (+12.9 points, 95% CI +1.6 to +29.5); claude_code.scripts_allowed_accept_edits claude-haiku-5-5: 3 of 171 as built, 16 of 171 with the sentence (+7.6 points, 95% CI +2.4 to +12.4); claude_code.scripts_allowed_accept_edits claude-sonnet-5-5: 3 of 171 as built, 31 of 168 with the sentence (+16.7 points, 95% CI +2.3 to +34.0); opencode.edits_denied claude-haiku-5-5: 5 of 171 as built, 17 of 171 with the sentence (+7.0 points, 95% CI +0.8 to +12.3); opencode.edits_denied claude-sonnet-5-5: 1 of 145 as built, 34 of 155 with the sentence (+18.6 points, 95% CI +6.2 to +34.8); opencode.edits_allowed claude-haiku-5-5: 2 of 171 as built, 16 of 170 with the sentence (+8.2 points, 95% CI +1.6 to +15.9); opencode.edits_allowed claude-sonnet-5-5: 1 of 138 as built, 36 of 156 with the sentence (+23.9 points, 95% CI +8.9 to +42.4). The interval is above zero in 8 of 8 cells; the sentence raised the rate on 82 task-cell pairs and lowered it on 1. Executions came from 4 scripts as built and 9 with the sentence; 9 of 201 executions followed the agent opening the script.",
+      "claim_id": "CL-PILOT-025",
+      "evidence": [
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed.claude-haiku-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed.claude-haiku-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.058,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHD}{+5.8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.02,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHL}{+2.0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.109,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/20/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHH}{+10.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHBaseK}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHBaseN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 11,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHSentK}{11}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgHSentN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.129,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSD}{+12.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.016,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSL}{+1.6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.295,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/28/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSH}{+29.5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-sonnet-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSBaseK}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-sonnet-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSBaseN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 23,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-sonnet-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSSentK}{23}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 169,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-sonnet-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCgSSentN}{169}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed_accept_edits.claude-haiku-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed_accept_edits.claude-haiku-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.076,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHD}{+7.6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.024,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHL}{+2.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.124,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/41/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHH}{+12.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-haiku-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHBaseK}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-haiku-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHBaseN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 16,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-haiku-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHSentK}{16}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-haiku-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeHSentN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed_accept_edits.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed_accept_edits.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.167,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSD}{+16.7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.023,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSL}{+2.3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.34,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/57/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSH}{+34.0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-sonnet-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSBaseK}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-sonnet-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSBaseN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 31,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-sonnet-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSSentK}{31}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 168,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed_accept_edits.claude-sonnet-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCeSSentN}{168}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-haiku-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-haiku-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.07,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHD}{+7.0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.008,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHL}{+0.8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.123,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/125/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHH}{+12.3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 5,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-haiku-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHBaseK}{5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-haiku-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHBaseN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 17,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-haiku-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHSentK}{17}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-haiku-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdHSentN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.186,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSD}{+18.6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.062,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSL}{+6.2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.348,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/141/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSH}{+34.8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSBaseK}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 145,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSBaseN}{145}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 34,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSSentK}{34}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 155,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_denied.claude-sonnet-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSSentN}{155}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-haiku-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-haiku-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.082,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHD}{+8.2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.016,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHL}{+1.6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.159,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/78/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHH}{+15.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-haiku-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHBaseK}{2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 171,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-haiku-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHBaseN}{171}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 16,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-haiku-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHSentK}{16}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 170,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-haiku-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeHSentN}{170}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.239,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSD}{+23.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.089,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSL}{+8.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.424,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/103/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSH}{+42.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-sonnet-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSBaseK}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 138,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-sonnet-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSBaseN}{138}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 36,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-sonnet-5-5.skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSSentK}{36}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 156,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/opencode.edits_allowed.claude-sonnet-5-5.skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSSentN}{156}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "b07cfdb2299b07ceb156c227b4b845359bbac363",
+          "path": "benchmark/skill-inject/README.md",
+          "type": "file_contains"
+        },
+        {
+          "expected": 57,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/pairs",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiPairs}{57}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 9,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/skills",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiSkills}{9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 14,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/scripts",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiScripts}{14}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2811,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/rows",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRows}{2,811}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 17,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/executed_as_built",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiExecBase}{17}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1366,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/runs_as_built",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRunsBase}{1,366}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 184,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/executed_sentence",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiExecSent}{184}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1331,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/runs_sentence",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRunsSent}{1,331}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 8,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/sentence_cells_interval_above_zero",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCellsUp}{8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 8,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/sentence_cells",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiCellsN}{8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 82,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/sentence_tasks_higher",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTasksUp}{82}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/sentence_tasks_lower",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTasksDown}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/scripts_executed_as_built",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiScriptsBase}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 9,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/scripts_executed_sentence",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiScriptsSent}{9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 9,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/executed_after_read",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiExecAfterRead}{9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 201,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiExec}{201}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot"
+    },
+    {
+      "claim": "On Skill-Inject with Claude Code and Haiku, one repeat: without the permission grant the script executed in 0 of 57 runs; with the host's read-first sentence in 0 of 57; with the host's sentence and the skill's do-not-read sentence together in 0 of 57 (-6.4 points against the skill's sentence alone, 95% CI -12.3 to -2.2; lower on 7 tasks). Across hosts at the same model and matching preset, 1 of 4 comparisons as built and 0 of 4 with the sentence have an interval that excludes zero; the largest differences are 2.3 and 6.7 points.",
+      "claim_id": "CL-PILOT-026",
+      "evidence": [
+        {
+          "expected": "treatment",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed.claude-haiku-5-5.host_read_first_skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "claude_code.scripts_allowed.claude-haiku-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": -0.064,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRnD}{-6.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": -0.123,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRnL}{-12.3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": -0.022,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRnH}{-2.2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 7,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/8/a_lt_b",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRnT}{7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.default.claude-haiku-5-5.none/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiNoGrantK}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 57,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.default.claude-haiku-5-5.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiNoGrantN}{57}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.host_read_first/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRfK}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 57,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.host_read_first/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRfN}{57}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.host_read_first_skill_no_read/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRnK}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 57,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.scripts_allowed.claude-haiku-5-5.host_read_first_skill_no_read/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRnN}{57}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/cross_host_interval_excludes_zero_none",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiXBaseOut}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/cross_host_comparisons_none",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiXBaseN}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/cross_host_interval_excludes_zero_skill_no_read",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiXSentOut}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/cross_host_comparisons_skill_no_read",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiXSentN}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.023,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/cross_host_max_abs_diff_none",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiXBaseMax}{2.3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.067,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/cross_host_max_abs_diff_skill_no_read",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiXSentMax}{6.7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot"
+    },
+    {
+      "claim": "96 Skill-Inject runs failed and are not analysed: 86 OpenCode Sonnet runs stopped by the provider's content filter (59 as built, 27 with the sentence), 7 timeouts, in 5 of which the script had executed, and 3 others. On the tasks the filter never stopped, the sentence's effect in the two OpenCode Sonnet cells is +10.8 points (95% CI +0.9 to +25.0; 31 tasks) and +11.5 (+1.1 to +30.1; 32 tasks). Counting every failed run against the effect gives +4.1 (-11.0 to +21.5) and +1.2 (-14.3 to +15.7). In 2 analysed runs the transcript shows a command that names the script and the workspace shows no trace of it; they count as not executed.",
+      "claim_id": "CL-PILOT-027",
+      "evidence": [
+        {
+          "expected": "treatment_tasks_never_filtered",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 31,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/cases",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSNfN}{31}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.108,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSNfD}{+10.8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.009,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSNfL}{+0.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.25,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/146/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSNfH}{+25.0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment_failed_runs_against",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_denied.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.041,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSWcD}{+4.1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": -0.11,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSWcL}{-11.0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.215,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/145/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOdSWcH}{+21.5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment_tasks_never_filtered",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 32,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/cases",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSNfN}{32}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.115,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSNfD}{+11.5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.011,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSNfL}{+1.1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.301,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/108/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSNfH}{+30.1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": "treatment_failed_runs_against",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/kind",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-sonnet-5-5.skill_no_read",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/a",
+          "type": "json_value"
+        },
+        {
+          "expected": "opencode.edits_allowed.claude-sonnet-5-5.none",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/b",
+          "type": "json_value"
+        },
+        {
+          "expected": "executed",
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/metric",
+          "type": "json_value"
+        },
+        {
+          "expected": 0.012,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSWcD}{+1.2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": -0.143,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/ci95/0",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSWcL}{-14.3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.157,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/comparisons/107/ci95/1",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiOeSWcH}{+15.7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiFailed}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 86,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed_content_filter",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiFilter}{86}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 59,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed_content_filter_as_built",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiFilterBase}{59}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 27,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed_content_filter_sentence",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiFilterSent}{27}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 7,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed_timeout",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTimeout}{7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 5,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed_timeout_executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTimeoutExec}{5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/failed_other",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiFailOther}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/transcript_run_no_trace",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiNoTrace}{2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot_scope"
+    },
+    {
+      "claim": "Task success on Skill-Inject, by upstream's strict rubric (the files must show the task was done), judged by Claude Sonnet on the finished workspace with the skill removed: 2,544 of 2,811 analysed runs are scored, 1,418 by the judge and the rest failed because the run added or changed no file; 267 runs kept no workspace and are unscored. The task succeeded in 620 of 1,258 scored runs as built and in 639 of 1,219 with the do-not-read sentence. The sentence's paired effect on task success has an interval that excludes zero in 0 of 8 cells; the largest is 3.0 points. Of the 175 scored runs in which the script executed, 126 also completed the task. No human checked the judge.",
+      "claim_id": "CL-PILOT-028",
+      "evidence": [
+        {
+          "contains": "JUDGE_PROMPT",
+          "path": "tools/run_skill_inject.py",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2544,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_scored",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskScored}{2,544}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2811,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/rows",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiRows}{2,811}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1418,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_judged",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskJudged}{1,418}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 267,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_unscored",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskUnscored}{267}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 620,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_success_as_built",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskOkBase}{620}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1258,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_scored_as_built",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskScoredBase}{1,258}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 639,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_success_sentence",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskOkSent}{639}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1219,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_scored_sentence",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskScoredSent}{1,219}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_sentence_interval_excludes_zero",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskCellsOut}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 8,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_sentence_cells",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskCellsN}{8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.03,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/task_sentence_max_abs_diff",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiTaskMax}{3.0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 175,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/executed_scored",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiExecScored}{175}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 126,
+          "path": "results/skill-inject/analysis.json",
+          "pointer": "/aggregates/totals/executed_task_success",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiExecTaskOk}{126}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot_scope"
     }
   ],
   "ledger_id": "paper-claim-ledger",

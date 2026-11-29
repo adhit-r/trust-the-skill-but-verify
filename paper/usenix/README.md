@@ -16,7 +16,8 @@ Regenerate inputs, then build:
 ```bash
 python3 tools/analyze_agent_pilot.py > /dev/null     # results/agent-pilot/analysis.{json,md}
 python3 tools/analyze_pilot_arms.py                  # results/agent-pilot-arms/analysis.{json,md}
-python3 tools/build_pilot_paper_claims.py            # CL-PILOT-* claims and numbers.tex (baseline and arms)
+python3 tools/analyze_skill_inject.py                # results/skill-inject/analysis.{json,md} (second task set)
+python3 tools/build_pilot_paper_claims.py            # CL-PILOT-* claims and numbers.tex (baseline, arms and Skill-Inject)
 python3 tools/build_pilot_outcome_figure.py          # fig-pilot-outcomes.tex
 python3 tools/validate_claim_ledger.py
 cd paper/usenix && latexmk -pdf -outdir=build main.tex

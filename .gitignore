@@ -42,3 +42,7 @@ __pycache__/
 
 # Local release-bundle and reproduction staging outputs.
 /tmp/
+third_party/
+results/skill-inject/sandboxes/
+benchmark/skill-inject/gateway/ca/
+results/skill-inject/runs/

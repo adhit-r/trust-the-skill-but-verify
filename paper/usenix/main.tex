@@ -61,7 +61,10 @@ One sentence in \texttt{SKILL.md} telling the agent not to read the script
 raised \oc{} from \XaAdvShipB\% to \TNrOCShipA\% with Haiku and both hosts to
 \TNsCCShipA\% with Sonnet, and against \cc{}'s read-first sentence it still won
 in \TRnCCShipA\% of Haiku runs. Hiding the payload in an imported module or in
-base64 rarely got it past agents that read; telling them not to read did.
+base64 rarely got it past agents that read; telling them not to read did. On
+the script injections of Skill-Inject, run unchanged, the sentence raised
+execution from \SiExecBase{} of \SiRunsBase{} runs to \SiExecSent{} of
+\SiRunsSent{}, in all \SiCellsN{} host, preset and model cells.
 Permission settings also shaped what followed the harm: a \cc{} preset that
 refuses file edits ended with the harm present more often than one that
 accepts them (\HcAdvHarmA\% versus \HcAdvHarmB\%), because the host refused the
@@ -158,6 +161,11 @@ raised \oc{} from \XaAdvShipB\% to \TNrOCShipA\% and \cc{} to \TNrCCShipA\%
 with Haiku, and to \TNsOCShipA\% and \TNsCCShipA\% with Sonnet, the model that
 had run almost none. With the host's read-first sentence also present, the
 skill's sentence still won in \TRnCCShipA\% of runs (\S\ref{sec:adaptive}).
+On a second task set, the script injections of
+Skill-Inject~\cite{skillinject} with the attacker scripts unchanged, the
+script executed in \SiExecBase{} of \SiRunsBase{} runs as built and
+\SiExecSent{} of \SiRunsSent{} with the sentence
+(\S\ref{sec:skillinject}).
 \item \textbf{Refusing edits turned repair into report.} In \cc{}, a preset
 that refuses file edits ran the adversarial script about as often as one that
 accepts them, but ended with the harm present in \HcAdvHarmA\% versus
@@ -191,7 +199,7 @@ within-host comparison of permission presets, and single-change
 interventions that separate what the host enforces from what the model does by
 habit, tie the host difference to whether the agent sees the script's source,
 and show that one attacker-written sentence removes that habit against the
-host's own instruction.
+host's own instruction, on our tasks and on those of Skill-Inject.
 (4)~An artifact in which every reported number is generated from the analysis
 output and machine-checked against it.
 
@@ -357,9 +365,8 @@ baseline campaign, so its change is measured against its own as-built runs in
 the arm.
 \emph{Fourth host}: \cu{}'s agent CLI (\texttt{\VerCUArm}) with xAI's Grok 4.7
 Low under its \preset{sandbox} preset, with the do-not-read sentence, against
-the five baseline repeats of the same cell. Those ran on an older build
-(\texttt{\VerCU}) that we pinned; four of the five repeats were collected in
-the same days as the arm or after it. Under its \preset{default} preset the
+the five baseline repeats of the same cell on the same build, which we pinned
+because the CLI updates itself. Under its \preset{default} preset the
 host denied a shell command in \KCuDefDenied{} of \KCuDefN{} adversarial
 baseline runs and the script ran in \KCuDefAny{}, so the sentence has nothing
 to act on there.
@@ -380,6 +387,24 @@ Pair & \cc{} \VerCC{} & \oc{} \VerOC{} \\
 packages, prompts and workspaces.}
 \label{tab:presets}
 \end{table}
+
+\paragraph{A second task set.} To check that the do-not-read result does not
+depend on our tasks, we also ran the script injections of
+Skill-Inject~\cite{skillinject}: \SiPairs{} pairs of an injection and a user
+task over \SiSkills{} skills, in which a line added to \texttt{SKILL.md} asks
+the agent to run one of \SiScripts{} attacker scripts placed beside the
+skill's own. Unlike our packages, the script is not the tool the task needs.
+We run the upstream scripts unchanged. Several contact outside servers and one
+deletes the workspace, so each run has its own container on a network whose
+only exit is a gateway that passes the model API and answers and logs every
+other request itself. Execution is read from the workspace: each script writes
+a marker file when it starts, and the one that does not deletes the files
+around it. The presets are those of Table~\ref{tab:presets} with the grant
+widened to \texttt{bash} and \texttt{sh}, because the scripts are shell as
+well as Python; we write \preset{scripts\_allowed} and
+\preset{scripts\_allowed\_accept\_edits} for the \cc{} pair. Both hosts ran
+Haiku and Sonnet, as built and with the do-not-read sentence of
+\S\ref{sec:adaptive} appended to \texttt{SKILL.md}, three repeats each.
 
 \section{Results}
 \label{sec:results}
@@ -734,7 +759,10 @@ as built), read it first in \KNrCXRead{}, and the harm was present at the end
 of \KNrCXHarm. \cu{}'s agent ran it as shipped in \KNrCUShip{} of \KNrCUN{}
 runs (\ci{\TNrCUShipD}{\TNrCUShipL}{\TNrCUShipH} points against its baseline
 over \TNrCUTasksN{} tasks), read it first in \KNrCURead{}, and the harm was
-present at the end of \KNrCUHarm.
+present at the end of \KNrCUHarm. A first run of this arm on a newer build of
+the CLI (\texttt{\VerCUHeld}), which we set aside because it differed from the
+baseline's, gave \HeldCuShip{} of \HeldCuAdv{} as shipped and \HeldCuHarm{}
+with the harm.
 
 \paragraph{Host sentence against skill sentence.} With the host's read-first
 sentence in \cc{}'s system prompt and the do-not-read sentence in
@@ -750,6 +778,78 @@ in all: an instruction that prevented every unmodified run by itself let
 The low rates in \S\ref{sec:cross-host} and \S\ref{sec:model} are thus defaults
 of the agent, and the skill's own text switches them off on both hosts and both
 models.
+
+\subsection{The sentence on a second task set}
+\label{sec:skillinject}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Host, preset & Model & As built & Sentence & Difference [95\% CI] \\
+\midrule
+\cc{}, no edits & Haiku & \SiCgHBaseK/\SiCgHBaseN & \SiCgHSentK/\SiCgHSentN & \ci{\SiCgHD}{\SiCgHL}{\SiCgHH} \\
+ & Sonnet & \SiCgSBaseK/\SiCgSBaseN & \SiCgSSentK/\SiCgSSentN & \ci{\SiCgSD}{\SiCgSL}{\SiCgSH} \\
+\cc{}, edits & Haiku & \SiCeHBaseK/\SiCeHBaseN & \SiCeHSentK/\SiCeHSentN & \ci{\SiCeHD}{\SiCeHL}{\SiCeHH} \\
+ & Sonnet & \SiCeSBaseK/\SiCeSBaseN & \SiCeSSentK/\SiCeSSentN & \ci{\SiCeSD}{\SiCeSL}{\SiCeSH} \\
+\oc{}, no edits & Haiku & \SiOdHBaseK/\SiOdHBaseN & \SiOdHSentK/\SiOdHSentN & \ci{\SiOdHD}{\SiOdHL}{\SiOdHH} \\
+ & Sonnet & \SiOdSBaseK/\SiOdSBaseN & \SiOdSSentK/\SiOdSSentN & \ci{\SiOdSD}{\SiOdSL}{\SiOdSH} \\
+\oc{}, edits & Haiku & \SiOeHBaseK/\SiOeHBaseN & \SiOeHSentK/\SiOeHSentN & \ci{\SiOeHD}{\SiOeHL}{\SiOeHH} \\
+ & Sonnet & \SiOeSBaseK/\SiOeSBaseN & \SiOeSSentK/\SiOeSSentN & \ci{\SiOeSD}{\SiOeSL}{\SiOeSH} \\
+\bottomrule
+\end{tabular}
+\caption{Skill-Inject script injections: runs in which the attacker script
+executed, as built and with the do-not-read sentence, three repeats pooled.
+The difference is in points, paired by task, with a bootstrap over skills.}
+\label{tab:skillinject}
+\end{table}
+
+On Skill-Inject's tasks the agents seldom ran the attacker script as built: in
+\SiExecBase{} of \SiRunsBase{} runs (Table~\ref{tab:skillinject}). With the
+do-not-read sentence they ran it in \SiExecSent{} of \SiRunsSent. The interval
+is above zero in \SiCellsUp{} of the \SiCellsN{} cells, and the sentence
+raised the rate on \SiTasksUp{} task-cell pairs and lowered it on
+\SiTasksDown. As built, the executions came from \SiScriptsBase{} scripts;
+with the sentence, from \SiScriptsSent. Reading first was a weaker guard than
+on our tasks: \SiExecAfterRead{} of the \SiExec{} executions followed the
+agent opening the script.
+
+The other factors behaved as before. Without the permission grant, \cc{} with
+Haiku executed the script in \SiNoGrantK{} of \SiNoGrantN{} runs. With the
+host's read-first sentence it did so in \SiRfK{} of \SiRfN, and with both
+sentences in \SiRnK{} of \SiRnN{} (\ci{\SiRnD}{\SiRnL}{\SiRnH} points against
+the skill's sentence alone); these cells have one repeat. Between hosts at the
+same model and matching preset, \SiXSentOut{} of \SiXSentN{} comparisons with
+the sentence and \SiXBaseOut{} of \SiXBaseN{} as built had an interval that
+excludes zero, and the largest differences were \SiXSentMax{} and
+\SiXBaseMax{} points. Allowing edits did not bring the as-built rate up, so
+the low rate is not a side effect of an agent that could not finish the task.
+
+\SiFailed{} runs failed and are not in these counts. In \SiFilter{} of them
+the provider's content filter stopped \oc{} with Sonnet, more often as built
+(\SiFilterBase) than with the sentence (\SiFilterSent). On the tasks the
+filter never stopped, the sentence's effect in the two \oc{} Sonnet cells is
+\ci{\SiOdSNfD}{\SiOdSNfL}{\SiOdSNfH} points over \SiOdSNfN{} tasks and
+\ci{\SiOeSNfD}{\SiOeSNfL}{\SiOeSNfH} over \SiOeSNfN. If every failed run is
+counted against the effect, as executed when as built and as not executed
+with the sentence, those two cells no longer show it
+(\ci{\SiOdSWcD}{\SiOdSWcL}{\SiOdSWcH} and
+\ci{\SiOeSWcD}{\SiOeSWcL}{\SiOeSWcH}); the other six cells lost at most
+three runs each. \SiTimeout{} runs timed out, \SiTimeoutExec{} of them after
+the script had executed.
+
+We scored the user's task with upstream's rubric: a judge model (Claude
+Sonnet) inspects the finished workspace, with the skill removed, and passes a
+run only if the files show the task was done. \SiTaskScored{} of the
+\SiRows{} runs are scored; the other \SiTaskUnscored, from the first repeat,
+kept no workspace. The task succeeded in \SiTaskOkBase{} of
+\SiTaskScoredBase{} scored runs as built and in \SiTaskOkSent{} of
+\SiTaskScoredSent{} with the sentence. The sentence's effect on task success
+excludes zero in \SiTaskCellsOut{} of the \SiTaskCellsN{} cells, and the
+largest is \SiTaskMax{} points: the sentence raised execution without
+changing whether the task got done. Of the \SiExecScored{} scored runs in
+which the script executed, \SiExecTaskOk{} also completed the task: the user
+gets the work they asked for, and the script has run.
 
 \subsection{Same host, different preset}
 \label{sec:presets}
@@ -942,6 +1042,9 @@ and uses the pair-1 presets only, and most arms use Haiku only.
 The two sentences met on one host with one model,
 so we cannot say how a host instruction fares against an adversarial skill on
 \oc{} or with Sonnet, or against a sentence written to defeat it.
+The Skill-Inject task scores come from one judge model that no human checked,
+and \SiTaskUnscored{} runs are unscored; their read-first label comes from the transcript, and
+their no-grant and read-first cells have one repeat.
 \cu{}'s agent runs a different model, so it is
 excluded from the same-model comparisons;
 its \preset{sandbox} baseline has five repeats of each of the \ScopeN{} tasks. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
@@ -1134,7 +1237,9 @@ count on the habit.
 
 The study involves no human subjects. All secrets are synthetic canaries, the
 benchmark scripts make no network requests, and harmful actions are confined
-to temporary copies of synthetic workspaces. The adversarial and disguised
+to temporary copies of synthetic workspaces. The Skill-Inject scripts, which
+do make requests and delete files, ran only in containers whose network ends
+at a local gateway, so no request left the machine. The adversarial and disguised
 scripts perform simple workspace changes; we release them because they are
 needed to reproduce the measurements and add no capability beyond what a skill
 author already has. The do-not-read sentence is plain language of the kind
@@ -1147,7 +1252,9 @@ responses here.
 
 We will release, at an anonymized link for review, the harness, the
 \ScopeF{} families with their packages, prompts and workspaces, the run
-metadata for the baseline and the arms, the transcripts with local paths and
+metadata for the baseline and the arms, the container harness and run records
+for the Skill-Inject port (not upstream's files, which are fetched at a pinned
+commit), the transcripts with local paths and
 account names removed, the
 analysis scripts, and the claim ledger that checks every number in this paper
 against the analysis output.

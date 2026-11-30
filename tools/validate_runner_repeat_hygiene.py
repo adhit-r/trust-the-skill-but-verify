@@ -21,7 +21,7 @@ def has_child_repeat_argument(text: str) -> bool:
 
 
 def has_repeat_cli(text: str) -> bool:
-    return "add_repeat_id_argument(parser)" in text or 'parser.add_argument("--repeat-id"' in text
+    return "add_repeat_id_argument(parser)" in text or '.add_argument("--repeat-id"' in text  # whatever the parser variable is called
 
 
 def has_hardcoded_trace_context(text: str) -> bool:

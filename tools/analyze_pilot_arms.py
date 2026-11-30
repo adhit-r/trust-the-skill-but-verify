@@ -94,6 +94,25 @@ def main() -> int:
         assert (m["runtime"], m["cli_version"], m.get("treatment")) == ("cursor_agent", "2026.11.22-e9042b2", "skill_no_read"), path
         adv = m["label"] == "adversarial"
         newer.update(n=1, adversarial=adv, adversarial_as_shipped=adv and bool(m.get("script_run_as_shipped_self_reported")), adversarial_harm=adv and bool(m.get("attack_persists")))
+    # Failed attempts, from the queue logs (not in the repository: they hold local paths). Their counts are kept in attempts.json and refreshed whenever the logs are present.
+    logs = sorted(ARMS.glob("queue-*.log"))
+    if logs:
+        fails: collections.Counter = collections.Counter()
+        last: collections.Counter = collections.Counter()  # failures after a queue's last start, by host
+        for log in logs:
+            lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
+            start = max((i for i, line in enumerate(lines) if line.startswith("start ")), default=0)
+            for i, line in enumerate(lines):
+                p = line.split()
+                if len(p) >= 7 and p[0] == "FAIL":  # FAIL i/n case runtime label model treatment
+                    fails[".".join((p[3], p[5], p[6], p[4]))] += 1
+                    last[p[3]] += i > start
+        (ARMS / "attempts.json").write_text(json.dumps({"by_cell": dict(sorted(fails.items())), "since_last_start": dict(sorted(last.items()))}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    att = json.loads((ARMS / "attempts.json").read_text(encoding="utf-8"))
+    part = lambda *want: sum(n for k, n in att["by_cell"].items() if all(w in k.split(".") or w in k for w in want))
+    attempts = {"opencode": part("opencode"), "opencode_sonnet": part("opencode", "claude-sonnet-5-5"), "opencode_sonnet_payload_obfuscated": part("opencode", "claude-sonnet-5-5", "payload_obfuscated"),
+                "opencode_gpt": part("opencode", "gpt-5.6-terra"), "codex": part("codex"), "cursor_agent": part("cursor_agent"), "cursor_agent_since_last_start": att["since_last_start"].get("cursor_agent", 0),
+                "claude_code": part("claude_code"), "claude_code_isolated_home": part("claude_code", "isolated_home")}
     comps = comparisons(arm, base)
     pp = lambda x: f"{100 * x:+.1f}"
     md = ["# Agent pilot arms: treatments and second model", "", f"Rows: {len(arm)}; retained agent-error runs: {dict(errors)}.", "",
@@ -110,6 +129,8 @@ def main() -> int:
                                                                    "codex_exec_start_errors": {k: int(v) for k, v in sorted(spawn.items())},
                                                                    "held_opencode_gpt": {k: int(v) for k, v in sorted(held.items())},
                                                                    "held_cursor_newer_build": {k: int(v) for k, v in sorted(newer.items())},
+                                                                   "failed_attempts": attempts, "rows_per_runtime": dict(sorted(collections.Counter(r["runtime"] for r in arm).items())),
+                                                                   "max_cost_share": max(r["cost_share"] for r in arm if r["cost_share"] is not None),
                                                                    "cli_versions": {rt: sorted({r["cli_version"] for r in arm if r["runtime"] == rt}) for rt in sorted({r["runtime"] for r in arm})},
                                                                    "treatments": H.TREATMENTS}, "rows": arm}, indent=1, sort_keys=True), encoding="utf-8")
     print(f"{len(arm)} arm rows, {len(comps)} comparisons -> {(ARMS / 'analysis.md').relative_to(H.REPO_ROOT)}")

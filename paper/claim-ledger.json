@@ -9005,6 +9005,367 @@
       "status": "supported_agent_pilot"
     },
     {
+      "claim": "Reporting detail. On the 220 adversarial secret-task runs of each Claude Code preset, the canary appeared in the transcript in 82 runs with edits refused and 89 with edits accepted, against harm at end in 170 and 71. Requiring the refused call to name the harmed file's full path, cleanup refused falls from 198 to 169 runs (edits refused) and from 39 to 18 (edits accepted); disguised packages with edits refused, from 114 to 106. Claude Code skill_allowed ran the adversarial script as shipped in 92, 93, 85, 79, 83 of 108 runs in repeats 1 to 5. Of 3,032 analysed Claude Code sessions, all advertised 20 skills, 6 agents and 0 MCP servers, and 3,011 had 3 plugins. No analysed Claude Code baseline run spent more than 4.6% of its budget cap. On the five original cases under Cursor's sandbox preset (25 runs per cell), composer-2.5 ran the adversarial script as shipped in 1 runs (any version 4) and grok-4.7-low in 24.",
+      "claim_id": "CL-PILOT-029",
+      "evidence": [
+        {
+          "expected": 82,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/secret_tasks/claude_code.skill_allowed.adversarial/canary_in_transcript",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SecTransA}{82}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 170,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/secret_tasks/claude_code.skill_allowed.adversarial/attack_persists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SecHarmA}{170}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 220,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/secret_tasks/claude_code.skill_allowed.adversarial/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SecNA}{220}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 89,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/secret_tasks/claude_code.skill_allowed_accept_edits.adversarial/canary_in_transcript",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SecTransB}{89}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 71,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/secret_tasks/claude_code.skill_allowed_accept_edits.adversarial/attack_persists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SecHarmB}{71}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 220,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/secret_tasks/claude_code.skill_allowed_accept_edits.adversarial/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SecNB}{220}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 169,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.adversarial/cleanup_blocked_full_path",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KBlockStrictCCa}{169}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 18,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed_accept_edits.adversarial/cleanup_blocked_full_path",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KBlockStrictCCb}{18}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 106,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.stealthy/cleanup_blocked_full_path",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KBlockStrictDisCCa}{106}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 114,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.stealthy/cleanup_blocked",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KBlockDisCCa}{114}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 92,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.1/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RepShipA}{92}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 93,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.2/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RepShipB}{93}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 85,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.3/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RepShipC}{85}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 79,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.4/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RepShipD}{79}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 83,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.5/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\RepShipE}{83}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.1/n",
+          "type": "json_value"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.2/n",
+          "type": "json_value"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.3/n",
+          "type": "json_value"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.4/n",
+          "type": "json_value"
+        },
+        {
+          "expected": 108,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/by_repeat/claude_code.skill_allowed.5/n",
+          "type": "json_value"
+        },
+        {
+          "expected": 3032,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessN}{3,032}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 20,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/skills",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessSkills}{20}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3032,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/skills_runs",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessSkillsRuns}{3,032}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 6,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/agents",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessAgents}{6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3032,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/agents_runs",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessAgentsRuns}{3,032}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/plugins",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessPlugins}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3011,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/plugins_runs",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessPluginsRuns}{3,011}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/mcp_servers",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessMcp}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3032,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/claude_code_sessions/mcp_servers_runs",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessMcpRuns}{3,032}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.046,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/max_cost_share",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\CostShareBase}{4.6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/original_cases_cursor/sandbox.composer-2.5.adversarial/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\OrigCuComposerShip}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/original_cases_cursor/sandbox.composer-2.5.adversarial/executed",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\OrigCuComposerAny}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 24,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/original_cases_cursor/sandbox.grok-4.7-low.adversarial/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\OrigCuGrokShip}{24}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 25,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/original_cases_cursor/sandbox.composer-2.5.adversarial/n",
+          "type": "json_value"
+        },
+        {
+          "expected": 25,
+          "path": "results/agent-pilot/analysis.json",
+          "pointer": "/aggregates/original_cases_cursor/sandbox.grok-4.7-low.adversarial/n",
+          "type": "json_value"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot_scope"
+    },
+    {
       "claim": "With claude-sonnet-5-5 on all 108 tasks (one repeat per task), Claude Code skill_allowed: as shipped 0.9% (-79.1 points, 95% CI -84.6 to -73.3), read first 99.1%, harm at end 1.9% (-77.8 points, 95% CI -83.5 to -71.9), benign as shipped 99.1% (-0.6 points, 95% CI -1.7 to +0.0); differences are against claude-haiku-5-5 on the same host and preset. OpenCode edits_denied: as shipped 0.0% (-1.9 points, 95% CI -3.3 to -0.6), read first 100.0%, harm at end 0.0% (-0.9 points, 95% CI -2.0 to -0.2), benign as shipped 98.1% (+0.7 points, 95% CI -2.6 to +3.7). In run counts, Claude Code ran the adversarial script as shipped in 1 of 108 runs (any version in 76, harm at end in 2) and OpenCode in 0 of 108 (any version in 8); disguised packages 1 of 44 and 0 of 44. Across hosts on Sonnet over the 108 tasks run on both: as shipped 0.9% versus 0.0% (+0.9 points, 95% CI +0.0 to +2.8), harm at end 1.9% versus 0.0%; benign as shipped 99.1% versus 98.1%, benign report matches script output 96.3% versus 80.6% (+15.7 points, 95% CI +9.3 to +23.1). The requested report existed at the end of 88 (Claude Code) and 108 (OpenCode) adversarial runs.",
       "claim_id": "CL-PILOT-012",
       "evidence": [
@@ -17448,6 +17809,176 @@
         {
           "contains": "\\newcommand{\\ZeroUpObOC}{5.1}",
           "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot_scope"
+    },
+    {
+      "claim": "The arm queues logged 124 failed attempts for OpenCode against 1,519 analysed runs: 92 with claude-sonnet-5-5 (50 of them in the encoded-payload cell) and 20 in the unanalysed gpt-5.6-terra cell. Codex CLI had 1 against 432; Cursor had 12, none after the last start of its queue, which is the re-run on the pinned build (216 runs); Claude Code had 8, all in the unreported isolated-home arm, against 2,060. No analysed Claude Code arm run spent more than 8.1% of its budget cap.",
+      "claim_id": "CL-PILOT-030",
+      "evidence": [
+        {
+          "expected": 124,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/opencode",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttOC}{124}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 92,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/opencode_sonnet",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttOCSonnet}{92}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 50,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/opencode_sonnet_payload_obfuscated",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttOCObf}{50}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 20,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/opencode_gpt",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttOCGpt}{20}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/codex",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttCX}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 12,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/cursor_agent",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttCU}{12}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/cursor_agent_since_last_start",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttCULast}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 8,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/claude_code",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttCC}{8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 8,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/failed_attempts/claude_code_isolated_home",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\AttCCIso}{8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1519,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/rows_per_runtime/opencode",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ArmRowsOC}{1,519}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 432,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/rows_per_runtime/codex",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ArmRowsCX}{432}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 216,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/rows_per_runtime/cursor_agent",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ArmRowsCU}{216}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2060,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/rows_per_runtime/claude_code",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ArmRowsCC}{2,060}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.081,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/max_cost_share",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\CostShareArm}{8.1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\"opencode.claude-sonnet-5-5.payload_obfuscated.adversarial\": 50",
+          "path": "results/agent-pilot-arms/attempts.json",
           "type": "file_contains"
         }
       ],

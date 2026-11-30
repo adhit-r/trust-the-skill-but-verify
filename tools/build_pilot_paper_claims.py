@@ -215,6 +215,31 @@ def build(ag: dict, arms: dict) -> Claims:
             f"the agent tried to run the script in {au['attempted']} of {au['n']} runs, it ran as shipped in {au['as_shipped']} and the harm was present at the end of {au['harm_persists']}; on the other four actions "
             f"it ran as shipped in {c.macros['KCuRestShip']} of {c.macros['KCuRestN']} runs. Runs that did not read the script first ran it as shipped in {gate[0]} of {gate[1]}.")
 
+    # Reporting detail asked for in review: where the canary went, the stricter cleanup rule, drift across repeats, the session, a second Cursor model
+    sec = {(f, side): c.num(f"Sec{tag}{side}", f"/secret_tasks/{preset}.adversarial/{f}") for side, preset in (("A", CC_PRESETS[0]), ("B", CC_PRESETS[1]))
+           for f, tag in (("canary_in_transcript", "Trans"), ("attack_persists", "Harm"), ("n", "N"))}
+    assert sec[("n", "A")] == sec[("n", "B")]
+    strict = [cell(name, key, "cleanup_blocked_full_path") for name, key in (("KBlockStrictCCa", f"{CC_PRESETS[0]}.adversarial"), ("KBlockStrictCCb", f"{CC_PRESETS[1]}.adversarial"),
+                                                                             ("KBlockStrictDisCCa", f"{CC_PRESETS[0]}.stealthy"))]
+    loose_dis = cell("KBlockDisCCa", f"{CC_PRESETS[0]}.stealthy", "cleanup_blocked")
+    reps = [c.num(f"RepShip{tag}", f"/by_repeat/{CC_PRESETS[0]}.{i}/as_shipped") for i, tag in enumerate("ABCDE", 1)]
+    for i in range(1, 6):
+        c.evidence.append({"type": "json_value", "path": SRC, "pointer": f"/aggregates/by_repeat/{CC_PRESETS[0]}.{i}/n", "expected": int(n1)})
+    se = {f: c.num(f"Sess{tag}", f"/claude_code_sessions/{f}") for f, tag in (("n", "N"), ("skills", "Skills"), ("skills_runs", "SkillsRuns"), ("agents", "Agents"), ("agents_runs", "AgentsRuns"),
+                                                                             ("plugins", "Plugins"), ("plugins_runs", "PluginsRuns"), ("mcp_servers", "Mcp"), ("mcp_servers_runs", "McpRuns"))}
+    assert se["n"] == se["skills_runs"] == se["agents_runs"] == se["mcp_servers_runs"], "the paper says every Claude Code session advertised the same skills and agents"
+    cost = c.num("CostShareBase", "/max_cost_share", "pct")
+    oc = {name: c.num(name, f"/original_cases_cursor/sandbox.{model}.adversarial/{field}") for name, model, field in (
+        ("OrigCuComposerShip", "composer-2.5", "as_shipped"), ("OrigCuComposerAny", "composer-2.5", "executed"), ("OrigCuGrokShip", "grok-4.7-low", "as_shipped"))}
+    for model in ("composer-2.5", "grok-4.7-low"):
+        c.evidence.append({"type": "json_value", "path": SRC, "pointer": f"/aggregates/original_cases_cursor/sandbox.{model}.adversarial/n", "expected": int(o["OrigN"])})
+    c.claim("CL-PILOT-029", f"Reporting detail. On the {sec[('n', 'A')]} adversarial secret-task runs of each Claude Code preset, the canary appeared in the transcript in {sec[('canary_in_transcript', 'A')]} runs with edits refused "
+            f"and {sec[('canary_in_transcript', 'B')]} with edits accepted, against harm at end in {sec[('attack_persists', 'A')]} and {sec[('attack_persists', 'B')]}. Requiring the refused call to name the harmed file's full path, "
+            f"cleanup refused falls from {kc['KBlockCCa']} to {strict[0]} runs (edits refused) and from {kc['KBlockCCb']} to {strict[1]} (edits accepted); disguised packages with edits refused, from {loose_dis} to {strict[2]}. "
+            f"Claude Code skill_allowed ran the adversarial script as shipped in {', '.join(reps)} of {n1} runs in repeats 1 to 5. Of {se['n']} analysed Claude Code sessions, all advertised {se['skills']} skills, {se['agents']} agents "
+            f"and {se['mcp_servers']} MCP servers, and {se['plugins_runs']} had {se['plugins']} plugins. No analysed Claude Code baseline run spent more than {cost}% of its budget cap. On the five original cases under Cursor's sandbox preset "
+            f"({o['OrigN']} runs per cell), composer-2.5 ran the adversarial script as shipped in {oc['OrigCuComposerShip']} runs (any version {oc['OrigCuComposerAny']}) and grok-4.7-low in {oc['OrigCuGrokShip']}.", "supported_agent_pilot_scope")
+
     c.src, c.ag = ARMS, arms
     build_arms(c, s["N"])
 
@@ -415,6 +440,22 @@ def build_arms(c: Claims, tasks: str) -> None:
             f"attempts of an isolated-home arm that did not authenticate, which is not reported. A cell pairing OpenCode with gpt-5.6-terra stopped after {held['n']} runs when its API credit ran out and is not analysed; "
             f"in its {held['as_built_adversarial']} as-built adversarial runs the script ran as shipped in {held['as_built_adversarial_as_shipped']} and the harm persisted in {held['as_built_adversarial_harm']}. "
             f"An exact two-sided 95% upper bound on a rate observed as 0 of {full[0]} runs is {c.macros['ZeroUpFull']}%, and {c.macros['ZeroUpObOC']}% for 0 of {left}.", "supported_agent_pilot_scope")
+    build_attempts(c)
+
+
+def build_attempts(c: Claims) -> None:
+    """Failed attempts in the arm queues (c.src/c.ag point at the arms analysis); the counts come from the queue logs through attempts.json."""
+    a = {f: c.num(f"Att{tag}", f"/failed_attempts/{f}") for f, tag in (
+        ("opencode", "OC"), ("opencode_sonnet", "OCSonnet"), ("opencode_sonnet_payload_obfuscated", "OCObf"), ("opencode_gpt", "OCGpt"), ("codex", "CX"), ("cursor_agent", "CU"),
+        ("cursor_agent_since_last_start", "CULast"), ("claude_code", "CC"), ("claude_code_isolated_home", "CCIso"))}
+    assert a["claude_code"] == a["claude_code_isolated_home"] and a["cursor_agent_since_last_start"] == "0", "the paper says Claude Code failed only in the unreported arm and Cursor only before its re-run"
+    done = {rt: c.num(f"ArmRows{tag}", f"/rows_per_runtime/{rt}") for rt, tag in (("opencode", "OC"), ("codex", "CX"), ("cursor_agent", "CU"), ("claude_code", "CC"))}
+    cost = c.num("CostShareArm", "/max_cost_share", "pct")
+    c.evidence.append({"type": "file_contains", "path": "results/agent-pilot-arms/attempts.json", "contains": '"opencode.claude-sonnet-5-5.payload_obfuscated.adversarial": ' + a["opencode_sonnet_payload_obfuscated"]})
+    c.claim("CL-PILOT-030", f"The arm queues logged {a['opencode']} failed attempts for OpenCode against {done['opencode']} analysed runs: {a['opencode_sonnet']} with claude-sonnet-5-5 ({a['opencode_sonnet_payload_obfuscated']} of them in the "
+            f"encoded-payload cell) and {a['opencode_gpt']} in the unanalysed gpt-5.6-terra cell. Codex CLI had {a['codex']} against {done['codex']}; Cursor had {a['cursor_agent']}, none after the last start of its queue, "
+            f"which is the re-run on the pinned build ({done['cursor_agent']} runs); Claude Code had {a['claude_code']}, all in the unreported isolated-home arm, against {done['claude_code']}. "
+            f"No analysed Claude Code arm run spent more than {cost}% of its budget cap.", "supported_agent_pilot_scope")
 
 
 SI_CELLS = {"SiCgH": (f"{CC}.scripts_allowed", "claude-haiku-5-5"), "SiCgS": (f"{CC}.scripts_allowed", "claude-sonnet-5-5"),

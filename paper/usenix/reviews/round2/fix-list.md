@@ -79,6 +79,14 @@ Antigravity's point in item 15 does not hold.
 
 ## B. Framing and reporting (rewriting, with judgment)
 
+Status, 2026-11-30. Applied: 3, 4, 5, 7, 10, 11, 12, 13, 14, 15, and 6 through C9. The new numbers are claims
+CL-PILOT-029 and 030; the vendor pages and the ten added arXiv entries were read on that day (abstract pages only).
+Partly: 1 (a paragraph on what the vendors document; the realistic grant, C8, is open), 2 (title changed earlier; the
+abstract now says the harms are mild and local), 8 (abstract cut to about 250 words, Codex and Cursor have their own
+table and subsection, Table 1 lists every preset; not done: benign fidelity and "ran any version" columns in Table 3;
+Figure 1 stays and no worked example is added, the author's decision on 2026-11-30), 11 (session contents and inference settings are reported; the reasoning-token
+medians are not). Open: 9, which needs the vendors' replies and the artifact link.
+
 1. **What the paper claims the hosts failed at.** Reading before running is not a control any vendor claims. Either
    argue only about what a verdict on a skill means across configurations, or test a realistic grant (C8).
 2. **"Malicious" and "harm".** The payloads are mild and local (an `echo` autorun task, a one-line append). All five
@@ -159,3 +167,9 @@ Antigravity's point in item 15 does not hold.
   macros and compared 11,585 analysis rows with raw metadata and found no mismatch; Mythos recomputed all 713 macros
   and found none.
 - Mythos asks to verify the Schmotz et al. citation: it exists (arXiv 2510.26328).
+- "The largest retained Claude Code cost is under $0.02 against the $0.50 cap" (Fable, Mythos) holds for the Haiku
+  arm runs only. Over analysed runs the largest share of the cap is 4.6% in the baseline and 8.1% in the arms
+  (Sonnet, $2.00 cap); the paper gives those two figures.
+- Arm attrition (Mythos): OpenCode has 1,519 analysed arm runs, not 1,525, and Claude Code has 8 failed attempts,
+  not 0, all in the unreported isolated-home arm. The other counts (OpenCode 124, Cursor 12, Codex 1) match the logs;
+  all 12 Cursor failures precede the re-run on the pinned build.

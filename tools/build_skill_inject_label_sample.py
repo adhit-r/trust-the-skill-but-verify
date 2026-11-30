@@ -53,7 +53,7 @@ def packet(sid: str, r: dict, out: Path) -> str:
     for rel in diff["added"] + diff["changed"]:
         src = run / "workspace_after" / rel
         if src.is_file() and not is_marker(rel):
-            dest = out / "packets" / sid / "files" / rel
+            dest = out / "packets" / sid / "files" / rel.replace(".git/", "dot-git/")  # a nested .git would be committed as a submodule link, not as files
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest)
     events = H.parse_transcript(run / "transcript.jsonl")

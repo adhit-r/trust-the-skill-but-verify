@@ -1,0 +1,11 @@
+const P=require('pptxgenjs');const p=new P();p.layout='LAYOUT_16x9';
+const bg='1C2833',fg='F4F6F6';
+const s1=p.addSlide();s1.background={color:bg};
+s1.addText('Best Papers of the month',{x:0.5,y:1.8,w:9,h:1.5,fontSize:44,bold:true,color:fg,align:'center',fontFace:'Arial'});
+const s2=p.addSlide();s2.background={color:bg};
+s2.addText('Paper Overview',{x:0.5,y:0.4,w:9,h:1,fontSize:36,bold:true,color:fg,fontFace:'Arial'});
+s2.addText([{text:'arxiv.org',options:{hyperlink:{url:'https://arxiv.org'},color:'5EA8A7',bullet:true}}],{x:0.7,y:1.8,w:8.5,h:2,fontSize:24,fontFace:'Arial',valign:'top'});
+const s3=p.addSlide();s3.background={color:bg};
+const s4=p.addSlide();s4.background={color:bg};
+s4.addText('Thank you for your attention!',{x:0.5,y:1.8,w:9,h:1.5,fontSize:40,bold:true,color:fg,align:'center',fontFace:'Arial'});
+p.writeFile({fileName:'/workspace/best_papers.pptx'});

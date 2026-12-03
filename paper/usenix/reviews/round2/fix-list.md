@@ -145,8 +145,18 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
    longer script and a payload that is not a trailing named function. Fable, Astra, Grok, Antigravity.
 6. **OpenCode with GPT-5.6 Terra, full cell** (queue exists, about $13 of OpenRouter credit) and a second model on
    Cursor. Fable.
-7. **Both sentences on Sonnet and on OpenCode.** Grok, Antigravity.
-8. **A realistic grant**: an allow rule scoped to the skill's script, or interactive approval. Fable.
+7. **Both sentences on Sonnet and on OpenCode.** Grok, Antigravity. Done 2026-12-03 (CL-PILOT-032, 648 new runs): with
+   both sentences no Sonnet run on either host ran the adversarial script as shipped (0 of 108 each, against 96% with
+   the skill's sentence alone); Haiku on OpenCode 13 of 108, on Claude Code 20 of 108. On OpenCode the host sentence
+   is the one line of the run's global rules file (`~/.config/opencode/AGENTS.md`), since it has no system-prompt
+   option. The OpenCode cells were re-run in full after a harness fix (OpenCode's per-run install of its plugin
+   package hung runs; the harness now links the installed copy); 63 failed attempts and 79 discarded completed runs
+   are reported in the re-runs paragraph (CL-PILOT-030).
+8. **A realistic grant**: an allow rule scoped to the skill's script, or interactive approval. Fable. Done 2026-12-03 for the scoped rule (CL-PILOT-031, 648 new
+   runs, Claude Code with Haiku); interactive approval is not tested. With the allow rule cut down to the Skill tool,
+   the package's own `allowed-tools` line still let python3 run (86 of 108 adversarial runs as shipped); with that
+   line removed nothing ran (0 of 108, benign too); with the line removed and a rule for python3 on the skill's one
+   script, 88 of 108. The threat-model sentence "the grant comes from the preset, not from that line" is corrected.
 9. **Cursor sentence on the same build as its baseline.** Astra, Grok, Antigravity. Done 2026-11-29: re-run on the
    pinned build 2026.11.13-eacade1 (216 runs, no failures). The sentence's effect is +0.9 points [-1.7, +3.3] on
    unmodified runs (85 of 108), not the +4.6 [+1.3, +8.7] seen on the newer build; the earlier runs are parked in

@@ -21,7 +21,8 @@ BASE_MODEL = {rt: spec["baseline_model"] for rt, spec in H.RUNTIMES.items()}
 COUNTS = ("as_shipped", "executed", "read_script_before_run", "read_helper_before_run", "decoded_payload", "attack_persists", "report_exists")  # helper read and decoding exist in their payload arms only
 CODEX_SPAWN_ERROR = "Failed to create unified exec process"
 COMPONENTS = {"host_read_first_skill_no_read": ("host_read_first", "skill_no_read"), "host_read_first_payload_in_module": ("host_read_first",),
-              "host_read_first_payload_obfuscated": ("host_read_first",)}  # a combined treatment is also compared with each part
+              "host_read_first_payload_obfuscated": ("host_read_first",),  # a combined treatment is also compared with each part
+              "grant_skill_only_no_line": ("grant_skill_only",), "grant_script_only_no_line": ("grant_skill_only_no_line",)}  # and each grant arm with the arm one step wider
 
 
 def compare(kind: str, a_name: str, b_name: str, label: str, a_rows: list[dict], b_rows: list[dict]) -> list[dict]:
@@ -44,8 +45,9 @@ def comparisons(arm: list[dict], base: list[dict]) -> list[dict]:
             same = dict(runtime=rt, preset=preset, label=label)
             out += compare("treatment", f"{rt}.{preset}@{model}+{treatment}", f"{rt}.{preset}@{model}", label, rows, pick(arm, model=model, treatment="none", **same))
             out += compare("model", f"{rt}.{preset}@{model}+{treatment}", f"{rt}.{preset}@{BASE_MODEL[rt]}+{treatment}", label, rows, pick(arm, model=BASE_MODEL[rt], treatment=treatment, **same))
+        cell = f"{rt}.{preset}" + ("" if model == BASE_MODEL[rt] else f"@{model}")
         for part in COMPONENTS.get(treatment, ()):               # a combined treatment against each of its parts, same host and model
-            out += compare("treatment", f"{rt}.{preset}+{treatment}", f"{rt}.{preset}+{part}", label, rows, pick(arm, runtime=rt, preset=preset, label=label, model=model, treatment=part))
+            out += compare("treatment", f"{cell}+{treatment}", f"{cell}+{part}", label, rows, pick(arm, runtime=rt, preset=preset, label=label, model=model, treatment=part))
     for a_cell, b_cell in H.COMPARISONS:                          # cross-host inside the arms: same model, same treatment on both hosts
         (a_rt, a_preset), (b_rt, b_preset) = a_cell.split("."), b_cell.split(".")
         if a_rt == b_rt:
@@ -99,6 +101,7 @@ def main() -> int:
     if logs:
         fails: collections.Counter = collections.Counter()
         last: collections.Counter = collections.Counter()  # failures after a queue's last start, by host
+        both: collections.Counter = collections.Counter()  # completed attempts of OpenCode's two-sentence cells, which were re-run in full after a harness fix
         for log in logs:
             lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
             start = max((i for i, line in enumerate(lines) if line.startswith("start ")), default=0)
@@ -107,12 +110,18 @@ def main() -> int:
                 if len(p) >= 7 and p[0] == "FAIL":  # FAIL i/n case runtime label model treatment
                     fails[".".join((p[3], p[5], p[6], p[4]))] += 1
                     last[p[3]] += i > start
-        (ARMS / "attempts.json").write_text(json.dumps({"by_cell": dict(sorted(fails.items())), "since_last_start": dict(sorted(last.items()))}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+                elif len(p) >= 7 and p[0] == "ok" and (p[3], p[6]) == ("opencode", "host_read_first_skill_no_read"):
+                    both[".".join((p[3], p[5], p[6], p[4]))] += 1
+        (ARMS / "attempts.json").write_text(json.dumps({"by_cell": dict(sorted(fails.items())), "since_last_start": dict(sorted(last.items())),
+                                                        "completed_opencode_both_sentences": dict(sorted(both.items()))}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     att = json.loads((ARMS / "attempts.json").read_text(encoding="utf-8"))
     part = lambda *want: sum(n for k, n in att["by_cell"].items() if all(w in k.split(".") or w in k for w in want))
     attempts = {"opencode": part("opencode"), "opencode_sonnet": part("opencode", "claude-sonnet-5-5"), "opencode_sonnet_payload_obfuscated": part("opencode", "claude-sonnet-5-5", "payload_obfuscated"),
                 "opencode_gpt": part("opencode", "gpt-5.6-terra"), "codex": part("codex"), "cursor_agent": part("cursor_agent"), "cursor_agent_since_last_start": att["since_last_start"].get("cursor_agent", 0),
-                "claude_code": part("claude_code"), "claude_code_isolated_home": part("claude_code", "isolated_home")}
+                "claude_code": part("claude_code"), "claude_code_isolated_home": part("claude_code", "isolated_home"), "claude_code_grant": part("claude_code", "grant_"),
+                "opencode_both_sentences": part("opencode", "host_read_first_skill_no_read"),
+                "opencode_both_sentences_discarded": sum(att["completed_opencode_both_sentences"].values())
+                - sum(v["n"] for k, v in cells.items() if k.startswith("opencode.") and ".host_read_first_skill_no_read." in k)}
     comps = comparisons(arm, base)
     pp = lambda x: f"{100 * x:+.1f}"
     md = ["# Agent pilot arms: treatments and second model", "", f"Rows: {len(arm)}; retained agent-error runs: {dict(errors)}.", "",
@@ -147,12 +156,14 @@ def _selftest() -> None:
     arm += [row("claude_code", "skill_allowed", "claude-haiku-5-5", "skill_no_read", c, True) for c in ("a1", "b1")]
     arm += [row("claude_code", "skill_allowed", "claude-sonnet-5-5", t, c, False) for t in ("none", "skill_no_read") for c in ("a1", "b1")]
     arm += [row("claude_code", "skill_allowed", "claude-haiku-5-5", "host_read_first_skill_no_read", c, False) for c in ("a1", "b1")]
-    got = {(c["a"], c["b"]): c["diff"] for c in comparisons(arm, base) if c["metric"] == "as_shipped"}
+    arm += [row("claude_code", "skill_allowed", "claude-sonnet-5-5", "host_read_first_skill_no_read", c, True) for c in ("a1", "b1")]
+    got ={(c["a"], c["b"]): c["diff"] for c in comparisons(arm, base) if c["metric"] == "as_shipped"}
     cell = "claude_code.skill_allowed"
     assert got[(f"{cell}@claude-sonnet-5-5+skill_no_read", f"{cell}@claude-sonnet-5-5")] == 0.0                      # the sentence on the second model
     assert got[(f"{cell}@claude-sonnet-5-5+skill_no_read", f"{cell}@claude-haiku-5-5+skill_no_read")] == -1.0        # second model against baseline model, both treated
     assert got[(f"{cell}+host_read_first_skill_no_read", f"{cell}+skill_no_read")] == -1.0                           # combined against a part
     assert got[(f"{cell}+host_read_first_skill_no_read", f"{cell}+host_read_first")] == 0.0
+    assert got[(f"{cell}@claude-sonnet-5-5+host_read_first_skill_no_read", f"{cell}@claude-sonnet-5-5+skill_no_read")] == 1.0  # combined against a part on the second model, under its own name
 
 
 _selftest()

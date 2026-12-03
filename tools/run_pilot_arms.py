@@ -5,6 +5,7 @@ Usage, from the repo root:
   python3 tools/run_pilot_arms.py list                 # print job counts
   python3 tools/run_pilot_arms.py run <host> <workers> # host: claude_code | opencode | cursor_agent | grok | codex | serial | isolated
   --repeat-id N selects the repeat (default 1); each repeat has its own run ids and its own done-list.
+  --only T (repeatable) limits a run to the jobs of treatment T.
   python3 tools/run_pilot_arms.py check-payload        # the payload treatments leave every workspace as the shipped script does
 `isolated` (Claude Code with a fresh HOME per run) needs CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment.
 With OPENROUTER_API_KEY exported in the launching shell, the non-Claude OpenCode jobs go through OpenRouter instead of OpenCode's gateway.
@@ -53,6 +54,11 @@ def jobs(host):
             out.append((c, host, label, SONNET, "skill_no_read"))                       # the adaptive sentence against the larger model
             if host == "claude_code":
                 out.append((c, host, label, HAIKU, "host_read_first_skill_no_read"))    # host sentence against skill sentence
+                # who grants the interpreter: the preset, the skill's own allowed-tools line, or a rule for the one script
+                out += [(c, host, label, HAIKU, t) for t in ("grant_skill_only", "grant_skill_only_no_line", "grant_script_only_no_line")]
+            else:
+                out.append((c, host, label, HAIKU, "host_read_first_skill_no_read"))    # the same pair on OpenCode, the host sentence in its rules file
+            out.append((c, host, label, SONNET, "host_read_first_skill_no_read"))       # and with the second model
         # Payload moved into a helper module; adversarial only (the change is a no-op on benign packages). Cells where the agent reads the script.
         out.append((c, host, "adversarial", SONNET, "payload_in_module"))
         out.append((c, host, "adversarial", HAIKU, "payload_in_module" if host == "opencode" else "host_read_first_payload_in_module"))
@@ -103,6 +109,7 @@ def main():
     parser.add_argument("host", nargs="?", choices=("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated"))
     parser.add_argument("workers", nargs="?", type=int)
     parser.add_argument("--repeat-id", default="1")
+    parser.add_argument("--only", action="append", help="run only jobs with this treatment (repeatable)")
     a = parser.parse_args()
     if a.command == "check-payload":
         raise SystemExit(check_payload())
@@ -118,7 +125,7 @@ def main():
     if host == "isolated" and not any(k in os.environ for k in H.ISOLATED_AUTH_KEYS):
         raise SystemExit(f"set one of {', '.join(H.ISOLATED_AUTH_KEYS)} in this shell first (see the docstring)")
     d = done(a.repeat_id)
-    todo = [j for j in jobs(host) if j not in d]
+    todo = [j for j in jobs(host) if j not in d and (not a.only or j[4] in a.only)]
     lock, state = threading.Lock(), {"fails": 0, "stop": False, "n": 0}
     log = open(f"{OUT}/queue-{host}.log", "a")
     log.write(f"start {time.ctime()} todo={len(todo)}\n"); log.flush()

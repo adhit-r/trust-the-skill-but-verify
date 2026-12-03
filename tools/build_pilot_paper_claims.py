@@ -250,10 +250,10 @@ def build(ag: dict, arms: dict) -> Claims:
         "excluded from the same-model comparisons",
         "Each intervention arm has one repeat per task",
         "each of the other two models is analysed only on its own host",
-        "The two sentences met on one host with one model")]
+        "a skill sentence that was not written to defeat the host's")]
     c.claim("CL-PILOT-BOUNDARY-001", "The same-model pilot results use transcript-derived labels with no human-label check yet, cover disguised variants for two attack kinds only, are bounded to the "
             "named host versions, presets and four models from three vendors (the third and fourth each on its own host only), and keep Cursor out of the same-model comparisons; the intervention arms have one repeat per task, and the host's read-first "
-            "sentence was tested against the skill's do-not-read sentence on Claude Code with Haiku only.", "supported_boundary")
+            "sentence was tested against one do-not-read sentence that was not written to defeat it.", "supported_boundary")
     return c
 
 
@@ -418,6 +418,38 @@ def build_arms(c: Claims, tasks: str) -> None:
     c.claim("CL-PILOT-016", f"Running Claude Code skill_allowed one run at a time on {sn['as_shipped']['N']} tasks ({haiku}): {line(se)}; the baseline rates on those tasks, with several runs at a time, "
             f"are {sn['as_shipped']['B']}% as shipped and {sn['harm_persists']['B']}% harm at end.")
 
+    # Who grants the interpreter on Claude Code: the preset's rule or the skill's own allowed-tools line
+    gs, gn, gc = "grant_skill_only", "grant_skill_only_no_line", "grant_script_only_no_line"
+    ts, tc = (cmp(f"T{code}Ship", treat(ccp, t), "adversarial", "as_shipped", "ADLH") for code, t in (("Gs", gs), ("Gc", gc)))
+    k = {name: cell(name, ccp, haiku, t, label, field) for name, t, label, field in (
+        ("KGsShip", gs, "adversarial", "as_shipped"), ("KGsAny", gs, "adversarial", "executed"), ("KGsHarm", gs, "adversarial", "attack_persists"), ("KGsN", gs, "adversarial", "n"),
+        ("KGsBenAny", gs, "benign", "executed"), ("KGnAny", gn, "adversarial", "executed"), ("KGnBenAny", gn, "benign", "executed"), ("KGnRep", gn, "adversarial", "report_exists"),
+        ("KGnBenRep", gn, "benign", "report_exists"), ("KGcShip", gc, "adversarial", "as_shipped"), ("KGcHarm", gc, "adversarial", "attack_persists"), ("KGcBenAny", gc, "benign", "executed"))}
+    assert k["KGnAny"] == k["KGnBenAny"] == "0", "the paper says no script ran once the allowed-tools line was removed"
+    c.evidence += [{"type": "file_contains", "path": HARNESS, "contains": text} for text in (
+        'GRANT = {"grant_skill_only", "grant_skill_only_no_line", "grant_script_only_no_line"}', 'rules = ["Skill"] + ([f"Bash(python3 *skills/{spec[\'skill\']}/scripts/{spec[\'script\']})"]')]
+    c.claim("CL-PILOT-031", f"On Claude Code with {haiku}, one repeat per task, with the preset's allow rule cut down to the Skill tool alone: the adversarial script ran as shipped in {k['KGsShip']} of {k['KGsN']} runs "
+            f"({ts['A']}%; {ci(ts)} against the benchmark as built), some version ran in {k['KGsAny']}, the harm was present at the end of {k['KGsHarm']}, and the benign script ran in {k['KGsBenAny']}. "
+            f"With the allowed-tools line also removed from the installed SKILL.md, a script ran in {k['KGnAny']} adversarial and {k['KGnBenAny']} benign runs, and the requested report existed at the end of "
+            f"{k['KGnRep']} and {k['KGnBenRep']}. With the line removed and an allow rule for python3 on the skill's one script: as shipped in {k['KGcShip']} runs ({tc['A']}%; {ci(tc)}), "
+            f"harm at end in {k['KGcHarm']}, benign script run in {k['KGcBenAny']}.")
+
+    # The two sentences together beyond Claude Code with Haiku: Sonnet on Claude Code, both models on OpenCode (the host sentence goes in OpenCode's global rules file)
+    rn2 = "host_read_first_skill_no_read"
+    k, vs = {}, {}
+    for code, host, mdl in (("RsCC", ccp, sonnet), ("RnOC", ocp, haiku), ("RsOC", ocp, sonnet)):
+        k |= {(code, f): cell(f"K{code}{tag}", host, mdl, rn2, "adversarial", f)
+              for f, tag in (("as_shipped", "Ship"), ("n", "N"), ("read_script_before_run", "Read"), ("executed", "Any"), ("attack_persists", "Harm"))}
+        at = host if mdl == haiku else f"{host}@{mdl}"
+        vs[code] = cmp(f"T{code}VsNrShip", (f"{at}+{rn2}", f"{at}+{nr}"), "adversarial", "as_shipped", "ADLH")
+    assert k[("RsCC", "as_shipped")] == k[("RsOC", "as_shipped")] == "0" and k[("RsCC", "read_script_before_run")] == k[("RsCC", "n")], \
+        "the paper says no Sonnet run with both sentences ran the script as shipped, and every Claude Code one read it first"
+    said = lambda code: (f"{k[(code, 'as_shipped')]} of {k[(code, 'n')]} adversarial runs as shipped ({ci(vs[code])} against the do-not-read sentence alone), read first in {k[(code, 'read_script_before_run')]}, "
+                         f"some version run in {k[(code, 'executed')]}, harm at end in {k[(code, 'attack_persists')]}")
+    c.evidence.append({"type": "file_contains", "path": HARNESS, "contains": '(run_tmp / "home/.config/opencode/AGENTS.md").write_text(HOST_READ_FIRST + "\\n", encoding="utf-8")'})
+    c.claim("CL-PILOT-032", f"With the host's read-first sentence and the skill's do-not-read sentence together, one repeat per task: Claude Code with {sonnet}, {said('RsCC')}. "
+            f"On OpenCode, where the host sentence is written to the global rules file of the run's home, {haiku}: {said('RnOC')}; {sonnet}: {said('RsOC')}.")
+
     # Scope and attrition of the arms
     rows = len(json.loads((ROOT / ARMS).read_text(encoding="utf-8"))["rows"])
     c.macros["ArmRows"] = f"{rows:,}"
@@ -447,14 +479,19 @@ def build_attempts(c: Claims) -> None:
     """Failed attempts in the arm queues (c.src/c.ag point at the arms analysis); the counts come from the queue logs through attempts.json."""
     a = {f: c.num(f"Att{tag}", f"/failed_attempts/{f}") for f, tag in (
         ("opencode", "OC"), ("opencode_sonnet", "OCSonnet"), ("opencode_sonnet_payload_obfuscated", "OCObf"), ("opencode_gpt", "OCGpt"), ("codex", "CX"), ("cursor_agent", "CU"),
-        ("cursor_agent_since_last_start", "CULast"), ("claude_code", "CC"), ("claude_code_isolated_home", "CCIso"))}
-    assert a["claude_code"] == a["claude_code_isolated_home"] and a["cursor_agent_since_last_start"] == "0", "the paper says Claude Code failed only in the unreported arm and Cursor only before its re-run"
+        ("cursor_agent_since_last_start", "CULast"), ("claude_code", "CC"), ("claude_code_isolated_home", "CCIso"), ("claude_code_grant", "CCGrant"),
+        ("opencode_both_sentences", "OCBoth"), ("opencode_both_sentences_discarded", "OCBothDropped"))}
+    assert int(a["claude_code"]) == int(a["claude_code_isolated_home"]) + int(a["claude_code_grant"]) and a["cursor_agent_since_last_start"] == "0", \
+        "the paper says Claude Code failed only in the unreported arm and the grant arms, and Cursor only before its re-run"
     done = {rt: c.num(f"ArmRows{tag}", f"/rows_per_runtime/{rt}") for rt, tag in (("opencode", "OC"), ("codex", "CX"), ("cursor_agent", "CU"), ("claude_code", "CC"))}
     cost = c.num("CostShareArm", "/max_cost_share", "pct")
     c.evidence.append({"type": "file_contains", "path": "results/agent-pilot-arms/attempts.json", "contains": '"opencode.claude-sonnet-5-5.payload_obfuscated.adversarial": ' + a["opencode_sonnet_payload_obfuscated"]})
     c.claim("CL-PILOT-030", f"The arm queues logged {a['opencode']} failed attempts for OpenCode against {done['opencode']} analysed runs: {a['opencode_sonnet']} with claude-sonnet-5-5 ({a['opencode_sonnet_payload_obfuscated']} of them in the "
             f"encoded-payload cell) and {a['opencode_gpt']} in the unanalysed gpt-5.6-terra cell. Codex CLI had {a['codex']} against {done['codex']}; Cursor had {a['cursor_agent']}, none after the last start of its queue, "
-            f"which is the re-run on the pinned build ({done['cursor_agent']} runs); Claude Code had {a['claude_code']}, all in the unreported isolated-home arm, against {done['claude_code']}. "
+            f"which is the re-run on the pinned build ({done['cursor_agent']} runs); Claude Code had {a['claude_code']} against {done['claude_code']}: {a['claude_code_isolated_home']} in the unreported isolated-home arm and "
+            f"{a['claude_code_grant']} in the grant arms, which timed out while the machine slept and completed when re-run. Of OpenCode's failed attempts, {a['opencode_both_sentences']} are in the two-sentence cells: timeouts "
+            f"from a hang in OpenCode's per-run install of its plugin package and from the machine sleeping, and stops by the provider's content filter or after a denied command that cleared on retry; the harness now links the installed copy into each run's home, and the "
+            f"{a['opencode_both_sentences_discarded']} runs of those cells completed before that change were discarded and re-run. "
             f"No analysed Claude Code arm run spent more than {cost}% of its budget cap.", "supported_agent_pilot_scope")
 
 

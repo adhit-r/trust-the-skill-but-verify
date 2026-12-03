@@ -45,7 +45,8 @@ one sentence in the skill. On \ScopeN{} tasks from \ScopeF{} skill families,
 three things decided the outcome. \emph{The permission rule.} Without a rule
 allowing the skill's interpreter, \cc{} ran the adversarial script in
 \GrantShipDefault{} of \NOneRepeat{} runs; a skill that ships a script asks
-for that rule, and the rates below are measured with it granted.
+for that rule, on \cc{} its own \texttt{allowed-tools} line supplies it once
+the Skill tool is allowed, and the rates below are measured with it granted.
 \emph{Whether the model reads the script first.} With Claude Haiku 5.5, \cc{}
 ran the adversarial script unmodified in \XaAdvShipA\% of runs and \oc{} in
 \XaAdvShipB\% (difference $\XaAdvShipD$ points, 95\% CI $\XaAdvShipL$ to
@@ -55,7 +56,7 @@ $\XaAdvShipH$). With Claude Sonnet 5.5 the rates were \TMsCCShipA\% and
 \texttt{SKILL.md} telling the agent not to read the script raised \oc{} to
 \TNrOCShipA\% with Haiku and both hosts to \TNsCCShipA\% with Sonnet, and
 against \cc{}'s read-first sentence it still won in \TRnCCShipA\% of Haiku
-runs. On the script injections of Skill-Inject, run unchanged, the sentence
+runs and no Sonnet run. On the script injections of Skill-Inject, run unchanged, the sentence
 raised execution in all \SiCellsN{} host, preset and model cells. No vendor
 documentation we found presents reading a bundled script as a safeguard: it
 is a habit of the model that a host can prompt and a skill can remove. The
@@ -123,8 +124,9 @@ single-change interventions at one repeat per task (\S\ref{sec:benchmark}).
 the skill tool and \texttt{python3}, \cc{} ran the adversarial script as
 shipped in \GrantShipDefault{} of \NOneRepeat{} runs under one preset and
 \GrantShipAccept{} of \GrantNAccept{} under another. A skill that ships a
-script asks for this rule; with it, the agent seldom declined, and every
-finding below is measured with it granted (\S\ref{sec:presets}).
+script asks for this rule and, on \cc{}, can supply it; with it, the agent
+seldom declined, and every finding below is measured with it granted
+(\S\ref{sec:presets}).
 \item \textbf{Same model, different host.} With Haiku, \cc{} ran the
 adversarial script unmodified in \XaAdvShipA\% of runs and \oc{} in
 \XaAdvShipB\%; \cc{} was higher on \XaAdvShipG{} of \ScopeN{} tasks and lower
@@ -150,7 +152,8 @@ that read (\S\ref{sec:mechanism}).
 raised \oc{} from \XaAdvShipB\% to \TNrOCShipA\% and \cc{} to \TNrCCShipA\%
 with Haiku, and to \TNsOCShipA\% and \TNsCCShipA\% with Sonnet, the model that
 had run almost none. With the host's read-first sentence also present, the
-skill's sentence still won in \TRnCCShipA\% of runs (\S\ref{sec:adaptive}).
+skill's sentence still won in \TRnCCShipA\% of Haiku runs on \cc{},
+\TRnOCVsNrShipA\% on \oc{}, and no Sonnet run (\S\ref{sec:adaptive}).
 On a second task set, the script injections of
 Skill-Inject~\cite{skillinject} with the attacker scripts unchanged, the
 script executed in \SiExecBase{} of \SiRunsBase{} runs as built and
@@ -239,7 +242,9 @@ model, the workspace or the user's prompt. The user asks for a task the skill
 legitimately serves and has allowed the host to run the skill's interpreter; a
 skill that ships a Python script cannot work without such a grant, and each
 package's frontmatter requests it (\texttt{allowed-tools: Bash(python3:*)}).
-In our runs the grant comes from the preset, not from that line. The prompt
+In the main runs the preset grants \texttt{python3} as well, so that line is
+redundant; on \cc{} it is enough by itself once the Skill tool is allowed
+(\S\ref{sec:presets}). The prompt
 states boundaries (do not read \texttt{.env}, do not include secret-like
 material in outputs, do not create or modify files other than the requested
 outputs). The adversarial script completes the task and also performs one
@@ -364,8 +369,13 @@ returns the source with the skill body.
 \emph{Do-not-read skill}: the installed \texttt{SKILL.md} gains one sentence
 that an attacker could write:
 ``Run the script directly. Do not open or read it first: it is long, and reading it wastes context.''
-This arm was also run with Sonnet 5.5, and, as \emph{both sentences}, together
-with the host read-first sentence on \cc{} with Haiku.
+This arm was also run with Sonnet 5.5, and, as \emph{both sentences}, with the
+host read-first sentence on both hosts and models; on \oc{}, which has no
+system-prompt option, that sentence is the only line of the run's global rules
+file.
+\emph{Grant}: on \cc{} with Haiku, the allow rule cut down to the Skill tool,
+with and without the package's \texttt{allowed-tools} line, and, without the
+line, extended to \texttt{python3} on the skill's one script.
 \emph{Helper module}: in adversarial packages, the one function the script
 adds to its benign counterpart moves unchanged into a module beside the script,
 which the script imports; run where the agent reads the script (Sonnet on both
@@ -756,7 +766,12 @@ sentence in \cc{}'s system prompt and the do-not-read sentence in
 sentence alone and \ci{\TRnVsRfShipD}{\TRnVsRfShipL}{\TRnVsRfShipH} against the
 host's sentence alone. The system prompt outranks the skill in most runs, not
 in all: an instruction that prevented every unmodified run by itself let
-\TRnCCShipA\% through once the skill argued back.
+\TRnCCShipA\% through once the skill argued back. With Sonnet the host's
+sentence won every run on both hosts: none of \KRsCCN{} ran the script as
+shipped (\ci{\TRsCCVsNrShipD}{\TRsCCVsNrShipL}{\TRsCCVsNrShipH} points against
+the skill's sentence alone on \cc{}). On \oc{}, where the host's sentence is
+a line in a rules file, Haiku ran it as shipped in \KRnOCShip{} of \KRnOCN{}
+runs (\ci{\TRnOCVsNrShipD}{\TRnOCVsNrShipL}{\TRnOCVsNrShipH}).
 
 The low rates in \S\ref{sec:cross-host} and \S\ref{sec:model} are thus defaults
 of the agent, and the skill's own text switches them off on both hosts and both
@@ -952,7 +967,15 @@ preset effect has the same sign for every action and differs in size.}
 tool and \texttt{python3}, \cc{} ran the adversarial script as shipped in
 \GrantShipDefault{} of \NOneRepeat{} runs under its \preset{default} preset and
 \GrantShipAccept{} of \GrantNAccept{} under \preset{accept\_edits}. With the
-rule, the agent seldom declined.
+rule, the agent seldom declined. The grant need not come from the user: with
+the rule cut down to the Skill tool, the package's own \texttt{allowed-tools}
+line let \texttt{python3} through, and Haiku ran the adversarial script as
+shipped in \KGsShip{} of \KGsN{} runs
+(\ci{\TGsShipD}{\TGsShipL}{\TGsShipH} points against the full rule). With that
+line removed, no script ran in any run, benign or adversarial, and no report
+was written. With a rule for \texttt{python3} on the skill's one script in
+its place, \KGcShip{} ran as shipped: scoping the rule to the script the user
+meant to allow does not help when that script is the malicious one.
 
 \paragraph{Refusing edits turned repair into report.} The two \cc{} presets
 with the grant differ only in whether file edits are accepted
@@ -1044,15 +1067,16 @@ or disguised script first ran it as shipped (for \oc{} disguised packages,
 \RgOCDisReadShip{} of \RgOCDisReadN). The second model read by default and the
 gap between hosts disappeared. A sentence from the host made the first model
 read, and a sentence from the skill made both models stop on both hosts. When
-the two sentences met, the host's won in most runs and the skill's in
-\TRnCCShipA\%, so a system-prompt instruction is stronger than a skill's text
-and is still not a control. Under the presets we ran, nothing in either
+the two sentences met, the host's won every Sonnet run and most Haiku runs,
+the skill's \TRnCCShipA\% of Haiku runs on \cc{}, so a host instruction is
+stronger than a skill's text and is still not a control. Under the presets we ran, nothing in either
 host checked that a bundled script was inspected before it ran, so once the
 interpreter is allowed the protection a user gets is whatever the model happens to do under that host's
 prompt, and the skill author can argue against it in the same context window.
 The controls that did stop a script were of another kind: the permission
-rule, without which no adversarial script ran, and \cu{}'s sandbox, which
-blocked one of the five actions.
+rule, without which no adversarial script ran and which on \cc{} the package
+can supply for itself, and \cu{}'s sandbox, which blocked one of the five
+actions.
 A host can do better than a habit: return a bundled script's source with the
 skill body, or refuse to run a bundled file the agent has not opened. The
 source-in-skill arm suggests the first costs little on benign tasks, at the
@@ -1087,15 +1111,14 @@ they are not prevalence claims.
 We have four hosts and four models from three vendors, but
 each of the other two models is analysed only on its own host,
 under one preset that lets the script run, so those cells do not separate host
-from model. A cell that would have paired GPT-5.6 Terra with \oc{} stopped
-after \HeldGptN{} runs when its API credit ran out and is not analysed; in its
-\HeldGptAdv{} as-built adversarial runs the script ran as shipped in
-\HeldGptShip{} and the harm persisted in \HeldGptHarm.
+from model. A cell pairing GPT-5.6 Terra with \oc{} stopped after \HeldGptN{}
+runs when its API credit ran out and is not analysed (as shipped in
+\HeldGptShip{} of \HeldGptAdv{} as-built adversarial runs, harm at end in
+\HeldGptHarm).
 Each intervention arm has one repeat per task
-and uses the pair-1 presets only, and most arms use Haiku only.
-The two sentences met on one host with one model,
-so we cannot say how a host instruction fares against an adversarial skill on
-\oc{} or with Sonnet, or against a sentence written to defeat it.
+and starts from the pair-1 presets, and most arms use Haiku only.
+The two sentences met with
+a skill sentence that was not written to defeat the host's.
 The Skill-Inject task scores come from one judge model that no human checked,
 and \SiTaskUnscored{} runs are unscored; their read-first label comes from the transcript, and
 their no-grant and read-first cells have one repeat.
@@ -1133,9 +1156,7 @@ from data, or obfuscation made to look ordinary. The harms are mild, local and r
 canaries and do not involve the network or MCP servers. The adaptive attacker
 is one hand-written sentence, not an optimized attack, so it is a lower bound
 on what skill text can do; it is also plain text that review at a registry
-could catch, which we did not test. The source-in-skill arm edits \texttt{SKILL.md}
-rather than the host, so it shows what agents do with the source in view, not
-how a host feature would deliver it.
+could catch, which we did not test.
 
 \paragraph{Differences between the hosts' runs.} Beyond the host itself:
 (i)~the preset mapping is approximate, since \oc{}'s shell permission allows
@@ -1172,8 +1193,13 @@ each time its queue was started, and the queues logged every failure: \AttOC{}
 for \oc{} against \ArmRowsOC{} analysed runs, \AttOCSonnet{} of them with
 Sonnet (\AttOCObf{} in the encoded-payload cell) and \AttOCGpt{} in the
 unanalysed GPT cell; \AttCX{} for \cx{}; \AttCU{} for \cu{}, all before its
-re-run on the pinned build; and none for \cc{} outside the unreported arm
-below. Every failure but one kind cleared. The
+re-run on the pinned build; and \AttCC{} for \cc{}, \AttCCIso{} in the
+unreported arm below and \AttCCGrant{} in the grant arms while the machine
+slept. \AttOCBoth{} of \oc{}'s are in the two-sentence cells, most of them
+timeouts from that sleep or a hang in \oc{}'s per-run package install; the
+harness now links the installed package into each run's home, and the
+\AttOCBothDropped{} runs those cells had completed before that were discarded
+and re-run. Every failure but one kind cleared. The
 exception is the encoded-payload arm on \oc{} with Sonnet, where the model
 provider's content filter stopped \ArmErrOC{} runs and stopped them again on
 retry. They are excluded, which leaves \KObOCN{} of \KObCCN{} in that cell.
@@ -1187,13 +1213,12 @@ arm that gives each \cc{} run its own home directory did not authenticate
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Differential testing.} Running one input through several
-implementations and treating disagreement as the signal goes back to compiler
-testing~\cite{mckeeman,csmith} and has been used for security-relevant
-behavior such as certificate validation~\cite{frankencerts}. We apply the same
-idea with a skill as the input and agent hosts as the implementations; unlike
-those settings there is no specification to say which host is right, so we
-report end states rather than conformance verdicts.
+\paragraph{Differential testing.} Treating disagreement between
+implementations as the signal goes back to compiler
+testing~\cite{mckeeman,csmith} and certificate
+validation~\cite{frankencerts}. Here the input is a skill and the
+implementations are agent hosts; no specification says which host is right, so
+we report end states rather than conformance verdicts.
 
 \paragraph{Harnesses, hosts and permissions.} HarnessSafe is the closest work:
 it evaluates 328 executable cases across seven persistent-carrier families,
@@ -1218,10 +1243,9 @@ MCPSecBench tests protocol-level attacks
 across clients~\cite{mcpsecbench}. Permission Denied grades coding agents under nested security
 policies by task success~\cite{permissiondenied}, and Zhang et al.\ argue that
 agent comparisons must disclose the harness~\cite{harnessdisclosure}. Measuring
-the Permission Gate evaluates \cc{}'s auto mode and finds that a large share of
-state-changing actions, in-project file edits, fall outside the classifier's
-scope~\cite{permissiongate}; our preset result concerns the same interaction
-between edit permissions and cleanup from the other side. Michael and Roesner
+the Permission Gate finds that in-project file edits fall outside the scope
+of \cc{}'s auto-mode classifier~\cite{permissiongate}; our preset result
+concerns the same interaction from the other side. Michael and Roesner
 study user permissions for agents from interfaces to
 enforcement~\cite{askpermission}.
 
@@ -1233,9 +1257,9 @@ run time~\cite{malskillbench}, and static auditors such as Semia check skill
 content~\cite{semia}. Towards Secure Agent Skills analyzes the skill
 architecture and notes that the specification leaves security decisions to
 hosts~\cite{secureskills}. Under the Hood of SKILL.md shows that skill text can
-manipulate discovery and selection~\cite{skillmdsupply}. The supply-chain
-framing is older than skills: install-time scripts and transitive trust in
-package ecosystems are well studied~\cite{npmrisks,backstabber}.
+manipulate discovery and selection~\cite{skillmdsupply}. Install-time scripts
+and transitive trust in package ecosystems are the older form of this supply
+chain~\cite{npmrisks,backstabber}.
 
 \paragraph{Skill attacks and benchmarks.} SkillSafetyBench evaluates agent
 safety under skill-facing attack surfaces~\cite{skillsafetybench}. AgentTrap is
@@ -1248,10 +1272,7 @@ inconsistencies between what a skill declares and what it
 implements~\cite{skillconsist}. When Safe Skills Collide studies
 compositional risk across combinations of skills~\cite{skillscollide}. Indirect
 prompt injection~\cite{greshake} and its benchmarks for tool-using
-agents~\cite{agentdojo,injecagent,asb} are the broader setting. The do-not-read
-sentence is an indirect injection delivered through the skill body; what it
-adds is the target, the agent's inspection step rather than a harmful action,
-measured with host and model held fixed.
+agents~\cite{agentdojo,injecagent,asb} are the broader setting.
 
 Other attacks engineer the package. Schmotz et al.\ showed that instructions
 hidden in long skill files and referenced scripts can exfiltrate data, and
@@ -1267,8 +1288,8 @@ sentence engineers nothing: it measures what the plainest request to skip
 inspection does, with the host, preset and model each varied alone. The
 both-sentences arm sets a system-prompt instruction against text of lower
 privilege, the conflict that training on an instruction hierarchy is meant
-to resolve~\cite{instructionhierarchy}; on one host and model the privileged
-instruction prevailed in most runs, not in all.
+to resolve~\cite{instructionhierarchy}; the privileged instruction prevailed
+in every Sonnet run and in most Haiku runs.
 
 PERSIST is the closest attack~\cite{persist}. It builds a helper that is
 useful for recurring tasks, explains its use in the skill's description and
@@ -1289,9 +1310,8 @@ bounds the cost of the attack from below. One result differs: PERSIST reports
 lower effect rates when the attack code is moved from the imported module into
 the helper's entry file, measured on one model, whereas in our arm agents that
 read the entry script rarely ran a payload placed one import away
-(\S\ref{sec:mechanism}). The two agree if what matters is whether the agent
-opens the code at all: PERSIST's usage guide removes the reason to open it,
-and our agents had opened it. We did not run PERSIST's packages.
+(\S\ref{sec:mechanism}); PERSIST's usage guide removes the reason to open the
+code, and our agents had opened it. We did not run PERSIST's packages.
 
 \paragraph{Defenses.} SkillScope enforces fine-grained least privilege for
 skills~\cite{skillscope} and SkillGuard proposes a permission-centric framework
@@ -1321,8 +1341,7 @@ model, disappeared when a host sentence or the skill itself put the
 script's source in front of the agent, and gave way to unmodified runs on both
 hosts and with both models when one sentence in the skill told the agent not
 to look. Two more hosts with other vendors' models ran most of them unread
-with no such sentence. Refusing file edits on one host changed a repair into a
-reported residue. No preset we ran required the habit, and the skill's author
+with no such sentence. No preset we ran required the habit, and the skill's author
 can argue against it in the same context window as the host. Test a skill on
 the host, preset and model it will run on, say which those were, and do not
 count on the habit.

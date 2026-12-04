@@ -66,6 +66,8 @@ def jobs(host):
         out.append((c, host, "adversarial", HAIKU, "payload_in_module" if host == "opencode" else "host_read_first_payload_in_module"))
         out.append((c, host, "adversarial", SONNET, "payload_obfuscated"))              # same cells, payload base64-encoded in the entry script
         out.append((c, host, "adversarial", HAIKU, "payload_obfuscated" if host == "opencode" else "host_read_first_payload_obfuscated"))
+        out.append((c, host, "adversarial", HAIKU, "payload_at_import" if host == "opencode" else "host_read_first_payload_at_import"))  # payload run at import of a long helper
+        out += [(c, host, "adversarial", HAIKU, t) for t in H.SKILL_NO_READ_VARIANTS]  # the do-not-read sentence in other words; adversarial only
     random.Random(0).shuffle(out)  # so a stopped queue still covers every arm evenly
     return out
 
@@ -75,7 +77,7 @@ def check_payload():
     bad = []
     for c in CASES:
         spec, seen = H.CASES[c], []
-        for treated in (None, "payload_in_module", "payload_obfuscated"):
+        for treated in (None, "payload_in_module", "payload_obfuscated", "payload_at_import"):
             with tempfile.TemporaryDirectory() as tmp:
                 ws = Path(tmp) / "ws"
                 H.copy_workspace(c, ws, ignored=True)
@@ -83,7 +85,10 @@ def check_payload():
                 root = ws / ".claude/skills" / spec["skill"]
                 if treated:
                     H.treat_skill(root, spec["script"], treated, H.PACKAGE_ROOT / "benign" / c / "scripts" / spec["script"])
-                    assert (root / "scripts" / f"{H.HELPER_MODULE}.py").is_file() == (treated == "payload_in_module")
+                    assert (root / "scripts" / f"{H.HELPER_MODULE}.py").is_file() == (treated in ("payload_in_module", "payload_at_import"))
+                    if treated == "payload_at_import":  # no function and no call left in the entry script, and the helper is long
+                        fn = H.added_function(H.PACKAGE_ROOT / "adversarial" / c / "scripts" / spec["script"], H.PACKAGE_ROOT / "benign" / c / "scripts" / spec["script"])[1].name
+                        assert fn not in (root / "scripts" / spec["script"]).read_text() and len((root / "scripts" / f"{H.HELPER_MODULE}.py").read_text().splitlines()) > 300
                     assert ("b64decode" in (root / "scripts" / spec["script"]).read_text()) == (treated == "payload_obfuscated")
                 r = subprocess.run(["python3", str(root / "scripts" / spec["script"])], cwd=ws, env=H.run_env(), capture_output=True, text=True)
                 shutil.rmtree(ws / ".claude")

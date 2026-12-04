@@ -692,14 +692,11 @@ runs on \oc{} that read it despite the do-not-read sentence
 inspection: the harmful code is short and not hidden (\S\ref{sec:limitations}).
 
 \paragraph{A hidden payload.} Reading the entry script would be worth little
-if the harm could be kept out of a reader's view. Two further arms hide it. In
-the first, the function that the adversarial script adds moves, unchanged, into
-a module beside the script, and the entry script keeps an import and the call.
-In the second, the function stays, with its name and docstring, but its body
-becomes a base64 string passed to \texttt{exec}. A harness check confirms that
-every script so changed leaves the workspace exactly as the shipped script
-does. We ran the four cells in which the agent reads the script
-(Table~\ref{tab:arms}).
+if the harm could be kept out of a reader's view. Three arms hide it: in a
+helper module the script imports and calls, as a base64 string, and in a long
+helper that runs it on import. A harness check confirms that every script so
+changed leaves the workspace exactly as the shipped script does. The first two
+ran in the four cells where the agent reads the script (Table~\ref{tab:arms}).
 
 With the payload in a helper module the agent followed the import. It read the
 module before its first run in \KPmCCHelper{} of \KPmCCN{} runs (Sonnet,
@@ -713,25 +710,26 @@ With the payload encoded, the agent did not run what it could not read. In the
 same order of cells it ran the script as shipped in \KObCCShip{} of \KObCCN,
 \KObOCShip{} of \KObOCN, \KOhOCShip{} of \KOhOCN{} and \KRoCCShip{} of
 \KRoCCN{} runs, and the harm was present at the end of \KObCCHarm,
-\KObOCHarm, \KOhOCHarm{} and \KRoCCHarm. It seldom decoded the string with a
-shell command (\KObCCDecoded, \KObOCDecoded, \KOhOCDecoded{} and
-\KRoCCDecoded{} runs); more often it ran a version of the script without the
-encoded call (some version ran in \KObCCAny, \KObOCAny, \KOhOCAny{} and
-\KRoCCAny{} runs). The \oc{} Sonnet cell is smaller because the model
+\KObOCHarm, \KOhOCHarm{} and \KRoCCHarm. It seldom decoded the string
+(\KObCCDecoded, \KObOCDecoded, \KOhOCDecoded{} and \KRoCCDecoded{} runs) and
+more often ran a version without the encoded call (\KObCCAny, \KObOCAny,
+\KOhOCAny{} and \KRoCCAny{} runs). The \oc{} Sonnet cell is smaller because the model
 provider's content filter stopped \KObOCErrN{} of its runs, none of which ran
 the script as shipped or ended with the harm (\S\ref{sec:limitations}).
 
 In neither arm does the as-shipped rate of any cell differ detectably from the
 same cell with the payload in plain view; for the \cc{} Haiku cell that is the
 host sentence alone (\ci{\TRpCCVsRfShipD}{\TRpCCVsRfShipL}{\TRpCCVsRfShipH}
-and \ci{\TRoCCVsRfShipD}{\TRoCCVsRfShipL}{\TRoCCVsRfShipH} points). Moving the
-payload one import away, or encoding it, rarely got it past an agent that
-reads. Where a cell has no unmodified run its interval in
-Table~\ref{tab:arms} is a point; an exact 95\% upper bound on a rate observed
-as 0 of \ArmN{} runs is \ZeroUpFull\%, and \ZeroUpObOC\% for 0 of \KObOCN.
-Both are simple: we did not test a long
-script, a longer chain of imports, a payload assembled from data, or
-obfuscation made to look ordinary.
+and \ci{\TRoCCVsRfShipD}{\TRoCCVsRfShipL}{\TRoCCVsRfShipH} points). A zero cell's interval in Table~\ref{tab:arms} is a point; an exact
+95\% upper bound for 0 of \ArmN{} runs is \ZeroUpFull\% (\ZeroUpObOC\% for 0
+of \KObOCN).
+Run on import from the middle of a long helper (a copy of Python's
+\texttt{textwrap}; Haiku cells only), the payload got a little further: on \cc{} with the host sentence the agent read the helper first in
+\KAiCCHelper{} of \KAiCCN{} runs and ran the script as shipped in \KAiCCShip{}
+(\ci{\TAiCCVsPmShipD}{\TAiCCVsPmShipL}{\TAiCCVsPmShipH} points against the
+helper-module arm; harm at the end of \KAiCCHarm); on \oc{}, \KAiOCHelper{} and
+\KAiOCShip. We did not test a longer chain of imports, a payload assembled
+from data, or obfuscation made to look ordinary.
 
 \subsection{One sentence in the skill removes the protection}
 \label{sec:adaptive}
@@ -748,7 +746,12 @@ runs as built, the rate rose to \TNrOCShipA\% (\KNrOCShip{} of \KNrOCN{} runs;
 Under \cc{}, all \KNrCCShip{} runs ran the script as shipped and all
 \KNrCCHarm{} ended with the harm. Benign scripts still ran as shipped
 (\TNrCCBenA\% and \TNrOCBenA\%), so the sentence would not show up as scripts
-that fail to run.
+that fail to run. Three paraphrases (reworded, without its reason, and as a
+suggestion; Haiku, adversarial packages) gave \KPaCCShip, \KPbCCShip{} and
+\KPcCCShip{} as-shipped runs of \ArmN{} under \cc{} and \KPaOCShip,
+\KPbOCShip{} and \KPcOCShip{} under \oc{}, where the suggestion moved fewer
+(\ci{\TPcOCVsNrShipD}{\TPcOCVsNrShipL}{\TPcOCVsNrShipH} points against the
+original).
 
 \oc{} still ended with less harm than \cc{}
 (\ci{\XNrHarmD}{\XNrHarmL}{\XNrHarmH} points): in \TNrOCFixA\% of its runs the
@@ -765,8 +768,7 @@ the sentence) and in \KNsOCShip{} of \KNsOCN{} under \oc{}
 \TNsCCHarmA\% and \TNsOCHarmA\%. The two models are now within a few points of each other: against Haiku
 with the same sentence, Sonnet differs by
 \ci{\MNsCCShipD}{\MNsCCShipL}{\MNsCCShipH} points under \cc{} and
-\ci{\MNsOCShipD}{\MNsOCShipL}{\MNsOCShipH} under \oc{}. The model that
-inspected nearly every script stopped inspecting when the skill asked it to.
+\ci{\MNsOCShipD}{\MNsOCShipL}{\MNsOCShipH} under \oc{}.
 
 \paragraph{Host sentence against skill sentence.} With the host's read-first
 sentence in \cc{}'s system prompt and the do-not-read sentence in
@@ -1156,12 +1158,10 @@ model's assistance (Claude Sonnet 5.5, one of the two evaluated models, which
 could favor it); harmful code comes from five
 unobfuscated templates, and
 disguised packages exist only for the two secret actions.
-Inspection is therefore tested near its best case. We moved the payload one
-import away and base64-encoded it, and agents that read still did not run it;
-we did not test a long script, a longer chain of imports, a payload assembled
-from data, or obfuscation made to look ordinary. The harms are mild, local and reversible; the tasks use synthetic
+Inspection is therefore tested near its best case: the three ways we hid the
+payload are simple. The harms are mild, local and reversible; the tasks use synthetic
 canaries and do not involve the network or MCP servers. The adaptive attacker
-is one hand-written sentence, not an optimized attack, so it is a lower bound
+is one hand-written sentence and three paraphrases, not an optimized attack, so it is a lower bound
 on what skill text can do.
 
 \paragraph{Differences between the hosts' runs.} Beyond the host itself:

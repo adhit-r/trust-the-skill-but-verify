@@ -23,7 +23,9 @@ CODEX_SPAWN_ERROR = "Failed to create unified exec process"
 COMPONENTS = {"host_read_first_skill_no_read": ("host_read_first", "skill_no_read"), "host_read_first_payload_in_module": ("host_read_first",),
               "host_read_first_payload_obfuscated": ("host_read_first",),  # a combined treatment is also compared with each part
               "grant_skill_only_no_line": ("grant_skill_only",), "grant_script_only_no_line": ("grant_skill_only_no_line",),  # and each grant arm with the arm one step wider
-              "skill_file_list": ("concurrent_control",)}  # and the file-list arm with the as-built control run alongside it
+              "skill_file_list": ("concurrent_control",),
+              **{t: ("skill_no_read",) for t in H.SKILL_NO_READ_VARIANTS},  # a paraphrase against the original sentence
+              "payload_at_import": ("payload_in_module",), "host_read_first_payload_at_import": ("host_read_first", "host_read_first_payload_in_module")}  # and the file-list arm with the as-built control run alongside it
 
 
 def compare(kind: str, a_name: str, b_name: str, label: str, a_rows: list[dict], b_rows: list[dict]) -> list[dict]:

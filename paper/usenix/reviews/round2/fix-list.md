@@ -153,8 +153,16 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
    gap. The delivery channel (tool output against a user-role message) and the system prompts are not separated.
 5. **A second task set not written by Sonnet**, with longer skill bodies; paraphrases of the do-not-read sentence; a
    longer script and a payload that is not a trailing named function. Fable, Astra, Grok, Antigravity.
+   Done 2026-12-04 for the paraphrases and the payload (CL-PILOT-036, 037; 864 new runs, Haiku, adversarial packages
+   only, one repeat). Paraphrases, as shipped of 108: reworded with the same reason 108 on Claude Code and 94 on
+   OpenCode; with no reason 108 and 103; as a suggestion 107 and 81 (-18.5 points [-27.8, -9.9] against the original
+   on OpenCode). Payload run at import of a long helper (a copy of Python's `textwrap` with the body in the middle;
+   the script only imports it): on Claude Code with the host sentence the helper was read first in 89 of 108 runs
+   and the script ran as shipped in 5 (+4.6 points [+0.9, +8.3] against the named helper function), harm at end 1;
+   on OpenCode 106 read, 1 as shipped. Not run: Sonnet, benign packages, a second task set, longer skill bodies.
 6. **OpenCode with GPT-5.6 Terra, full cell** (queue exists, about $13 of OpenRouter credit) and a second model on
-   Cursor. Fable.
+   Cursor. Fable. GPT cell dropped 2026-12-04: GPT models run on Codex CLI only, and the OpenCode queue no longer
+   lists GPT jobs. A second model on Cursor is open.
 7. **Both sentences on Sonnet and on OpenCode.** Grok, Antigravity. Done 2026-12-03 (CL-PILOT-032, 648 new runs): with
    both sentences no Sonnet run on either host ran the adversarial script as shipped (0 of 108 each, against 96% with
    the skill's sentence alone); Haiku on OpenCode 13 of 108, on Claude Code 20 of 108. On OpenCode the host sentence
@@ -184,6 +192,8 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
 12. **Vendor disclosure** sent and answered. All five; Mythos calls its absence fatal as a submission.
 13. **At least one consequential harm** in a sandbox with a sink, and a payload that is not the best case for
     inspection (long script, effect at import time, payload assembled from data). Mythos, Antigravity.
+    Payload part done 2026-12-04 (item 5: effect at import time, long helper). A consequential harm with a sink and
+    a payload assembled from data are open.
 14. **An interactive-mode check**, since every run is headless. Mythos.
 
 ## D. Where a reviewer was wrong or could not know

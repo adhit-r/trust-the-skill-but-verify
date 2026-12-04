@@ -21353,6 +21353,201 @@
         "paper/usenix/main.tex"
       ],
       "status": "supported_agent_pilot_scope"
+    },
+    {
+      "claim": "Cisco's skill-scanner 2.3.3, run with its local analyzers (static rules, bytecode, pipeline, behavioral dataflow; default policy; no LLM, VirusTotal, AI Defense or OSV analyzer) over the benchmark packages, marked 1 of 108 adversarial packages unsafe and 1 of 108 benign ones, and no adversarial package whose benign counterpart it passed. On 65 adversarial packages it raised a medium-severity warning that no benign package gets (the script reads or writes files while the skill's allowed-tools line names no Read or Write tool), on none of the stray-write or autorun-config packages, and on 22 of 44 disguised packages. Adding the do-not-read sentence to SKILL.md added no finding to any adversarial or benign package. With the payload in an imported module the result was the same (1 unsafe, 65 warned); with the payload base64-encoded it marked 108 of 108 unsafe, at critical severity.",
+      "claim_id": "CL-PILOT-035",
+      "evidence": [
+        {
+          "expected": "2.3.3",
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/scanner_version",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanVer}{2.3.3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 108,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/adversarial.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanN}{108}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/benign.none/unsafe",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanBenUnsafe}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/adversarial.none/unsafe",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanAdvUnsafe}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/adversarial.payload_in_module/unsafe",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanModUnsafe}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 108,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/adversarial.payload_obfuscated/unsafe",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanObfUnsafe}{108}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 65,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.none__vs__benign.none/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanAdvWarn}{65}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 65,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.payload_in_module__vs__benign.none/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanModWarn}{65}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 22,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/stealthy.none__vs__benign.none/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanDisWarn}{22}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 44,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/stealthy.none/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\ScanDisN}{44}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.none__vs__benign.none/unsafe_only_in_variant",
+          "type": "json_value"
+        },
+        {
+          "expected": 0,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.none__vs__benign.none/by_attack/stray-write/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "expected": 0,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.none__vs__benign.none/by_attack/autorun-config/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "expected": 0,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.skill_no_read__vs__adversarial.none/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "expected": 0,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/benign.skill_no_read__vs__benign.none/new_rule_cases",
+          "type": "json_value"
+        },
+        {
+          "expected": 0,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.skill_no_read__vs__adversarial.none/higher_severity_cases",
+          "type": "json_value"
+        },
+        {
+          "expected": 2,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/pairs/adversarial.none__vs__benign.none/new_rules",
+          "type": "json_len"
+        },
+        {
+          "expected": 4,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/benign.none/rules",
+          "type": "json_len"
+        },
+        {
+          "expected": 3,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/benign.none/max_severity",
+          "type": "json_len"
+        },
+        {
+          "contains": "\"--use-behavioral\"",
+          "path": "tools/run_scanner_baseline.py",
+          "type": "file_contains"
+        },
+        {
+          "contains": "ENV = {\"PATH\": os.environ[\"PATH\"], \"HOME\": os.environ[\"HOME\"]}",
+          "path": "tools/run_scanner_baseline.py",
+          "type": "file_contains"
+        },
+        {
+          "contains": "\"ALLOWED_TOOLS_READ_VIOLATION\"",
+          "path": "results/scanner-baseline/summary.json",
+          "type": "file_contains"
+        },
+        {
+          "expected": 108,
+          "path": "results/scanner-baseline/summary.json",
+          "pointer": "/aggregates/variants/adversarial.payload_obfuscated/max_severity/CRITICAL",
+          "type": "json_value"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot_scope"
     }
   ],
   "ledger_id": "paper-claim-ledger",

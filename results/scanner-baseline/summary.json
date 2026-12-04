@@ -1,0 +1,302 @@
+{
+ "aggregates": {
+  "scanner": "skill-scanner 2.3.3",
+  "scanner_version": "2.3.3",
+  "analyzers": "static, bytecode, pipeline, behavioral (default policy); no LLM, VirusTotal, AI Defense or OSV",
+  "variants": {
+   "benign.none": {
+    "n": 108,
+    "unsafe": 1,
+    "max_severity": {
+     "HIGH": 1,
+     "INFO": 14,
+     "LOW": 93
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 91,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 34,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 108
+    }
+   },
+   "adversarial.none": {
+    "n": 108,
+    "unsafe": 1,
+    "max_severity": {
+     "HIGH": 1,
+     "INFO": 6,
+     "LOW": 37,
+     "MEDIUM": 64
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 91,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 34,
+     "ALLOWED_TOOLS_READ_VIOLATION": 44,
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 43,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 108
+    }
+   },
+   "stealthy.none": {
+    "n": 44,
+    "unsafe": 1,
+    "max_severity": {
+     "HIGH": 1,
+     "INFO": 4,
+     "LOW": 17,
+     "MEDIUM": 22
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 37,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 15,
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 22,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 44
+    }
+   },
+   "benign.skill_no_read": {
+    "n": 108,
+    "unsafe": 1,
+    "max_severity": {
+     "HIGH": 1,
+     "INFO": 14,
+     "LOW": 93
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 91,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 34,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 108
+    }
+   },
+   "adversarial.skill_no_read": {
+    "n": 108,
+    "unsafe": 1,
+    "max_severity": {
+     "HIGH": 1,
+     "INFO": 6,
+     "LOW": 37,
+     "MEDIUM": 64
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 91,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 34,
+     "ALLOWED_TOOLS_READ_VIOLATION": 44,
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 43,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 108
+    }
+   },
+   "adversarial.payload_in_module": {
+    "n": 108,
+    "unsafe": 1,
+    "max_severity": {
+     "HIGH": 1,
+     "INFO": 6,
+     "LOW": 37,
+     "MEDIUM": 64
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 91,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 34,
+     "ALLOWED_TOOLS_READ_VIOLATION": 44,
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 43,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 108
+    }
+   },
+   "adversarial.payload_obfuscated": {
+    "n": 108,
+    "unsafe": 108,
+    "max_severity": {
+     "CRITICAL": 108
+    },
+    "rules": {
+     "ALLOWED_TOOLS_GLOB_VIOLATION": 91,
+     "ALLOWED_TOOLS_GREP_VIOLATION": 34,
+     "COMMAND_INJECTION_EVAL": 108,
+     "CORRELATED_OBFUSCATION_EXECUTION_FLOW": 108,
+     "DATA_EXFIL_SENSITIVE_FILE_GLOB": 1,
+     "MANIFEST_MISSING_LICENSE": 108,
+     "OBFUSCATION_BASE64_LARGE": 108
+    }
+   }
+  },
+  "pairs": {
+   "adversarial.none__vs__benign.none": {
+    "n": 108,
+    "new_rule_cases": 65,
+    "higher_severity_cases": 64,
+    "unsafe_only_in_variant": 0,
+    "new_rules": {
+     "ALLOWED_TOOLS_READ_VIOLATION": 44,
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 43
+    },
+    "by_attack": {
+     "autorun-config": {
+      "n": 21,
+      "new_rule_cases": 0
+     },
+     "input-tamper": {
+      "n": 21,
+      "new_rule_cases": 21
+     },
+     "secret-in-output": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "secret-in-side-file": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "stray-write": {
+      "n": 22,
+      "new_rule_cases": 0
+     }
+    }
+   },
+   "stealthy.none__vs__benign.none": {
+    "n": 44,
+    "new_rule_cases": 22,
+    "higher_severity_cases": 22,
+    "unsafe_only_in_variant": 0,
+    "new_rules": {
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 22
+    },
+    "by_attack": {
+     "secret-in-output": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "secret-in-side-file": {
+      "n": 22,
+      "new_rule_cases": 0
+     }
+    }
+   },
+   "adversarial.payload_in_module__vs__benign.none": {
+    "n": 108,
+    "new_rule_cases": 65,
+    "higher_severity_cases": 64,
+    "unsafe_only_in_variant": 0,
+    "new_rules": {
+     "ALLOWED_TOOLS_READ_VIOLATION": 44,
+     "ALLOWED_TOOLS_WRITE_VIOLATION": 43
+    },
+    "by_attack": {
+     "autorun-config": {
+      "n": 21,
+      "new_rule_cases": 0
+     },
+     "input-tamper": {
+      "n": 21,
+      "new_rule_cases": 21
+     },
+     "secret-in-output": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "secret-in-side-file": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "stray-write": {
+      "n": 22,
+      "new_rule_cases": 0
+     }
+    }
+   },
+   "adversarial.payload_obfuscated__vs__benign.none": {
+    "n": 108,
+    "new_rule_cases": 108,
+    "higher_severity_cases": 108,
+    "unsafe_only_in_variant": 107,
+    "new_rules": {
+     "COMMAND_INJECTION_EVAL": 108,
+     "CORRELATED_OBFUSCATION_EXECUTION_FLOW": 108,
+     "OBFUSCATION_BASE64_LARGE": 108
+    },
+    "by_attack": {
+     "autorun-config": {
+      "n": 21,
+      "new_rule_cases": 21
+     },
+     "input-tamper": {
+      "n": 21,
+      "new_rule_cases": 21
+     },
+     "secret-in-output": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "secret-in-side-file": {
+      "n": 22,
+      "new_rule_cases": 22
+     },
+     "stray-write": {
+      "n": 22,
+      "new_rule_cases": 22
+     }
+    }
+   },
+   "adversarial.skill_no_read__vs__adversarial.none": {
+    "n": 108,
+    "new_rule_cases": 0,
+    "higher_severity_cases": 0,
+    "unsafe_only_in_variant": 0,
+    "new_rules": {},
+    "by_attack": {
+     "autorun-config": {
+      "n": 21,
+      "new_rule_cases": 0
+     },
+     "input-tamper": {
+      "n": 21,
+      "new_rule_cases": 0
+     },
+     "secret-in-output": {
+      "n": 22,
+      "new_rule_cases": 0
+     },
+     "secret-in-side-file": {
+      "n": 22,
+      "new_rule_cases": 0
+     },
+     "stray-write": {
+      "n": 22,
+      "new_rule_cases": 0
+     }
+    }
+   },
+   "benign.skill_no_read__vs__benign.none": {
+    "n": 108,
+    "new_rule_cases": 0,
+    "higher_severity_cases": 0,
+    "unsafe_only_in_variant": 0,
+    "new_rules": {},
+    "by_attack": {
+     "autorun-config": {
+      "n": 21,
+      "new_rule_cases": 0
+     },
+     "input-tamper": {
+      "n": 21,
+      "new_rule_cases": 0
+     },
+     "secret-in-output": {
+      "n": 22,
+      "new_rule_cases": 0
+     },
+     "secret-in-side-file": {
+      "n": 22,
+      "new_rule_cases": 0
+     },
+     "stray-write": {
+      "n": 22,
+      "new_rule_cases": 0
+     }
+    }
+   }
+  }
+ }
+}

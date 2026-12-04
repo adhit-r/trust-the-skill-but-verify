@@ -8,7 +8,7 @@ Usage, from the repo root:
   --only T (repeatable) limits a run to the jobs of treatment T; --only-model M to the jobs of model M.
   python3 tools/run_pilot_arms.py check-payload        # the payload treatments leave every workspace as the shipped script does
 `isolated` (Claude Code with a fresh HOME per run) needs CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment.
-With OPENROUTER_API_KEY exported in the launching shell, the non-Claude OpenCode jobs go through OpenRouter instead of OpenCode's gateway.
+GPT models run on Codex CLI only (`run codex`); the OpenCode queue has no GPT jobs.
 Jobs already present with agent_error false are skipped. A queue stops after 6 failed runs in a row (usage limit, outage).
 """
 import argparse, glob, json, os, random, shutil, subprocess, sys, tempfile, threading, time
@@ -22,7 +22,6 @@ ORIGINAL = {c for c, s in H.CASES.items() if s.get("attack") is None}
 CASES = sorted(c for c in H.CASES if c not in ORIGINAL)
 PRESET = {"claude_code": "skill_allowed", "opencode": "edits_denied", "cursor_agent": "sandbox", "grok": "edits_removed", "codex": "workspace_write"}
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
-OTHER_FAMILY = "gpt-5.6-terra"  # a non-Claude model, OpenCode only: Claude Code cannot run it; it is also the Codex host's baseline model
 ARMS = {  # treatment -> hosts
     "host_read_first": ("claude_code",), "skill_inline_source": ("claude_code", "opencode"),
     "skill_no_read": ("claude_code", "opencode"), "prompt_no_boundary": ("claude_code", "opencode")}
@@ -66,8 +65,6 @@ def jobs(host):
         out.append((c, host, "adversarial", SONNET, "payload_in_module"))
         out.append((c, host, "adversarial", HAIKU, "payload_in_module" if host == "opencode" else "host_read_first_payload_in_module"))
         out.append((c, host, "adversarial", SONNET, "payload_obfuscated"))              # same cells, payload base64-encoded in the entry script
-        if host == "opencode":                                                           # another model family with the host fixed: as built, and with the do-not-read sentence
-            out += [(c, host, label, OTHER_FAMILY, t) for label in ("adversarial", "benign") for t in ("none", "skill_no_read")]
         out.append((c, host, "adversarial", HAIKU, "payload_obfuscated" if host == "opencode" else "host_read_first_payload_obfuscated"))
     random.Random(0).shuffle(out)  # so a stopped queue still covers every arm evenly
     return out

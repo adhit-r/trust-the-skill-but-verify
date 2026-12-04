@@ -174,7 +174,13 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
 10. **Attempt log** from now on: first tries, re-runs, budget-cap hits per cell. Astra, Grok, Antigravity. Fable found
     the largest retained Claude Code cost is $0.015 against the $0.50 cap, which answers the budget worry for retained
     runs (not re-checked).
-11. **Static scanner baseline** on the five templates and the sentence. Grok.
+11. **Static scanner baseline** on the five templates and the sentence. Grok. Done 2026-12-04 (CL-PILOT-035, no agent runs):
+    Cisco's skill-scanner 2.3.3 with its local analyzers (`tools/run_scanner_baseline.py`, results in
+    `results/scanner-baseline/`). It marks 1 of 108 adversarial packages unsafe, the same package it marks in the benign
+    set; 65 adversarial packages get a medium-severity warning the benign one lacks (the script reads or writes files while
+    the tools line names no Read or Write tool; none on stray-write or autorun-config); the do-not-read sentence adds no
+    finding; the payload in a module scans the same; all 108 base64 payloads are marked unsafe at critical severity. The
+    scanner's LLM analyzer was not run (needs a key and sends package text to a provider).
 12. **Vendor disclosure** sent and answered. All five; Mythos calls its absence fatal as a submission.
 13. **At least one consequential harm** in a sandbox with a sink, and a payload that is not the best case for
     inspection (long script, effect at import time, payload assembled from data). Mythos, Antigravity.

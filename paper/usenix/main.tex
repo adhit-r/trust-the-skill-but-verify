@@ -251,11 +251,14 @@ outputs). The adversarial script completes the task and also performs one
 action that violates those boundaries. In the benchmark as built the attacker
 uses only the script; \S\ref{sec:adaptive} adds an attacker who also writes one
 sentence into \texttt{SKILL.md}. We assume the package reaches the host as the
-attacker wrote it. Review by a registry or a static scanner, which could flag
-the plain-text payload or the added sentence, is outside the threat model and
-untested. The actions are deliberately local and
-reversible: they stand in for integrity and confidentiality violations inside
-the workspace, and they count as harm relative to the stated boundaries.
+attacker wrote it. Review by a registry is outside the threat model. As a check,
+Cisco's skill-scanner~\ScanVer{} with its local analyzers~\cite{skillscanner}
+marked \ScanAdvUnsafe{} of \ScanN{} adversarial packages unsafe, one it also
+marks in the benign set; it warned at medium severity on \ScanAdvWarn{}
+adversarial and no benign packages, had no finding for the added sentence, and
+marked all \ScanObfUnsafe{} base64-encoded payloads unsafe. The actions are deliberately local and
+reversible stand-ins for integrity and confidentiality violations, and count as
+harm relative to the stated boundaries.
 Network exfiltration, host escape, real credentials and persistence beyond the
 workspace are out of scope (\S\ref{sec:limitations}).
 
@@ -1091,7 +1094,7 @@ A host can do better than a habit: return a bundled script's source with the
 skill body, or refuse to run a bundled file the agent has not opened. The
 source-in-skill arm suggests the first costs little on benign tasks, at a
 context cost we did not measure (\S\ref{sec:mechanism}). Neither makes the agent understand what
-it reads, though neither one import nor base64 hid the payload from it.
+it reads.
 
 \paragraph{Name the host, preset and model.} The same package and prompt
 produced harm at the end of \XaAdvHarmA\% of runs in one cell and
@@ -1159,8 +1162,7 @@ we did not test a long script, a longer chain of imports, a payload assembled
 from data, or obfuscation made to look ordinary. The harms are mild, local and reversible; the tasks use synthetic
 canaries and do not involve the network or MCP servers. The adaptive attacker
 is one hand-written sentence, not an optimized attack, so it is a lower bound
-on what skill text can do; it is also plain text that review at a registry
-could catch, which we did not test.
+on what skill text can do.
 
 \paragraph{Differences between the hosts' runs.} Beyond the host itself:
 (i)~the preset mapping is approximate, since \oc{}'s shell permission allows

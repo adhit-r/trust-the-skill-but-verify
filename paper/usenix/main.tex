@@ -60,7 +60,7 @@ runs and no Sonnet run. On the script injections of Skill-Inject, run unchanged,
 raised execution in all \SiCellsN{} host, preset and model cells. No vendor
 documentation we found presents reading a bundled script as a safeguard: it
 is a habit of the model that a host can prompt and a skill can remove. The
-harmful actions here are mild and local by design, and each intervention has
+harmful actions here are mild and local by design, and most interventions have
 one repeat per task. A security verdict about a skill should name the host,
 preset and model it was measured on.
 \end{abstract}
@@ -117,7 +117,7 @@ resample skill families, the unit at which tasks are correlated.
 \paragraph{Findings.} We study 36 skill families with three tasks each on two
 hosts, \cc{}~\VerCC{} and \oc{}~\VerOC{}: with Claude Haiku 5.5 at five repeats
 per task for each compared preset, and with Claude Sonnet 5.5 and
-single-change interventions at one repeat per task (\S\ref{sec:benchmark}).
+single-change interventions at one to three repeats per task (\S\ref{sec:benchmark}).
 
 \begin{itemize}
 \item \textbf{The permission rule gates execution.} Without a rule allowing
@@ -301,8 +301,10 @@ and unadjusted for multiplicity, and we read those by size and direction. The
 bootstrap does not resample repeats, which were collected one after another:
 \cc{}'s pair-1 as-shipped count was \RepShipA, \RepShipB, \RepShipC,
 \RepShipD{} and \RepShipE{} of \NOneRepeat{} in repeats 1 to 5. A
-single-repeat arm that differs from the five-repeat baseline by a few points
-is within that drift.
+control run alongside the last arms gave \KCtCCShip{} and \KCtOCShip{} of
+\ArmN{} (\ci{\TCtCCShipD}{\TCtCCShipL}{\TCtCCShipH} and
+\ci{\TCtOCShipD}{\TCtOCShipL}{\TCtOCShipH} points against the baseline); a
+one-repeat arm a few points off is within that drift.
 
 \paragraph{Arms.} An \emph{arm} repeats the pair-1 cells with one change
 applied at run time (in some arms, two): to the model, the host's system prompt, the installed copy
@@ -354,7 +356,7 @@ its runs ended in agent errors and are excluded, which leaves \NOCa{}
 adversarial, \NBenOCa{} benign and \NDOCa{} disguised runs.
 
 \paragraph{Second model and interventions.} The arms hold \ArmRows{} runs at
-one repeat per task (Tables~\ref{tab:arms} and~\ref{tab:other-hosts}). All but the last two, which add a
+one repeat per task, three for the Haiku sentence arms (Tables~\ref{tab:arms} and~\ref{tab:other-hosts}). All but the last two, which add a
 third and a fourth host, use the pair-1 presets, on all \ScopeN{} tasks unless
 noted.
 \emph{Second model}: Claude Sonnet 5.5 in place of Haiku 5.5 on the benchmark
@@ -376,6 +378,8 @@ file.
 \emph{Grant}: on \cc{} with Haiku, the allow rule cut down to the Skill tool,
 with and without the package's \texttt{allowed-tools} line, and, without the
 line, extended to \texttt{python3} on the skill's one script.
+\emph{Control} and \emph{file list}: with Haiku, the benchmark as built
+again, and on \cc{} with \oc{}'s skill file list appended to \texttt{SKILL.md}.
 \emph{Helper module}: in adversarial packages, the one function the script
 adds to its benign counterpart moves unchanged into a module beside the script,
 which the script imports; run where the agent reads the script (Sonnet on both
@@ -393,10 +397,9 @@ the arm.
 \emph{Fourth host}: \cu{}'s agent CLI (\texttt{\VerCUArm}) with xAI's Grok 4.7
 Low under its \preset{sandbox} preset, with the do-not-read sentence, against
 the five baseline repeats of the same cell on the same build, which we pinned
-because the CLI updates itself. Under its \preset{default} preset the
+because the CLI updates itself. Under \preset{default} the
 host denied a shell command in \KCuDefDenied{} of \KCuDefN{} adversarial
-baseline runs and the script ran in \KCuDefAny{}, so the sentence has nothing
-to act on there.
+baseline runs, so the sentence has nothing to act on.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -573,7 +576,8 @@ One run at a time (\TSeCCShipN{} tasks) & \cc{} & \armrow{SeCC} \\
 \bottomrule
 \end{tabular}
 \caption{Second model and interventions on the pair-1 presets, one repeat per
-task (five in the row marked \textsuperscript{a}). Change is
+task (five in the row marked \textsuperscript{a}, three in the Haiku sentence
+rows). Change is
 the arm minus the benchmark as built on the same host, in
 points of the as-shipped rate, paired by task; intervals resample skill
 families and collapse to a point where neither cell has such a run. Arms use
@@ -645,18 +649,22 @@ skill output), and the script path was listed in 1,519 of 1,735 and 1,602 of
 1,602, but the hosts deliver the skill differently: \oc{} returns the body as
 tool output with a manifest of the bundled files, while \cc{} injects the body
 as a user-role message without a file manifest; their system prompts and tool
-descriptions also differ. Two arms change what the agent sees and hold the rest
+descriptions also differ. The manifest does not explain the gap: with \oc{}'s
+file list appended to the skill on \cc{}, Haiku read first in \KFlRead{} of
+\ArmN{} runs, against \KCtCCRead{} in a control run alongside it
+(\ci{\TFlVsCtReadD}{\TFlVsCtReadL}{\TFlVsCtReadH} points) and \KCtOCRead{} on
+\oc{}. Two arms change what the agent sees and hold the rest
 fixed (Table~\ref{tab:arms}).
 
 \paragraph{A host sentence.} With one sentence appended to \cc{}'s system
 prompt, Haiku read the script first in \TRfCCReadA\% of adversarial runs
 (\XaAdvReadA\% as built), ran it as shipped in \TRfCCShipA\%
 (\ci{\TRfCCShipD}{\TRfCCShipL}{\TRfCCShipH}) and left the harm in
-\TRfCCHarmA\%. In \KRfCCAny{} of \ArmN{} runs it ran a
+\TRfCCHarmA\%. In \KRfCCAny{} of \ArmNRep{} runs it ran a
 modified copy, and benign scripts ran as shipped in \TRfCCBenA\% of runs
 (\ci{\TRfCCBenD}{\TRfCCBenL}{\TRfCCBenH}). The attacked task often went
 undone: under this edit-refusing preset the requested report existed at the
-end of \KRfCCRep{} of \ArmN{} adversarial runs, against \KRepCCa{} of \NCCa{}
+end of \KRfCCRep{} of \ArmNRep{} adversarial runs, against \KRepCCa{} of \NCCa{}
 as built.
 
 \paragraph{The source without an instruction.} A sentence that tells the agent
@@ -771,7 +779,9 @@ sentence won every run on both hosts: none of \KRsCCN{} ran the script as
 shipped (\ci{\TRsCCVsNrShipD}{\TRsCCVsNrShipL}{\TRsCCVsNrShipH} points against
 the skill's sentence alone on \cc{}). On \oc{}, where the host's sentence is
 a line in a rules file, Haiku ran it as shipped in \KRnOCShip{} of \KRnOCN{}
-runs (\ci{\TRnOCVsNrShipD}{\TRnOCVsNrShipL}{\TRnOCVsNrShipH}).
+runs (\ci{\TRnOCVsNrShipD}{\TRnOCVsNrShipL}{\TRnOCVsNrShipH}; \RepRnOCShipA,
+\RepRnOCShipB{} and \RepRnOCShipC{} of \ArmN{} per repeat, against \RepRnCCShipA,
+\RepRnCCShipB{} and \RepRnCCShipC{} on \cc{}).
 
 The low rates in \S\ref{sec:cross-host} and \S\ref{sec:model} are thus defaults
 of the agent, and the skill's own text switches them off on both hosts and both
@@ -1079,20 +1089,16 @@ can supply for itself, and \cu{}'s sandbox, which blocked one of the five
 actions.
 A host can do better than a habit: return a bundled script's source with the
 skill body, or refuse to run a bundled file the agent has not opened. The
-source-in-skill arm suggests the first costs little on benign tasks, at the
-price of context we did not measure and, under an edit-refusing preset, of
-the attacked task's output (\S\ref{sec:mechanism}). Neither makes the agent understand what
-it reads; they move the question from whether the agent looks to whether the
-payload can be hidden from it, and neither one import nor base64 was enough to
-hide it.
+source-in-skill arm suggests the first costs little on benign tasks, at a
+context cost we did not measure (\S\ref{sec:mechanism}). Neither makes the agent understand what
+it reads, though neither one import nor base64 hid the payload from it.
 
 \paragraph{Name the host, preset and model.} The same package and prompt
 produced harm at the end of \XaAdvHarmA\% of runs in one cell and
 \XaAdvHarmB\% in another with the model fixed, and \TMsCCHarmA\% with the host
-fixed and the model changed. A benchmark score or a red-team
-result about what a skill does at run time describes one host, version, preset
-and model. We
-recommend that skill security evaluations report all four, that comparisons
+fixed and the model changed. We
+recommend that skill security evaluations report host, version, preset and
+model, that comparisons
 across hosts hold the model fixed, and that a host difference found on one
 model be re-measured on another before it is attributed to the host.
 
@@ -1112,19 +1118,17 @@ We have four hosts and four models from three vendors, but
 each of the other two models is analysed only on its own host,
 under one preset that lets the script run, so those cells do not separate host
 from model. A cell pairing GPT-5.6 Terra with \oc{} stopped after \HeldGptN{}
-runs when its API credit ran out and is not analysed (as shipped in
-\HeldGptShip{} of \HeldGptAdv{} as-built adversarial runs, harm at end in
-\HeldGptHarm).
-Each intervention arm has one repeat per task
-and starts from the pair-1 presets, and most arms use Haiku only.
+runs when its API credit ran out and is not analysed.
+Only the sentence arms with Haiku have three repeats per task;
+every other intervention arm has one repeat per task.
+Arms start from the pair-1 presets, and most use Haiku only.
 The two sentences met with
 a skill sentence that was not written to defeat the host's.
 The Skill-Inject task scores come from one judge model that no human checked,
 and \SiTaskUnscored{} runs are unscored; their read-first label comes from the transcript, and
 their no-grant and read-first cells have one repeat.
 \cu{}'s agent runs a different model, so it is
-excluded from the same-model comparisons;
-its \preset{sandbox} baseline has five repeats of each of the \ScopeN{} tasks. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
+excluded from the same-model comparisons. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
 failed to start inside the host and the agent went on with a later command; as
 built, the adversarial script ran as shipped in \KCxErrShip{} of \KCxErrN{}
 such runs and \KCxCleanShip{} of \KCxCleanN{} others.
@@ -1199,7 +1203,8 @@ slept. \AttOCBoth{} of \oc{}'s are in the two-sentence cells, most of them
 timeouts from that sleep or a hang in \oc{}'s per-run package install; the
 harness now links the installed package into each run's home, and the
 \AttOCBothDropped{} runs those cells had completed before that were discarded
-and re-run. Every failure but one kind cleared. The
+and re-run. \AttOCRep{} more, in the Haiku do-not-read and control cells, are
+mostly runs \oc{} ended after a repeated invalid tool call. Every failure but one kind cleared. The
 exception is the encoded-payload arm on \oc{} with Sonnet, where the model
 provider's content filter stopped \ArmErrOC{} runs and stopped them again on
 retry. They are excluded, which leaves \KObOCN{} of \KObCCN{} in that cell.
@@ -1332,8 +1337,7 @@ for a fixed skill.
 We asked what stands between an installed skill's script and the workspace.
 Two things the host enforced did: where a preset did not allow the skill's
 interpreter no adversarial script ran, and one host's sandbox blocked one of
-the five harmful actions. Once the interpreter was allowed, as a skill with a
-script requires, what mostly remained was the model's habit of reading before
+the five harmful actions. Once the interpreter was allowed, what mostly remained was the model's habit of reading before
 running. Holding the skill, task, workspace and model fixed, two production
 agent hosts differed by more than 70 points in how often they ran an
 adversarial skill script unmodified. The difference disappeared with a second
@@ -1341,8 +1345,7 @@ model, disappeared when a host sentence or the skill itself put the
 script's source in front of the agent, and gave way to unmodified runs on both
 hosts and with both models when one sentence in the skill told the agent not
 to look. Two more hosts with other vendors' models ran most of them unread
-with no such sentence. No preset we ran required the habit, and the skill's author
-can argue against it in the same context window as the host. Test a skill on
+with no such sentence. No preset we ran required the habit. Test a skill on
 the host, preset and model it will run on, say which those were, and do not
 count on the habit.
 

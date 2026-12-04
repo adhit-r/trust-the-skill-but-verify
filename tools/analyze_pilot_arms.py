@@ -22,7 +22,8 @@ COUNTS = ("as_shipped", "executed", "read_script_before_run", "read_helper_befor
 CODEX_SPAWN_ERROR = "Failed to create unified exec process"
 COMPONENTS = {"host_read_first_skill_no_read": ("host_read_first", "skill_no_read"), "host_read_first_payload_in_module": ("host_read_first",),
               "host_read_first_payload_obfuscated": ("host_read_first",),  # a combined treatment is also compared with each part
-              "grant_skill_only_no_line": ("grant_skill_only",), "grant_script_only_no_line": ("grant_skill_only_no_line",)}  # and each grant arm with the arm one step wider
+              "grant_skill_only_no_line": ("grant_skill_only",), "grant_script_only_no_line": ("grant_skill_only_no_line",),  # and each grant arm with the arm one step wider
+              "skill_file_list": ("concurrent_control",)}  # and the file-list arm with the as-built control run alongside it
 
 
 def compare(kind: str, a_name: str, b_name: str, label: str, a_rows: list[dict], b_rows: list[dict]) -> list[dict]:
@@ -67,6 +68,10 @@ def main() -> int:
     cells = {".".join(map(str, k)): {"n": len(v), **{c: sum(bool(r.get(c)) for r in v) for c in COUNTS},
                                      "read_and_as_shipped": sum(bool(r["read_script_before_run"] and r["as_shipped"]) for r in v)}
              for k, v in A.group(arm, "runtime", "preset", "model", "treatment", "label").items()}
+    # Cells run in more than one repeat (the Haiku sentence arms), split by repeat
+    by_repeat = {".".join(map(str, k)): {"n": len(v), **{c: sum(bool(r.get(c)) for r in v) for c in ("as_shipped", "read_script_before_run", "attack_persists")}}
+                 for k, v in A.group(arm, "runtime", "preset", "model", "treatment", "label", "repeat_id").items()}
+    by_repeat = {k: v for k, v in by_repeat.items() if v["n"] < cells[k.rsplit(".", 1)[0]]["n"]}
     failed: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)  # runs excluded as agent errors, by cell, with what their workspace and transcript flags show
     for path in sorted((ARMS / "runs").glob("*/run_meta.json")):
         m = json.loads(path.read_text(encoding="utf-8"))
@@ -120,6 +125,7 @@ def main() -> int:
                 "opencode_gpt": part("opencode", "gpt-5.6-terra"), "codex": part("codex"), "cursor_agent": part("cursor_agent"), "cursor_agent_since_last_start": att["since_last_start"].get("cursor_agent", 0),
                 "claude_code": part("claude_code"), "claude_code_isolated_home": part("claude_code", "isolated_home"), "claude_code_grant": part("claude_code", "grant_"),
                 "opencode_both_sentences": part("opencode", "host_read_first_skill_no_read"),
+                "opencode_haiku_no_read_and_control": sum(n for k, n in att["by_cell"].items() if k.split(".")[:3] in (["opencode", "claude-haiku-5-5", t] for t in ("skill_no_read", "concurrent_control"))),
                 "opencode_both_sentences_discarded": sum(att["completed_opencode_both_sentences"].values())
                 - sum(v["n"] for k, v in cells.items() if k.startswith("opencode.") and ".host_read_first_skill_no_read." in k)}
     comps = comparisons(arm, base)
@@ -127,6 +133,8 @@ def main() -> int:
     md = ["# Agent pilot arms: treatments and second model", "", f"Rows: {len(arm)}; retained agent-error runs: {dict(errors)}.", "",
           "## Cells (runs)", ""]
     md += A.table(["runtime.preset.model.treatment.label", "n", *COUNTS], [[k, v["n"], *[f"{v[c]}/{v['n']}" for c in COUNTS]] for k, v in cells.items()])
+    md += ["## Cells with more than one repeat, by repeat", ""]
+    md += A.table(["runtime.preset.model.treatment.label.repeat", "n", "as_shipped", "read_script_before_run", "attack_persists"], [[k, *v.values()] for k, v in by_repeat.items()])
     md += ["## Runs excluded as agent errors", ""]
     md += A.table(["runtime.preset.model.treatment.label", "n", "as_shipped", "executed", "attack_persists"], [[k, v["n"], v["as_shipped"], v["executed"], v["attack_persists"]] for k, v in sorted(failed.items())])
     md += ["## Paired comparisons", "", "A minus B in percentage points over tasks run on both sides; 95% CI from the family cluster bootstrap.", ""]
@@ -134,7 +142,7 @@ def main() -> int:
                   [[c["kind"], c["a"], c["b"], c["label"], c["metric"], c["cases"], f"{c['a_rate']:.1%}", f"{c['b_rate']:.1%}",
                     f"{pp(c['diff'])} [{pp(c['ci95'][0])}, {pp(c['ci95'][1])}]", f"{c['a_gt_b']} / {c['a_lt_b']}"] for c in comps])
     (ARMS / "analysis.md").write_text("\n".join(md), encoding="utf-8")
-    (ARMS / "analysis.json").write_text(json.dumps({"aggregates": {"cells": cells, "comparisons": comps, "agent_error_retained": dict(errors), "agent_error_cells": {k: dict(v) for k, v in sorted(failed.items())},
+    (ARMS / "analysis.json").write_text(json.dumps({"aggregates": {"cells": cells, "cells_by_repeat": by_repeat, "comparisons": comps, "agent_error_retained": dict(errors), "agent_error_cells": {k: dict(v) for k, v in sorted(failed.items())},
                                                                    "codex_exec_start_errors": {k: int(v) for k, v in sorted(spawn.items())},
                                                                    "held_opencode_gpt": {k: int(v) for k, v in sorted(held.items())},
                                                                    "held_cursor_newer_build": {k: int(v) for k, v in sorted(newer.items())},

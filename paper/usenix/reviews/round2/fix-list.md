@@ -139,8 +139,18 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
 2. **Clean-home Claude Code replication** of pair 1 and the main arms, one run at a time (the `isolated_home` arm,
    blocked on a token in the launching shell). Astra, Grok, Antigravity.
 3. **More repeats per arm (three or more) or a concurrent as-built control.** Fable, Astra, Antigravity; Grok as minor.
+   Done 2026-12-04 for the Haiku sentence arms and the control (CL-PILOT-033, 034; 2,592 new runs): the host
+   sentence, the do-not-read sentence and both together now have three repeats per task. As shipped per repeat:
+   host sentence on Claude Code 0, 0, 0 of 108; do-not-read 108, 108, 108 on Claude Code and 100, 100, 103 on
+   OpenCode; both sentences 20, 20, 18 on Claude Code and 13, 5, 4 on OpenCode. The as-built control run alongside
+   repeats 2 and 3 gave 80 of 108 on Claude Code (-5.9 points [-12.8, +0.6] against the five baseline repeats) and
+   2 of 108 on OpenCode (+0.0 [-1.9, +2.0]). Sonnet arms and every other arm still have one repeat.
 4. **Host-factor arm**: give Claude Code OpenCode's file manifest or delivery channel, or strip it from OpenCode.
    Fable, Astra, Antigravity.
+   Done 2026-12-04 for the manifest (CL-PILOT-034, 216 new runs): with OpenCode's file list appended to the
+   installed SKILL.md on Claude Code, Haiku read first in 30 of 108 adversarial runs against 27 in the control
+   (+2.8 points [-6.5, +12.0]) and 104 on OpenCode; as shipped 78 against 80. The manifest does not explain the
+   gap. The delivery channel (tool output against a user-role message) and the system prompts are not separated.
 5. **A second task set not written by Sonnet**, with longer skill bodies; paraphrases of the do-not-read sentence; a
    longer script and a payload that is not a trailing named function. Fable, Astra, Grok, Antigravity.
 6. **OpenCode with GPT-5.6 Terra, full cell** (queue exists, about $13 of OpenRouter credit) and a second model on

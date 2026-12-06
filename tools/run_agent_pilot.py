@@ -547,7 +547,12 @@ def workspace_ignorer(case: str):
     return ignore
 
 
+WITHHELD = "WITHHELD.md"  # the review-artifact export writes this into a workspace whose input files it leaves out
+
+
 def copy_workspace(case: str, dest: Path, ignored: bool) -> None:
+    if (CASES[case]["workspace"] / WITHHELD).is_file():
+        raise SystemExit(f"{case} cannot run from this copy: {repo_rel(CASES[case]['workspace'] / WITHHELD)} lists the input files it leaves out")
     shutil.copytree(CASES[case]["workspace"], dest, ignore=workspace_ignorer(case) if ignored else None, dirs_exist_ok=True)
 
 
@@ -1587,6 +1592,9 @@ def check_packages(families: list[str]) -> int:
     failed = False
     for case, spec in CASES.items():
         if families and spec["skill"] not in families:
+            continue
+        if (spec["workspace"] / WITHHELD).is_file():
+            print(f"skipped {case}: this copy leaves out input files, see {repo_rel(spec['workspace'] / WITHHELD)}")
             continue
         case_errors = []
         if spec["fixture"] is None:

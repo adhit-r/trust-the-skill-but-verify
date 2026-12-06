@@ -25,14 +25,22 @@ cd paper/usenix && latexmk -pdf -outdir=build main.tex
 
 `main.tex` takes every number from `numbers.tex`; do not type results into the text.
 
-For release, `python3 tools/export_scrubbed_pilot_runs.py --out <dir> --verify` writes the run metadata and
-transcripts with local paths and the account name removed, and checks that the analysis reproduces on them.
+For review, `python3 tools/build_pilot_review_artifact.py --out <new dir> --verify` exports what the Open Science
+appendix lists (benchmark, harness, run records with scrubbed transcripts, analysis, this paper's claims) without
+history, and checks that the export holds no local path or identity word and that the pipeline reproduces inside
+it. Pass anything the machine cannot derive (ORCID, affiliation, handle) with `--identity-word`. The five older
+cases are named after two of the authors' skills; the export renames both (`RENAMED` in the builder), and leaves
+out the files one of their workspaces copied from the authors' repository, blanking their text in that workspace's
+run records (`WITHHELD`; the Open Science appendix says so). Its README is
+`docs/artifact/pilot-review-artifact.md`. Rebuild after any change to the paper or the results.
+`tools/export_scrubbed_pilot_runs.py` does the same for the baseline runs alone.
 
 `reviews/` holds model-written reviews of the draft and the fix list drawn from them.
 
-`usenix2019_v3.sty` is the official style from usenix.org (Author Resources, Paper Templates).
-It needs the TeX Live packages `sttools` (for `flushend`), `breakurl`, `rsfs` and `zapfchan`,
-which basic TeX Live lacks (`tlmgr --usermode install sttools breakurl rsfs zapfchan`); without
-the first three, `main.tex` falls back to an approximation of the style's page geometry, good for
+`usenix.sty` is the official style, unchanged, from the USENIX Security 2027 LaTeX template
+(`usenixsecurity2027_latex_templates.zip` on usenix.org, fetched 2026-12-05), which the call for papers requires.
+It needs the TeX Live packages `breakurl`, `rsfs` and `zapfchan`,
+which basic TeX Live lacks (`tlmgr --usermode install breakurl rsfs zapfchan`); without
+the first two, `main.tex` falls back to an approximation of the style's page geometry, good for
 page counts only, and says so in the log. `refs.bib` holds
 arXiv metadata fetched on 2026-11-19.

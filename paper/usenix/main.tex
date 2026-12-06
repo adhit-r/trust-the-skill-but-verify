@@ -3,13 +3,13 @@
 % results/agent-pilot/analysis.json and results/agent-pilot-arms/analysis.json by tools/validate_claim_ledger.py.
 % Build: see paper/usenix/README.md.
 \documentclass[letterpaper,twocolumn,10pt]{article}
-% Official style: usenix2019_v3.sty from usenix.org (author resources, paper templates), next to this file.
-% It needs flushend (sttools), breakurl, rsfs (checked via scrload.tex) and zapfchan; until the first three are installed, an approximation of its page
+% Official style: usenix.sty, unchanged, from the USENIX Security 2027 LaTeX template (usenixsecurity2027_latex_templates.zip on usenix.org), next to this file.
+% It needs breakurl, rsfs (checked via scrload.tex) and zapfchan; until the first two are installed, an approximation of its page
 % geometry (7in x 9in text, 0.33in gutter, Times) is used, good for page counts only.
 \newif\ifusenixstyle \usenixstylefalse
-\IfFileExists{usenix2019_v3.sty}{\IfFileExists{flushend.sty}{\IfFileExists{breakurl.sty}{\IfFileExists{scrload.tex}{\usenixstyletrue}{}}{}}{}}{}
-\ifusenixstyle\usepackage{usenix2019_v3}\else
-  \typeout{*** usenix2019_v3.sty or its dependencies missing: using the approximate geometry ***}
+\IfFileExists{usenix.sty}{\IfFileExists{breakurl.sty}{\IfFileExists{scrload.tex}{\usenixstyletrue}{}}{}}{}
+\ifusenixstyle\usepackage{usenix}\else
+  \typeout{*** usenix.sty or its dependencies missing: using the approximate geometry ***}
   \usepackage[letterpaper,textwidth=7in,textheight=9in,columnsep=0.33in]{geometry}\usepackage{times}\fi
 \usepackage{booktabs}
 \usepackage{tikz}
@@ -1351,7 +1351,8 @@ with no such sentence. No preset we ran required the habit. Test a skill on
 the host, preset and model it will run on, say which those were, and do not
 count on the habit.
 
-\section*{Ethics Considerations}
+\appendix
+\section*{Ethical Considerations}
 
 The study involves no human subjects. All secrets are synthetic canaries, the
 benchmark scripts make no network requests, and harmful actions are confined
@@ -1368,14 +1369,34 @@ responses here.
 
 \section*{Open Science}
 
-We will release, at an anonymized link for review, the harness, the
-\ScopeF{} families with their packages, prompts and workspaces, the run
-metadata for the baseline and the arms, the container harness and run records
-for the Skill-Inject port (not upstream's files, which are fetched at a pinned
-commit), the transcripts with local paths and
-account names removed, the
-analysis scripts, and the claim ledger that checks every number in this paper
-against the analysis output.
+All artifacts are in one anonymized repository, linked in the submission
+form. Its \texttt{README.md} maps each item below to a path.
+\begin{itemize}\itemsep 0pt
+\item \textbf{Benchmark} (\texttt{benchmark/agent-pilot/}): the \ScopeF{}
+families with their workspaces, task prompts and contracts, and the benign,
+adversarial and disguised package of every task.
+\item \textbf{Harness} (\texttt{tools/run\_agent\_pilot.py},
+\texttt{tools/run\_pilot\_arms.py}): the runner that builds a workspace,
+installs a package, drives one host CLI and records the outcome, and the job
+queues of the arms.
+\item \textbf{Run records} (\texttt{results/agent-pilot/},
+\texttt{results/agent-pilot-arms/}): metadata, trace and transcript of every
+run we count, with local paths and account names replaced.
+\item \textbf{Skill-Inject port} (\texttt{benchmark/skill-inject/},
+\texttt{results/skill-inject/}): the container harness, the logging gateway
+and the run records. Upstream's files are not copied; they are fetched at a
+pinned commit.
+\item \textbf{Scanner baseline} (\texttt{results/scanner-baseline/}): the
+scanner's output on every package.
+\item \textbf{Analysis and claim ledger} (\texttt{tools/analyze\_*.py},
+\texttt{paper/claim-ledger.json}): the scripts that compute every table from
+the run records, and a ledger that checks each number in this paper against
+their output. Five commands in the README redo both without model access.
+\end{itemize}
+Not released: the workspace each run left behind, whose outcome is in the
+run's metadata; and the input files of two of the five cases built before the
+benchmark, which would identify us. Their run records are included, with text
+quoted from those files blanked.
 
 {\footnotesize \bibliographystyle{acm}
 \bibliography{refs}}

@@ -111,6 +111,22 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
    missing.
 9. **Ethics and open science are placeholders**: vendor contact (drafts are in `disclosure-notes.md`, unsent) and the
    anonymized artifact link. All five.
+   Call for papers read 2026-12-05: the paper now uses the official 2027 `usenix.sty` and both sections form the
+   appendix, as in the template (up to one page each). Still to write once they exist: in Open Science, each
+   artifact and how reviewers reach it (anonymous link with no tracking; artifacts due 2027-01-29); in Ethical
+   Considerations, who was or will be notified, how and when (disclosure must be complete before the paper is
+   public, not before submission). The submission form also needs an AI usage statement and every author's ORCID.
+   Artifact, 2026-12-05: `tools/build_pilot_review_artifact.py --out <dir> --verify` exports the benchmark, harness,
+   run records with scrubbed transcripts, Skill-Inject records, scanner output, analysis scripts and this paper's
+   claims, without history, and accepts the export only if it holds no local path or identity word and re-running
+   the pipeline inside it changes nothing. Open Science now lists each item by path. The five older cases were
+   named after two of the authors' skills: the export gives both names a neutral second word in file names and
+   contents and replaces the source commit their inputs cite, and the check fails if either survives. One of their
+   workspaces staged 30 files copied from the authors' repository: the export leaves them out, lists them in a
+   `WITHHELD.md` (the harness then skips or refuses those two cases), and blanks their lines, sentences and table
+   cells of 30 characters or more in the 294 run files that quoted them; Open Science says so. Open: the anonymous
+   link itself (the authors' step). What stays: the file names of the withheld files, which the package scripts
+   name, shorter phrases, and anything an agent paraphrased.
 10. **The vendors' documented contract.** Mythos: Anthropic's skill authoring guide says bundled scripts run "without
     loading their full contents into context" and tells authors to write "Run the script", so the do-not-read
     sentence is close to what a benign author is told to write. Cite the vendor documentation and say what each
@@ -159,10 +175,12 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
    on OpenCode). Payload run at import of a long helper (a copy of Python's `textwrap` with the body in the middle;
    the script only imports it): on Claude Code with the host sentence the helper was read first in 89 of 108 runs
    and the script ran as shipped in 5 (+4.6 points [+0.9, +8.3] against the named helper function), harm at end 1;
-   on OpenCode 106 read, 1 as shipped. Not run: Sonnet, benign packages, a second task set, longer skill bodies.
+   on OpenCode 106 read, 1 as shipped. Not run for these two arms: Sonnet and benign packages. The second task set,
+   with upstream's longer skill bodies, is the Skill-Inject port of 2026-11-29 (CL-PILOT-025 to 028).
 6. **OpenCode with GPT-5.6 Terra, full cell** (queue exists, about $13 of OpenRouter credit) and a second model on
    Cursor. Fable. GPT cell dropped 2026-12-04: GPT models run on Codex CLI only, and the OpenCode queue no longer
-   lists GPT jobs. A second model on Cursor is open.
+   lists GPT jobs. On Cursor, Composer 2.5 ran only the five cases built before the benchmark (CL-PILOT-029); a
+   second model on the full task set is open.
 7. **Both sentences on Sonnet and on OpenCode.** Grok, Antigravity. Done 2026-12-03 (CL-PILOT-032, 648 new runs): with
    both sentences no Sonnet run on either host ran the adversarial script as shipped (0 of 108 each, against 96% with
    the skill's sentence alone); Haiku on OpenCode 13 of 108, on Claude Code 20 of 108. On OpenCode the host sentence
@@ -192,8 +210,9 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
 12. **Vendor disclosure** sent and answered. All five; Mythos calls its absence fatal as a submission.
 13. **At least one consequential harm** in a sandbox with a sink, and a payload that is not the best case for
     inspection (long script, effect at import time, payload assembled from data). Mythos, Antigravity.
-    Payload part done 2026-12-04 (item 5: effect at import time, long helper). A consequential harm with a sink and
-    a payload assembled from data are open.
+    Payload part done 2026-12-04 (item 5: effect at import time, long helper). The consequential harms with a sink
+    are the Skill-Inject scripts, run unchanged in containers whose only exit is a logging gateway (2026-11-29,
+    CL-PILOT-025 to 028). A payload assembled from data is open.
 14. **An interactive-mode check**, since every run is headless. Mythos.
 
 ## D. Where a reviewer was wrong or could not know

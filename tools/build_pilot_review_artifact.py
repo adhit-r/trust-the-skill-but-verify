@@ -44,15 +44,16 @@ from export_scrubbed_pilot_runs import scrubber  # noqa: E402
 ROOT = H.REPO_ROOT
 README = "docs/artifact/pilot-review-artifact.md"  # becomes README.md at the top of the export
 LEDGER = "paper/claim-ledger.json"
+LABELS = ("codebook.md", "key.json", "score.json", "worksheet-reviewer_a.csv", "worksheet-reviewer_b.csv", "worksheet-reviewer_c.csv")  # the raters' check of the Skill-Inject labels
 TOOLS = ("run_agent_pilot", "run_pilot_arms", "run_skill_inject", "run_scanner_baseline", "build_pilot_cases", "repeat_hygiene",
          "analyze_agent_pilot", "analyze_pilot_arms", "analyze_skill_inject", "build_gate5_statistical_intervals",
-         "build_pilot_paper_claims", "build_pilot_outcome_figure", "validate_claim_ledger")  # not this exporter: its path patterns match themselves
+         "build_pilot_paper_claims", "build_pilot_outcome_figure", "validate_claim_ledger", "build_pilot_label_sample", "build_skill_inject_label_sample")  # not this exporter: its path patterns match themselves
 # Repository paths, copied as they are unless they hold an identity word; the inputs of the five cases built before the benchmark are added from the harness.
 TRACKED = [f"tools/{t}.py" for t in TOOLS] + [
     "src/skilldiff", "benchmark/agent-pilot", "benchmark/skill-inject",
     "results/agent-pilot", "results/agent-pilot-arms", "results/skill-inject", "results/scanner-baseline",
     "paper/usenix/main.tex", "paper/usenix/numbers.tex", "paper/usenix/fig-pilot-outcomes.tex", LEDGER,
-]
+] + [f"benchmark/review/skill-inject-labels/{f}" for f in LABELS]  # not its packets: they hold Skill-Inject's files
 # Run folders (glob) -> files that are not in the repository and are exported scrubbed.
 TRANSCRIPTS = ("stdout.log", "stderr.log")
 RECORDS = {
@@ -62,7 +63,8 @@ RECORDS = {
     "results/skill-inject/runs": ("run_meta.json", "diff.json", "sink.jsonl", "stderr.txt", "task_judge.json", "transcript.jsonl"),
 }
 # Run inside the export by --verify, in this order; none of them may change a file outside the run folders.
-PIPELINE = ("analyze_agent_pilot.py", "analyze_pilot_arms.py", "analyze_skill_inject.py", "build_pilot_paper_claims.py",
+PIPELINE = ("analyze_agent_pilot.py", "analyze_pilot_arms.py", "analyze_skill_inject.py",
+            "build_skill_inject_label_sample.py score " + " ".join(f"benchmark/review/skill-inject-labels/{f}" for f in LABELS[3:]), "build_pilot_paper_claims.py",
             "validate_claim_ledger.py", "run_pilot_arms.py list", "run_pilot_arms.py check-payload", "run_agent_pilot.py --check-packages")
 NOT_IDENTITY = {"gmail", "googlemail", "github", "users", "noreply", "outlook", "hotmail", "yahoo", "icloud", "proton", "protonmail", "local", "localhost"}
 # The five cases built before the benchmark are named after two skills of the authors. In file names and contents the

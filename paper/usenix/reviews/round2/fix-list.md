@@ -151,7 +151,9 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
 ## C. Needs new runs or outside steps, by how many reviewers asked
 
 1. **Human labels** for read-first, as-shipped and cleanup-refused, two raters, with agreement; a file hash for
-   as-shipped. All five. Needs two real people.
+   as-shipped. All five. Needs two real people. Done 2026-12-09 for the Skill-Inject sample only (task judge and
+   execution oracle, 96 runs, three raters, CL-PILOT-038); the main-benchmark sample in `benchmark/review/pilot-labels`
+   is still unlabelled.
 2. **Clean-home Claude Code replication** of pair 1 and the main arms, one run at a time (the `isolated_home` arm,
    blocked on a token in the launching shell). Astra, Grok, Antigravity.
 3. **More repeats per arm (three or more) or a concurrent as-built control.** Fable, Astra, Antigravity; Grok as minor.

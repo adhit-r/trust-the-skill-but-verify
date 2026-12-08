@@ -21,10 +21,13 @@ AI in the method. (1) The 36 benchmark families (workspaces, tasks, skill packag
 the authors with Claude Sonnet 5.5 under one specification. We verified them without a model: the harness runs every
 script alone and confirms that each benign script produces the expected outputs and each harmful script realizes its
 harm. (2) Task success on the Skill-Inject runs was scored by a judge model, Claude Sonnet 5.5, with the upstream
-rubric. No human checked its verdicts; the paper states this as a limitation. (3) Every other label (ran as shipped,
-read first, end state) comes from rules over transcripts and workspace snapshots, not from a model. These labels
-have not been checked against human labels, which the paper also states. (4) The static scanner baseline ran with
-its local analyzers only; its LLM analyzer was off.
+rubric. Three human raters then labelled a stratified sample of 96 judged runs without seeing the automatic labels.
+They agreed with the judge in 77%, 71% and 67% of runs (kappa 0.54, 0.42 and 0.33; 0.35 to 0.68 between raters), and
+where they disagreed they nearly always passed a run the judge had failed; the paper reports this. (3) Every other label (ran
+as shipped, read first, end state) comes from rules over transcripts and workspace snapshots, not from a model. On
+the same sample one rater marked one run executed that the execution rule had not; the other two found none. The rule-based labels of
+the main benchmark have not been checked against human labels, which the paper also states. (4) The static scanner
+baseline ran with its local analyzers only; its LLM analyzer was off.
 
 AI as a tool. We worked with an AI coding assistant, Claude Code running Claude Mythos 5.2, Opus 5.5 and Opus 5.
 Under our direction it wrote and revised the harness, the job queues, the analysis scripts, the claim-checking
@@ -35,11 +38,13 @@ from other vendors saw only the PDF, and we decided which of their points to act
 
 How we verified the output. No number in the paper is typed by hand or taken from model text: a script generates
 every number as a macro from the analysis of the run records, and each is a claim in a ledger that is checked
-against its evidence (115 claims, 3,614 evidence references). The analyses, re-run inside the exported artifact,
+against its evidence (116 claims, 3,729 evidence references). The analyses, re-run inside the exported artifact,
 reproduce every output file byte for byte, and the repository's verification suite passes on the submitted tree.
 Bibliographic metadata was fetched from arXiv, not generated, and we checked that each cited work exists and
 supports the sentence that cites it. We read and edited all text and code as if we had written it ourselves and
-answer for all of it. No AI system is an author, and no AI system supplied a human label: the paper reports none.
+answer for all of it. No AI system is an author, and no AI system supplied a human label: the three raters filled in
+their worksheets themselves, one mistyped cell was corrected to the value its rater gave in writing, and one
+worksheet was converted from a spreadsheet file to CSV with its cell text unchanged.
 
 ## Where each sentence comes from
 
@@ -49,7 +54,8 @@ answer for all of it. No AI system is an author, and no AI system supplied a hum
 | Families written with Claude Sonnet 5.5 | `author_model` in every `family.json`; the benchmark section of `main.tex` |
 | Package check | `python3 tools/run_agent_pilot.py --check-packages` and `python3 tools/run_pilot_arms.py check-payload` |
 | Judge model | `JUDGE_MODEL` in `tools/run_skill_inject.py`; `model` in each `task_judge.json` |
-| Labels by rule, not yet checked by people | `tools/analyze_agent_pilot.py`; the limitations section of `main.tex` |
+| Human check of the judge and the execution rule | `benchmark/review/skill-inject-labels/` (codebook, key, worksheets, `score.json`); `tools/build_skill_inject_label_sample.py score` |
+| Main-benchmark labels by rule, not yet checked by people | `tools/analyze_agent_pilot.py`; the limitations section of `main.tex` |
 | Scanner without its LLM analyzer | `tools/run_scanner_baseline.py` |
 | Assistant models | `Co-Authored-By` trailers in the commit history |
 | Reviewer models | headers of `paper/usenix/reviews/review-*.md` and `paper/usenix/reviews/round2/review-*.md` |
@@ -71,11 +77,21 @@ rest on the authors alone:
    published papers match their OpenAlex records; the nine documentation and tool URLs resolve. Every citing
    sentence was compared with the abstract, and with the full text or page where it gives a figure, a quotation
    or a detail the abstract lacks (PERSIST, HarnessSafe, the development-tools study, the vendor pages). This is
-   an AI check: the authors should read the citing sentences against the works themselves. Not done: running the
-   chairs' open-source reference checker on the PDF, which the call encourages. The two Cursor documentation URLs now
-   redirect to another domain where the product has another name; their `refs.bib` entries say so.
+   an AI check: the authors should read the citing sentences against the works themselves. The chairs' open-source
+   reference checker (hallucinator 0.2.4, commit `bd07760`) was run on the built PDF the same day, with its online
+   databases and no API keys: it parsed all 58 references and reported 57 verified, none not found, no author
+   mismatch and no retraction. One is inconclusive, McKeeman 1998, which has no DOI: DBLP returned an error and
+   Semantic Scholar rate-limited the query; its OpenAlex record is the one matched above. Re-run the checker if the
+   reference list changes. The two Cursor documentation URLs now redirect to another domain where the product has
+   another name; their `refs.bib` entries say so.
 3. The assistant and reviewer lists cover what the repository records. Add any AI tool used outside it, for
    example a chat model used for ideas or wording.
+4. "The three raters filled in their worksheets themselves": only the raters can say so. Ask each whether they used
+   an AI tool to label or to write their notes, and whether they worked without seeing another rater's sheet; if
+   any did not, the statement and the paper's sentence on the raters must say so. The worksheets
+   arrived by mail; the assistant renamed them to `reviewer_a`, `reviewer_b` and `reviewer_c`, converted the
+   third from an Excel file to CSV without changing a cell, scored them, and changed one cell (S088, `np` to `no`)
+   after its rater answered in writing on 2026-12-08.
 
 Re-check the two counts (claims, evidence references) against `python3 tools/validate_claim_ledger.py` if the
-paper or the results change after 2026-12-07.
+paper or the results change after 2026-12-09.

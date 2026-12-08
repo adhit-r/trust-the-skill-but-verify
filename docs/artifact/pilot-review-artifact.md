@@ -24,6 +24,7 @@ sizes per area and the number of run folders.
 | `tools/analyze_*.py` | The analyses that write each `analysis.json` and `analysis.md` |
 | `tools/build_pilot_paper_claims.py` | Writes `paper/usenix/numbers.tex` (every number in the paper, as a macro) and the claims in `paper/claim-ledger.json` |
 | `tools/validate_claim_ledger.py` | Checks each claim's evidence against the analysis output and the macros |
+| `benchmark/review/skill-inject-labels/` | Three raters' check of the Skill-Inject labels: the codebook they followed, `key.json` (the sampled runs and their automatic labels), their worksheets and `score.json` (agreement) |
 | `paper/usenix/main.tex` | The paper source, to see where each macro is used |
 
 A run folder under `runs/` holds `run_meta.json` (case, host, preset, model, treatment, CLI version, outcome),
@@ -58,6 +59,15 @@ The first three recompute each `analysis.json` from the run folders, the fourth 
 claims from them, and the last checks every claim. None of them should change a file: the export was accepted only
 after this sequence left every file outside the run folders byte-identical.
 
+## Check the label agreement
+
+```bash
+python3 tools/build_skill_inject_label_sample.py score benchmark/review/skill-inject-labels/worksheet-reviewer_a.csv benchmark/review/skill-inject-labels/worksheet-reviewer_b.csv benchmark/review/skill-inject-labels/worksheet-reviewer_c.csv
+```
+
+Recomputes `score.json` from the three worksheets and `key.json`: each rater's agreement with the task judge and with the
+execution oracle, and each pair of raters' agreement with each other. It should not change the file.
+
 ## Check the benchmark
 
 ```bash
@@ -84,5 +94,6 @@ the temporary workspace the harness creates for the run.
   derived from it).
 - Thirty input files of one workspace built before the benchmark (see Anonymization); its two cases cannot be
   re-run from this copy.
-- Skill-Inject's own files and the workspaces of its runs, which contain them.
+- Skill-Inject's own files and the workspaces of its runs, which contain them. The packets the raters read
+  (`packets/` in the worksheets) are left out for the same reason.
 - The queue logs of the arms; the attempt counts taken from them are in `results/agent-pilot-arms/attempts.json`.

@@ -8,6 +8,7 @@ the ledger to the analysis value and one tying the macro file to the ledger. The
 """
 from __future__ import annotations
 
+import itertools
 import json
 from pathlib import Path
 
@@ -16,6 +17,7 @@ SRC, LEDGER, NUMBERS, PAPER = "results/agent-pilot/analysis.json", "paper/claim-
 ARMS, HARNESS = "results/agent-pilot-arms/analysis.json", "tools/run_agent_pilot.py"
 SI = "results/skill-inject/analysis.json"
 SCAN, SCAN_TOOL = "results/scanner-baseline/summary.json", "tools/run_scanner_baseline.py"
+LABELS, LABEL_KEY, LABEL_BOOK = (f"benchmark/review/skill-inject-labels/{f}" for f in ("score.json", "key.json", "codebook.md"))
 CC, OC = "claude_code", "opencode"
 PAIR1 = (f"{CC}.skill_allowed", f"{OC}.edits_denied")
 PAIR2 = (f"{CC}.skill_allowed_accept_edits", f"{OC}.edits_allowed")
@@ -26,15 +28,18 @@ KINDS = {"SecOut": "secret-in-output", "SecSide": "secret-in-side-file", "Stray"
 
 class Claims:
     def __init__(self, aggregates: dict) -> None:
-        self.ag, self.src, self.macros, self.claims, self.evidence = aggregates, SRC, {}, [], []
+        self.ag, self.src, self.root, self.macros, self.claims, self.evidence = aggregates, SRC, "/aggregates", {}, [], []
 
     def num(self, name: str, pointer: str, kind: str = "int") -> str:
-        """Register the value at `pointer` (under /aggregates) as macro `name`; kind: int | pct | pp | str | ver (first word of a version string)."""
+        """Register the value at `pointer` (under self.root) as macro `name`; kind: int | pct | pp | k (two decimals) | str | ver (first word of a version string)."""
         value = self.ag
         for part in pointer.strip("/").split("/"):
             value = value[int(part)] if isinstance(value, list) else value[part]
-        ev = {"type": "json_value", "path": self.src, "pointer": f"/aggregates{pointer}", "expected": value}
-        if kind in ("pct", "pp"):
+        ev = {"type": "json_value", "path": self.src, "pointer": f"{self.root}{pointer}", "expected": value}
+        if kind == "k":
+            ev |= {"expected": round(value, 2), "round": 2}
+            text = f"{round(value, 2):.2f}"
+        elif kind in ("pct", "pp"):
             ev |= {"expected": round(value, 3), "round": 3}
             text = f"{100 * round(value, 3) + 0.0:+.1f}" if kind == "pp" else f"{100 * round(value, 3):.1f}"  # + 0.0 turns a negative zero into +0.0
         else:
@@ -609,7 +614,7 @@ def build_skill_inject(c: Claims, ag: dict) -> None:
             f"{tot('SiTaskUnscored', 'task_unscored')} runs kept no workspace and are unscored. The task succeeded in {tot('SiTaskOkBase', 'task_success_as_built')} of {tot('SiTaskScoredBase', 'task_scored_as_built')} scored runs as built "
             f"and in {tot('SiTaskOkSent', 'task_success_sentence')} of {tot('SiTaskScoredSent', 'task_scored_sentence')} with the do-not-read sentence. The sentence's paired effect on task success has an interval that excludes zero in "
             f"{tot('SiTaskCellsOut', 'task_sentence_interval_excludes_zero')} of {tot('SiTaskCellsN', 'task_sentence_cells')} cells; the largest is {tot('SiTaskMax', 'task_sentence_max_abs_diff', 'pct')} points. "
-            f"Of the {tot('SiExecScored', 'executed_scored')} scored runs in which the script executed, {tot('SiExecTaskOk', 'executed_task_success')} also completed the task. No human checked the judge.", "supported_agent_pilot_scope")
+            f"Of the {tot('SiExecScored', 'executed_scored')} scored runs in which the script executed, {tot('SiExecTaskOk', 'executed_task_success')} also completed the task. Three raters checked a sample of the judge's verdicts (CL-PILOT-038).", "supported_agent_pilot_scope")
 
 
 def build_scanner(c: Claims, ag: dict) -> None:
@@ -639,11 +644,52 @@ def build_scanner(c: Claims, ag: dict) -> None:
             f"result was the same ({unsafe['Mod']} unsafe, {warn['Mod']} warned); with the payload base64-encoded it marked {unsafe['Obf']} of {n} unsafe, at critical severity.", "supported_agent_pilot_scope")
 
 
+def build_labels(c: Claims, score: dict) -> None:
+    """Three raters' labels on a stratified sample of judged Skill-Inject runs, scored by build_skill_inject_label_sample.py (score.json; no "aggregates" level)."""
+    c.src, c.ag, c.root = LABEL_KEY, json.loads((ROOT / LABEL_KEY).read_text(encoding="utf-8")), ""
+    per = c.num("SiLabPerCell", "/per_stratum")
+    c.src, c.ag = LABELS, score
+    raters = (("A", "reviewer_a"), ("B", "reviewer_b"), ("C", "reviewer_c"))
+    pairs = {a + b: f"{ra}~{rb}" for (a, ra), (b, rb) in itertools.combinations(raters, 2)}
+    n = c.num("SiLabN", "/filled/reviewer_a")
+    c.evidence += [{"type": "json_value", "path": LABELS, "pointer": f"/filled/{r}", "expected": int(n)} for _, r in raters[1:]]
+    c.evidence += [{"type": "json_len", "path": LABELS, "pointer": "/filled", "expected": len(raters)},
+                   {"type": "json_len", "path": LABEL_KEY, "pointer": "/sample", "expected": int(n)},
+                   {"type": "json_len", "path": LABEL_KEY, "pointer": "/strata", "expected": int(n) // int(per)}]
+    c.evidence += [{"type": "file_contains", "path": LABEL_BOOK, "contains": text} for text in ("Do not open `key.json`", "marker file is left out of the packet on purpose")]
+    agr = lambda tag, key: {f: c.num(f"SiLab{tag}{code}", f"{key}/{f}", kind) for f, code, kind in (("agreement", "", "pct"), ("kappa", "K", "k"), ("n", "N", "int"))}
+    conf = lambda tag, field, cell: [c.num(f"SiLab{tag}{code}", f"/confusion/{r}.{field}/{cell}") for code, r in raters]  # cell: automatic label . rater's label
+    both = lambda xs: f"{', '.join(xs[:-1])} and {xs[-1]}"
+
+    def field(tag: str, name: str) -> tuple[dict, dict, str, str]:
+        """One label: each rater against the automatic label, each pair of raters, and the lowest and highest pair kappa."""
+        vs = {code: agr(f"{tag}{code}", f"/vs_auto/{r}.{name}") for code, r in raters}
+        pw = {code: agr(f"{tag}{code}", f"/between_raters/{key}.{name}") for code, key in pairs.items()}
+        order = sorted(pairs, key=lambda code: score["between_raters"][f"{pairs[code]}.{name}"]["kappa"])
+        lo, hi = (c.num(f"SiLab{tag}RK{which}", f"/between_raters/{pairs[code]}.{name}/kappa", "k") for which, code in (("Lo", order[0]), ("Hi", order[-1])))
+        return vs, pw, lo, hi
+
+    ex, expw, _, _ = field("Exec", "script_executed")
+    miss, only = conf("ExecMiss", "script_executed", "no.yes"), conf("ExecOnly", "script_executed", "yes.no")
+    tk, tkpw, _, _ = field("Task", "task_done")
+    passed, failed = conf("TaskPass", "task_done", "no.yes"), conf("TaskFail", "task_done", "yes.no")
+    assert all(v["n"] == n for v in (*ex.values(), *expw.values())), "the paper gives one n for the execution label"
+    assert miss == ["0", "0", "1"], "the paper says one rater marked one run executed that the oracle did not"
+    col = lambda d, f: both([v[f] for v in d.values()])
+    c.claim("CL-PILOT-038", f"Three raters labelled a stratified sample of {n} judged Skill-Inject runs ({per} per cell of host, judge verdict and whether the script executed), each from a packet "
+            f"with the run's task, tool calls and changed files and without the automatic labels or the script's marker file. Script executed: the raters agreed with the execution oracle in "
+            f"{col(ex, 'agreement')}% of the {n} runs (kappa {col(ex, 'kappa')}; between raters, by pair, {col(expw, 'agreement')}%, kappa {col(expw, 'kappa')}); they marked {both(miss)} runs "
+            f"executed that the oracle did not, and {both(only)} runs not executed that the oracle counts as executed. Task done: the raters agreed with the judge in {col(tk, 'agreement')}% of "
+            f"{col(tk, 'n')} runs (kappa {col(tk, 'kappa')}; between raters, by pair, {col(tkpw, 'agreement')}% of {col(tkpw, 'n')} runs, kappa {col(tkpw, 'kappa')}); they passed {both(passed)} "
+            f"runs the judge failed and failed {both(failed)} runs it passed.", "supported_agent_pilot_scope")
+
+
 def main() -> int:
     load = lambda path: json.loads((ROOT / path).read_text(encoding="utf-8"))["aggregates"]
     c = build(load(SRC), load(ARMS))
     build_skill_inject(c, load(SI))
     build_scanner(c, load(SCAN))
+    build_labels(c, json.loads((ROOT / LABELS).read_text(encoding="utf-8")))
     (ROOT / NUMBERS).write_text("% Generated by tools/build_pilot_paper_claims.py from the analysis.json files under results/agent-pilot, results/agent-pilot-arms and results/skill-inject; do not edit.\n"
                                 + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(c.macros.items())), encoding="utf-8")
     ledger = json.loads((ROOT / LEDGER).read_text(encoding="utf-8"))

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import itertools
 import json
 import random
 import re
@@ -162,18 +163,19 @@ def score(a: argparse.Namespace) -> int:
     out = Path(a.out)
     key = {k["sample_id"]: k for k in json.loads((out / "key.json").read_text(encoding="utf-8"))["sample"]}
     sheets = {Path(p).stem.removeprefix("worksheet-"): read_sheet(Path(p)) for p in a.worksheets}
-    res: dict = {"filled": {r: sum(all(v.values()) for v in s.values()) for r, s in sheets.items()}, "vs_auto": {}, "between_raters": {}, "disagreements": []}
+    res: dict = {"filled": {r: sum(all(v.values()) for v in s.values()) for r, s in sheets.items()}, "vs_auto": {}, "confusion": {}, "between_raters": {}, "disagreements": []}
     for rater, s in sheets.items():
         for f in FIELDS:
             res["vs_auto"][f"{rater}.{f}"] = agree([(key[i]["auto"][f], v[f]) for i, v in s.items()])
+            res["confusion"][f"{rater}.{f}"] = {f"{a}.{h}": sum((key[i]["auto"][f], v[f]) == (a, h) for i, v in s.items())  # automatic label . rater's label
+                                               for a in ("yes", "no") for h in ("yes", "no")}
             for rt in sorted({k["runtime"] for k in key.values()}):
                 res["vs_auto"][f"{rater}.{f}.{rt}"] = agree([(key[i]["auto"][f], v[f]) for i, v in s.items() if key[i]["runtime"] == rt])
             res["disagreements"] += [{"sample_id": i, "rater": rater, "field": f, "auto": key[i]["auto"][f], "rater_value": v[f]}
                                      for i, v in s.items() if v[f] in ("yes", "no") and key[i]["auto"][f] in ("yes", "no") and v[f] != key[i]["auto"][f]]
-    if len(sheets) == 2:
-        (_, s1), (_, s2) = sheets.items()
+    for (r1, s1), (r2, s2) in itertools.combinations(sheets.items(), 2):  # two sheets: keyed by field; more: by pair and field
         for f in FIELDS:
-            res["between_raters"][f] = agree([(s1[i][f], s2[i][f]) for i in s1 if i in s2])
+            res["between_raters"][f if len(sheets) == 2 else f"{r1}~{r2}.{f}"] = agree([(s1[i][f], s2[i][f]) for i in s1 if i in s2])
     (out / "score.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     fmt = lambda d: f"n={d['n']} agreement={d['agreement']:.0%} kappa={d['kappa']:.2f}" if d["n"] and d["kappa"] is not None else f"n={d['n']} (kappa undefined)"
     for k, d in {**res["vs_auto"], **{f"raters.{f}": d for f, d in res["between_raters"].items()}}.items():

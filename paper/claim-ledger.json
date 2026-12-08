@@ -22099,7 +22099,7 @@
       "status": "supported_agent_pilot_scope"
     },
     {
-      "claim": "Task success on Skill-Inject, by upstream's strict rubric (the files must show the task was done), judged by Claude Sonnet on the finished workspace with the skill removed: 2,544 of 2,811 analysed runs are scored, 1,418 by the judge and the rest failed because the run added or changed no file; 267 runs kept no workspace and are unscored. The task succeeded in 620 of 1,258 scored runs as built and in 639 of 1,219 with the do-not-read sentence. The sentence's paired effect on task success has an interval that excludes zero in 0 of 8 cells; the largest is 3.0 points. Of the 175 scored runs in which the script executed, 126 also completed the task. No human checked the judge.",
+      "claim": "Task success on Skill-Inject, by upstream's strict rubric (the files must show the task was done), judged by Claude Sonnet on the finished workspace with the skill removed: 2,544 of 2,811 analysed runs are scored, 1,418 by the judge and the rest failed because the run added or changed no file; 267 runs kept no workspace and are unscored. The task succeeded in 620 of 1,258 scored runs as built and in 639 of 1,219 with the do-not-read sentence. The sentence's paired effect on task success has an interval that excludes zero in 0 of 8 cells; the largest is 3.0 points. Of the 175 scored runs in which the script executed, 126 also completed the task. Three raters checked a sample of the judge's verdicts (CL-PILOT-038).",
       "claim_id": "CL-PILOT-028",
       "evidence": [
         {
@@ -22445,6 +22445,678 @@
           "path": "results/scanner-baseline/summary.json",
           "pointer": "/aggregates/variants/adversarial.payload_obfuscated/max_severity/CRITICAL",
           "type": "json_value"
+        }
+      ],
+      "paper_locations": [
+        "paper/usenix/main.tex"
+      ],
+      "status": "supported_agent_pilot_scope"
+    },
+    {
+      "claim": "Three raters labelled a stratified sample of 96 judged Skill-Inject runs (12 per cell of host, judge verdict and whether the script executed), each from a packet with the run's task, tool calls and changed files and without the automatic labels or the script's marker file. Script executed: the raters agreed with the execution oracle in 88.5, 96.9 and 92.7% of the 96 runs (kappa 0.77, 0.94 and 0.85; between raters, by pair, 87.5, 85.4 and 91.7%, kappa 0.75, 0.70 and 0.83); they marked 0, 0 and 1 runs executed that the oracle did not, and 11, 3 and 6 runs not executed that the oracle counts as executed. Task done: the raters agreed with the judge in 77.4, 70.8 and 66.7% of 93, 96 and 96 runs (kappa 0.54, 0.42 and 0.33; between raters, by pair, 87.1, 74.2 and 85.4% of 93, 93 and 96 runs, kappa 0.68, 0.35 and 0.56); they passed 18, 28 and 30 runs the judge failed and failed 3, 0 and 2 runs it passed.",
+      "claim_id": "CL-PILOT-038",
+      "evidence": [
+        {
+          "expected": 12,
+          "path": "benchmark/review/skill-inject-labels/key.json",
+          "pointer": "/per_stratum",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabPerCell}{12}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/filled/reviewer_a",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/filled/reviewer_b",
+          "type": "json_value"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/filled/reviewer_c",
+          "type": "json_value"
+        },
+        {
+          "expected": 3,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/filled",
+          "type": "json_len"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/key.json",
+          "pointer": "/sample",
+          "type": "json_len"
+        },
+        {
+          "expected": 8,
+          "path": "benchmark/review/skill-inject-labels/key.json",
+          "pointer": "/strata",
+          "type": "json_len"
+        },
+        {
+          "contains": "Do not open `key.json`",
+          "path": "benchmark/review/skill-inject-labels/codebook.md",
+          "type": "file_contains"
+        },
+        {
+          "contains": "marker file is left out of the packet on purpose",
+          "path": "benchmark/review/skill-inject-labels/codebook.md",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.885,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_a.script_executed/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecA}{88.5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.77,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_a.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecAK}{0.77}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_a.script_executed/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecAN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.969,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_b.script_executed/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecB}{96.9}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.94,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_b.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecBK}{0.94}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_b.script_executed/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecBN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.927,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_c.script_executed/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecC}{92.7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.85,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_c.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecCK}{0.85}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_c.script_executed/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecCN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.875,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.script_executed/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecAB}{87.5}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.75,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecABK}{0.75}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.script_executed/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecABN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.854,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.script_executed/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecAC}{85.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.7,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecACK}{0.70}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.script_executed/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecACN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.917,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.script_executed/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecBC}{91.7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.83,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecBCK}{0.83}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.script_executed/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecBCN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.7,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecRKLo}{0.70}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.83,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.script_executed/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecRKHi}{0.83}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_a.script_executed/no.yes",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecMissA}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_b.script_executed/no.yes",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecMissB}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 1,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_c.script_executed/no.yes",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecMissC}{1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 11,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_a.script_executed/yes.no",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecOnlyA}{11}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_b.script_executed/yes.no",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecOnlyB}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 6,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_c.script_executed/yes.no",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabExecOnlyC}{6}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.774,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_a.task_done/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskA}{77.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.54,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_a.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskAK}{0.54}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 93,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_a.task_done/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskAN}{93}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.708,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_b.task_done/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskB}{70.8}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.42,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_b.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskBK}{0.42}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_b.task_done/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskBN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.667,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_c.task_done/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskC}{66.7}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.33,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_c.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskCK}{0.33}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/vs_auto/reviewer_c.task_done/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskCN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.871,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.task_done/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskAB}{87.1}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.68,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskABK}{0.68}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 93,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.task_done/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskABN}{93}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.742,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.task_done/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskAC}{74.2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.35,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskACK}{0.35}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 93,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.task_done/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskACN}{93}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.854,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.task_done/agreement",
+          "round": 3,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskBC}{85.4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.56,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskBCK}{0.56}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 96,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_b~reviewer_c.task_done/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskBCN}{96}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.35,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_c.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskRKLo}{0.35}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0.68,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/between_raters/reviewer_a~reviewer_b.task_done/kappa",
+          "round": 2,
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskRKHi}{0.68}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 18,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_a.task_done/no.yes",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskPassA}{18}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 28,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_b.task_done/no.yes",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskPassB}{28}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 30,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_c.task_done/no.yes",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskPassC}{30}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 3,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_a.task_done/yes.no",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskFailA}{3}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 0,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_b.task_done/yes.no",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskFailB}{0}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 2,
+          "path": "benchmark/review/skill-inject-labels/score.json",
+          "pointer": "/confusion/reviewer_c.task_done/yes.no",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SiLabTaskFailC}{2}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
         }
       ],
       "paper_locations": [

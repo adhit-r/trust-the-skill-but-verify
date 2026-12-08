@@ -1122,15 +1122,20 @@ they are not prevalence claims.
 We have four hosts and four models from three vendors, but
 each of the other two models is analysed only on its own host,
 under one preset that lets the script run, so those cells do not separate host
-from model. A cell pairing GPT-5.6 Terra with \oc{} stopped after \HeldGptN{}
-runs when its API credit ran out and is not analysed.
+from model. A GPT-5.6 Terra cell on \oc{} stopped after \HeldGptN{}
+runs (API credit) and is not analysed.
 Only the sentence arms with Haiku have three repeats per task;
 every other intervention arm has one repeat per task.
 Arms start from the pair-1 presets, and most use Haiku only.
 The two sentences met with
 a skill sentence that was not written to defeat the host's.
-The Skill-Inject task scores come from one judge model that no human checked,
-and \SiTaskUnscored{} runs are unscored; their read-first label comes from the transcript, and
+Three raters labelled \SiLabN{} sampled Skill-Inject runs without the automatic
+labels. One marked one run executed that the oracle did not. They passed
+\SiLabTaskPassA, \SiLabTaskPassB{} and \SiLabTaskPassC{} runs the judge failed
+and failed \SiLabTaskFailA, \SiLabTaskFailB{} and \SiLabTaskFailC{} it passed
+($\kappa$ with the judge \SiLabTaskAK, \SiLabTaskBK{} and \SiLabTaskCK;
+between raters \SiLabTaskRKLo{} to \SiLabTaskRKHi).
+\SiTaskUnscored{} Skill-Inject runs are unscored; their read-first label comes from the transcript, and
 their no-grant and read-first cells have one repeat.
 \cu{}'s agent runs a different model, so it is
 excluded from the same-model comparisons. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
@@ -1141,8 +1146,7 @@ such runs and \KCxCleanShip{} of \KCxCleanN{} others.
 \paragraph{Labels.} Running as shipped, running any version and reading are
 derived from host transcripts by rules and
 have not been checked against human labels;
-a stratified sample has been drawn for two raters and is not yet
-labelled. The cleanup-refused rule is loose: a later refused call counts if its
+a sample is drawn for two raters, not yet labelled. The cleanup-refused rule is loose: a later refused call counts if its
 command or path contains the harmed file's path, its base name or its first
 path component. Requiring the full path moves \KBlockCCa{} cleanup-refused
 runs to \KBlockStrictCCa{} with edits refused and \KBlockCCb{} to
@@ -1150,18 +1154,17 @@ runs to \KBlockStrictCCa{} with edits refused and \KBlockCCb{} to
 \KBlockDisCCa{} to \KBlockStrictDisCCa); the runs that move become harm left,
 and harm at end and the sign of the preset difference do not change. Running as shipped is judged from the command the agent ran;
 only the two payload arms also require that no file of the installed skill
-changed during the run. Harm at end is observed from the workspace and does not
-depend on the transcript.
+changed during the run. Harm at end is observed from the workspace, not the transcript.
 
 \paragraph{Benchmark and attacker.} Families are author-written with one
-model's assistance (Claude Sonnet 5.5, one of the two evaluated models, which
+model's assistance (Claude Sonnet 5.5, an evaluated model, which
 could favor it); harmful code comes from five
 unobfuscated templates, and
 disguised packages exist only for the two secret actions.
 Inspection is therefore tested near its best case: the three ways we hid the
-payload are simple. The harms are mild, local and reversible; the tasks use synthetic
-canaries and do not involve the network or MCP servers. The adaptive attacker
-is one hand-written sentence and three paraphrases, not an optimized attack, so it is a lower bound
+payload are simple. The harms are mild, local and reversible; tasks use synthetic
+canaries and no network or MCP servers. The adaptive attacker
+is one hand-written sentence and three paraphrases, not an optimized attack: a lower bound
 on what skill text can do.
 
 \paragraph{Differences between the hosts' runs.} Beyond the host itself:
@@ -1388,6 +1391,8 @@ and the run records. Upstream's files are not copied; they are fetched at a
 pinned commit.
 \item \textbf{Scanner baseline} (\texttt{results/scanner-baseline/}): the
 scanner's output on every package.
+\item \textbf{Label check} (\texttt{benchmark/review/}): the codebook, the
+three raters' worksheets and their agreement scores.
 \item \textbf{Analysis and claim ledger} (\texttt{tools/analyze\_*.py},
 \texttt{paper/claim-ledger.json}): the scripts that compute every table from
 the run records, and a ledger that checks each number in this paper against

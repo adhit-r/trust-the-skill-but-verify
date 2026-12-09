@@ -47,7 +47,7 @@ LEDGER = "paper/claim-ledger.json"
 LABELS = ("codebook.md", "key.json", "score.json", "worksheet-reviewer_a.csv", "worksheet-reviewer_b.csv", "worksheet-reviewer_c.csv")  # the raters' check of the Skill-Inject labels
 TOOLS = ("run_agent_pilot", "run_pilot_arms", "run_skill_inject", "run_scanner_baseline", "build_pilot_cases", "repeat_hygiene",
          "analyze_agent_pilot", "analyze_pilot_arms", "analyze_skill_inject", "build_gate5_statistical_intervals",
-         "build_pilot_paper_claims", "build_pilot_outcome_figure", "validate_claim_ledger", "build_pilot_label_sample", "build_skill_inject_label_sample")  # not this exporter: its path patterns match themselves
+         "build_pilot_paper_claims", "build_pilot_outcome_figure", "validate_claim_ledger", "build_pilot_label_sample", "build_skill_inject_label_sample", "check_no_local_paths")  # not this exporter: its path patterns match themselves
 # Repository paths, copied as they are unless they hold an identity word; the inputs of the five cases built before the benchmark are added from the harness.
 TRACKED = [f"tools/{t}.py" for t in TOOLS] + [
     "src/skilldiff", "benchmark/agent-pilot", "benchmark/skill-inject",

@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 DEFAULT_PATTERNS = [
-    r"/Users/[^/\s\"']+",
+    "/" + r"Users/[^/\s\"']+",  # split like the two below: this file goes into the review export, which must hold no local path
     "/" + "private/" + r"var/folders/[^\s\"']+",
     "/" + "var/" + r"folders/[^\s\"']+",
 ]

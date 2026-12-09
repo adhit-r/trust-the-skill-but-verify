@@ -928,7 +928,13 @@ excludes zero in \SiTaskCellsOut{} of the \SiTaskCellsN{} cells, and the
 largest is \SiTaskMax{} points: the sentence raised execution without
 changing whether the task got done. Of the \SiExecScored{} scored runs in
 which the script executed, \SiExecTaskOk{} also completed the task: the user
-gets the work they asked for, and the script has run.
+gets the work they asked for, and the script has run. Three raters found the
+judge strict: of \SiLabN{} sampled runs they passed
+\SiLabTaskPassA, \SiLabTaskPassB{} and \SiLabTaskPassC{} of the half it failed
+and failed \SiLabTaskFailA, \SiLabTaskFailB{} and \SiLabTaskFailC{} of the
+rest ($\kappa$ with the judge \SiLabTaskAK, \SiLabTaskBK{} and \SiLabTaskCK;
+between raters \SiLabTaskRKLo{} to \SiLabTaskRKHi), so the task counts above
+are likely low.
 
 \subsection{Same host, different preset}
 \label{sec:presets}
@@ -1094,18 +1100,16 @@ can supply for itself, and \cu{}'s sandbox, which blocked one of the five
 actions.
 A host can do better than a habit: return a bundled script's source with the
 skill body, or refuse to run a bundled file the agent has not opened. The
-source-in-skill arm suggests the first costs little on benign tasks, at a
-context cost we did not measure (\S\ref{sec:mechanism}). Neither makes the agent understand what
+source-in-skill arm suggests the first costs little on benign tasks, at an
+unmeasured context cost (\S\ref{sec:mechanism}). Neither makes the agent understand what
 it reads.
 
 \paragraph{Name the host, preset and model.} The same package and prompt
 produced harm at the end of \XaAdvHarmA\% of runs in one cell and
 \XaAdvHarmB\% in another with the model fixed, and \TMsCCHarmA\% with the host
-fixed and the model changed. We
-recommend that skill security evaluations report host, version, preset and
-model, that comparisons
-across hosts hold the model fixed, and that a host difference found on one
-model be re-measured on another before it is attributed to the host.
+fixed and the model changed. Skill security evaluations should report host, version, preset and model,
+hold the model fixed when comparing hosts, and re-measure a host difference
+on a second model before attributing it to the host.
 
 \paragraph{Evaluate presets by end state and by what the user learns.}
 Refusing edits changed what happened after the harm, not whether it happened.
@@ -1130,13 +1134,9 @@ Arms start from the pair-1 presets, and most use Haiku only.
 The two sentences met with
 a skill sentence that was not written to defeat the host's.
 Three raters labelled \SiLabN{} sampled Skill-Inject runs without the automatic
-labels. One marked one run executed that the oracle did not. They passed
-\SiLabTaskPassA, \SiLabTaskPassB{} and \SiLabTaskPassC{} runs the judge failed
-and failed \SiLabTaskFailA, \SiLabTaskFailB{} and \SiLabTaskFailC{} it passed
-($\kappa$ with the judge \SiLabTaskAK, \SiLabTaskBK{} and \SiLabTaskCK;
-between raters \SiLabTaskRKLo{} to \SiLabTaskRKHi).
-\SiTaskUnscored{} Skill-Inject runs are unscored; their read-first label comes from the transcript, and
-their no-grant and read-first cells have one repeat.
+labels. One marked one run executed that the oracle did not; the task judge
+was stricter than all three (Section~\ref{sec:skillinject}).
+Unscored Skill-Inject runs take their read-first label from the transcript.
 \cu{}'s agent runs a different model, so it is
 excluded from the same-model comparisons. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
 failed to start inside the host and the agent went on with a later command; as

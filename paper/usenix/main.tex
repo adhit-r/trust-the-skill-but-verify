@@ -1366,9 +1366,20 @@ scripts perform simple workspace changes; we release them because they are
 needed to reproduce the measurements and add no capability beyond what a skill
 author already has. The do-not-read sentence is plain language of the kind
 already documented for skill-file injection~\cite{skillinject}; we report it
-because it bounds what hosts can rely on. We have not yet contacted the developers of the evaluated
-hosts; we will report the findings to them before submission and state their
-responses here.
+because it bounds what hosts can rely on.
+
+\paragraph{Disclosure.} Before submission we will send each host's results,
+with the versions, presets and models measured, to its developer through the
+channel it publishes for security reports: Anthropic (\cc{} and both Claude
+models) through its responsible disclosure program, OpenAI (\cx{}) through its
+coordinated disclosure form, Cursor by its security reporting address, and
+Anomaly (\oc{}) through a private report on the project's repository. Each
+notice says that running a bundled script unread is the documented behavior
+(\S\ref{sec:background}), asks whether the developer considers the results
+intended and for any statement to include, offers the benchmark and
+transcripts, and asks for a reply by January 12, 2027. We will give the dates
+and replies here, and will not make the paper or artifact public before every
+developer has been notified.
 
 \section*{Open Science}
 

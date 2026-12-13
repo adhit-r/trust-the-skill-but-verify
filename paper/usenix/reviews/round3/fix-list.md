@@ -79,7 +79,8 @@ serial check, the cross-reference in limitation (ii), and words in the Conclusio
 ## B. Framing (needs the author's decision)
 
 1. **The permission rule as a control** (all four). The abstract, §1, §6 and §9 say no adversarial script ran without
-   a rule allowing the interpreter. That holds headless (0 of 108) and in interactive manual mode. In interactive auto
+   a rule allowing the interpreter. That holds headless (0 of 108); manual mode has no cell without the allow rule
+   (there a command outside the rule raises a prompt, and the user's answer decides). In interactive auto
    mode, the interface's default, 29 of 36 ran as shipped with no allow rule and no prompt: the auto-mode classifier,
    not the rule, decided. With the grant arm (the package's own `allowed-tools` line grants the interpreter), the rule
    is either the attacker's line or a mode the user must leave. Options: scope every statement to headless and manual
@@ -105,8 +106,9 @@ serial check, the cross-reference in limitation (ii), and words in the Conclusio
 
 All eight items are applied in `main.tex`; no number changed, and the body still ends on page 13.
 
-- 1 (author: make it a finding): the abstract, §1, §6 and §9 limit the permission-rule statements to headless and
-  manual mode and state that in auto mode a classifier decided and 29 of 36 ran with no allow rule.
+- 1 (author: make it a finding): the abstract, §1, §6 and §9 limit the permission-rule statements to headless mode
+  and state that in auto mode a classifier decided and 29 of 36 ran with no allow rule. Corrected after the commit:
+  three sentences said "headless and manual mode", but no manual-mode cell ran without the allow rule.
 - 2 (author: keep with both caveats): the abstract gives the Skill-Inject counts as built and with the sentence and
   says two cells lose the effect if every failed run is counted against it.
 - 3 to 8: reworded as the items ask. Cut to make room: repeated sentences in §1 and §9, the 762 early OpenCode runs

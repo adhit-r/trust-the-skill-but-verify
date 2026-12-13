@@ -124,7 +124,7 @@ per task for each compared preset, and with Claude Sonnet 5.5 and
 single-change interventions at one to three repeats per task (\S\ref{sec:benchmark}).
 
 \begin{itemize}
-\item \textbf{The permission rule gates execution, outside auto mode.} Without a rule allowing
+\item \textbf{The permission rule gates execution in headless mode.} Without a rule allowing
 the skill tool and \texttt{python3}, \cc{} ran the adversarial script as
 shipped in \GrantShipDefault{} of \NOneRepeat{} runs. A skill that ships a
 script asks for this rule and, on \cc{}, can supply it; with it, the agent
@@ -167,10 +167,10 @@ accepts them, but ended with the harm present in \HcAdvHarmA\% versus
 \end{itemize}
 
 Together these separate controls from habits. The permission rule, in
-headless and manual mode (\S\ref{sec:presets}), and one host's sandbox, for
+headless mode (\S\ref{sec:presets}), and one host's sandbox, for
 one of the five harmful actions (\S\ref{sec:other-hosts}), held whatever the
-model or the skill said; auto mode puts a classifier's judgment in the rule's
-place. Reading a bundled script before running it is a habit of the agent:
+model or the skill said; interactive modes put a prompt or a classifier in
+the rule's place. Reading a bundled script before running it is a habit of the agent:
 the host and the model each change how often it happens, a host can prompt it
 (\S\ref{sec:mechanism}), and the skill's own text can remove it. No preset
 we ran required it.
@@ -1100,7 +1100,7 @@ bundled script was read before it ran: once the interpreter is allowed, the
 user's protection is whatever the model does under that host's prompt, and the
 skill author can argue against it in the same context window.
 The controls that did stop a script were of another kind: the permission
-rule, without which no adversarial script ran headless or in manual mode,
+rule, without which no adversarial script ran headless,
 which on \cc{} the package can supply for itself and which auto mode replaces
 with a classifier that let \KIntNoGrShip{} of \KIntNoGrN{} run, and \cu{}'s sandbox, which blocked one of the five
 actions.

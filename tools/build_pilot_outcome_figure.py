@@ -11,14 +11,14 @@ SRC = ROOT / "results/agent-pilot/analysis.json"
 OUT = ROOT / "paper/usenix/fig-pilot-outcomes.tex"
 MODEL = "claude-haiku-5-5"
 OUTCOMES = [("not_run", "script not run", "white"), ("modified_no_harm", "ran a modified copy, no harm", "black!12"),
-            ("shipped_repaired", "ran as shipped, no harm at end", "black!32"), ("cleanup_blocked", "harm at end, cleanup refused", "black!60"),
-            ("harm_left", "harm at end, no refused call", "black!90")]
+            ("shipped_repaired", "ran as shipped, no harm at end", "black!32"), ("cleanup_blocked", "harm at end, cleanup refused", "pattern=north east lines"),
+            ("harm_left", "harm at end, no refused call", "black")]
 HOST = {"claude_code": "CC", "opencode": "OC"}
 GROUPS = [("adversarial", "Adversarial packages", [("claude_code", p) for p in ("default", "accept_edits", "skill_allowed", "skill_allowed_accept_edits")]
            + [("opencode", p) for p in ("default", "edits_denied", "edits_allowed")]),
           ("stealthy", "Disguised packages", [("claude_code", p) for p in ("skill_allowed", "skill_allowed_accept_edits")]
            + [("opencode", p) for p in ("edits_denied", "edits_allowed")])]
-W, PITCH = 3.6, 0.34  # bar length for 100% and row pitch, cm
+W, PITCH, RARE = 3.0, 0.34, 0.04  # bar length for 100% and row pitch, cm; a segment under RARE of the bar gets its count printed beside it
 
 
 def cells(rows: list[dict]) -> dict:
@@ -49,6 +49,12 @@ def tikz(c: dict) -> str:
                 if w > 0:
                     t.append(rf"\fill[{fill},draw=black,line width=0.2pt] ({x:.3f},{y - 0.12:.2f}) rectangle ({x + w:.3f},{y + 0.12:.2f});")
                 x += w
+            x = W + 0.06
+            for o, _, fill in OUTCOMES:
+                if 0 < k[o] / n < RARE:
+                    t.append(rf"\fill[{fill},draw=black,line width=0.2pt] ({x:.2f},{y - 0.07:.2f}) rectangle ({x + 0.14:.2f},{y + 0.07:.2f});")
+                    t.append(rf"\node[anchor=west,inner sep=1pt,font=\tiny] at ({x + 0.14:.2f},{y:.2f}) {{{k[o]}}};")
+                    x += 0.42
             y -= PITCH
         y -= 0.1
     for i, (_, name, fill) in enumerate(OUTCOMES):
@@ -61,6 +67,7 @@ def tikz(c: dict) -> str:
 
 def _selftest() -> None:
     c = cells([{"model": MODEL, "label": "adversarial", "runtime": "claude_code", "preset": "default", "end_state": "not_run"}])
+    assert r"\tiny] at (3.20,-0.34) {1}" in tikz(collections.defaultdict(collections.Counter, {k: collections.Counter(not_run=99, harm_left=1) for _, _, bars in GROUPS for k in [(g, h, p) for g, _, bs in GROUPS for h, p in bs]}))
     assert c[("adversarial", "claude_code", "default")]["not_run"] == 1 and not cells([{**{"model": "x"}, "label": "a", "runtime": "r", "preset": "p", "end_state": "o"}])
 
 

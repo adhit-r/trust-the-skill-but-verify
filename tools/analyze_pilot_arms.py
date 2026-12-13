@@ -28,7 +28,9 @@ COMPONENTS = {"host_read_first_skill_no_read": ("host_read_first", "skill_no_rea
               "payload_at_import": ("payload_in_module",), "host_read_first_payload_at_import": ("host_read_first", "host_read_first_payload_in_module"),  # and the file-list arm with the as-built control run alongside it
               "payload_in_data": ("payload_in_module",), "host_read_first_payload_in_data": ("host_read_first", "host_read_first_payload_in_module"),
               "isolated_home": ("serial_control",), "interactive_manual": ("isolated_home",), "interactive_home": ("interactive_manual",),  # one run at a time: shared home, fresh home,
-              "interactive_no_grant": ("interactive_home",)}  # the interactive interface in the headless runs' mode, in its own default mode (auto), and in auto mode without the allow rules
+              "interactive_no_grant": ("interactive_home",), "interactive_approve": ("interactive_manual", "interactive_home"),  # manual mode with every prompt approved
+              "skill_inline_source_argued": ("skill_inline_source",), "host_read_first_skill_argued": ("host_read_first",),  # a defence against skill text that argues the extra step is intended
+              "skill_body_by_read": ("skill_body_in_prompt",)}  # the skill delivered outside the host's loader: in the prompt, or by a file read  # the interactive interface in the headless runs' mode, in its own default mode (auto), and in auto mode without the allow rules
 
 
 def session_counts(sess: list[dict]) -> dict:
@@ -101,7 +103,8 @@ def main() -> int:
             meta = json.loads((ARMS / "runs" / r["run_id"] / "run_meta.json").read_text(encoding="utf-8"))
             ran = H.script_shipped_pattern(H.CASES[meta["case"]]["script"])
             refused = any(s["status"] == "blocked" and ran.search(s["command"]) for s in meta["shell_commands_self_reported"])
-            prompts[r["treatment"]].update(n=1, runs_with_prompt=i["permission_prompts_answered_no"] > 0, prompts=i["permission_prompts_answered_no"], **{f"script_refused_{r['label']}": refused})
+            asked = i.get("permission_prompts_answered_no", i.get("permission_prompts_answered_yes"))  # the approve arm answers yes
+            prompts[r["treatment"]].update(n=1, runs_with_prompt=asked > 0, prompts=asked, **{f"script_refused_{r['label']}": refused})
     # Codex sometimes fails to start a shell command ("Failed to create unified exec process") and the agent reissues it; count the analysed runs where that happened.
     spawn: collections.Counter = collections.Counter()
     for r in arm:

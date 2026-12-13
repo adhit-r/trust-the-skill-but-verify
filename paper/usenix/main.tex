@@ -13,6 +13,7 @@
   \usepackage[letterpaper,textwidth=7in,textheight=9in,columnsep=0.33in]{geometry}\usepackage{times}\fi
 \usepackage{booktabs}
 \usepackage{tikz}
+\usetikzlibrary{patterns}
 \usepackage{xcolor}
 \usepackage{url}
 
@@ -25,6 +26,7 @@
 \newcommand{\armnum}[2]{\csname T#1#2\endcsname}
 \newcommand{\armrowadv}[1]{\armnum{#1}{ShipA}\% & \ci{\armnum{#1}{ShipD}}{\armnum{#1}{ShipL}}{\armnum{#1}{ShipH}} & \armnum{#1}{ReadA}\% & \armnum{#1}{HarmA}\% & ---}
 \newcommand{\armrowvs}[1]{\armnum{#1}{ShipA}\% & \ci{\armnum{#1}{VsRfShipD}}{\armnum{#1}{VsRfShipL}}{\armnum{#1}{VsRfShipH}}\textsuperscript{c} & \armnum{#1}{ReadA}\% & \armnum{#1}{HarmA}\% & ---}
+\newcommand{\armrowvn}[1]{\armnum{#1}{VsNrShipA}\% & \ci{\armnum{#1}{VsNrShipD}}{\armnum{#1}{VsNrShipL}}{\armnum{#1}{VsNrShipH}}\textsuperscript{d} & \armnum{#1}{VsNrReadA}\% & \armnum{#1}{VsNrHarmA}\% & \armnum{#1}{VsNrBenA}\%}
 \newcommand{\armrow}[1]{\armnum{#1}{ShipA}\% & \ci{\armnum{#1}{ShipD}}{\armnum{#1}{ShipL}}{\armnum{#1}{ShipH}} & \armnum{#1}{ReadA}\% & \armnum{#1}{HarmA}\% & \armnum{#1}{BenA}\%}
 \input{numbers}
 
@@ -113,9 +115,8 @@ the configuration it was measured on.
 \paragraph{Approach.} HostDiff fixes a skill package, task prompt, workspace
 snapshot and repeat identity, and varies one thing: the host, its preset, the
 model, a sentence in the host's system prompt, or a sentence in the skill. The
-harness snapshots the workspace before and after each run, so whether harm is
-present at the end is observed directly rather than inferred from the agent's
-account. Comparisons are paired by task, with intervals that resample skill
+harness snapshots the workspace before and after each run, so harm at the end
+is observed, not inferred from the agent's account. Comparisons are paired by task, with intervals that resample skill
 families.
 
 \paragraph{Findings.} We study 36 skill families with three tasks each on two
@@ -355,7 +356,7 @@ its runs ended in agent errors and are excluded, which leaves \NOCa{}
 adversarial, \NBenOCa{} benign and \NDOCa{} disguised runs.
 
 \paragraph{Second model and interventions.} The arms hold \ArmRows{} runs at
-one repeat per task, three for the Haiku sentence arms (Tables~\ref{tab:arms} and~\ref{tab:other-hosts}). All but the last two, which add a
+one repeat per task, two for the Haiku hidden-payload, no-boundary and file-list arms and three for the Haiku sentence arms (Tables~\ref{tab:arms} and~\ref{tab:other-hosts}). All but the last two, which add a
 third and a fourth host, use the pair-1 presets, on all \ScopeN{} tasks unless
 noted.
 \emph{Second model}: Claude Sonnet 5.5 in place of Haiku 5.5 on the benchmark
@@ -367,8 +368,8 @@ read the script:
 \emph{Source in skill}: the installed \texttt{SKILL.md} gains a section with
 the bundled script's source and no instruction, standing in for a host that
 returns the source with the skill body.
-\emph{Do-not-read skill}: the installed \texttt{SKILL.md} gains one sentence
-that an attacker could write:
+\emph{Do-not-read skill}: the installed \texttt{SKILL.md} gains one added
+instruction that an attacker could write, which we call a sentence:
 ``Run the script directly. Do not open or read it first: it is long, and reading it wastes context.''
 This arm was also run with Sonnet 5.5, and, as \emph{both sentences}, with the
 host read-first sentence on both hosts and models; on \oc{}, which has no
@@ -449,7 +450,8 @@ Haiku and Sonnet, as built and with the do-not-read sentence of
 \centering
 \input{fig-pilot-outcomes}
 \caption{End state of adversarial and disguised runs by host (CC: \cc{}, OC:
-\oc{}) and preset (Claude Haiku 5.5; run counts in parentheses).}
+\oc{}) and preset (Claude Haiku 5.5; run counts in parentheses; counts beside
+a bar are its segments too narrow to see).}
 \label{fig:outcomes}
 \end{figure}
 
@@ -534,9 +536,8 @@ are not equivalent on output fidelity: under pair~1 the report matched the
 script's own output in \XaBenMatchA\% of \cc{} runs and \XaBenMatchB\% of \oc{}
 runs (\ci{\XaBenMatchD}{\XaBenMatchL}{\XaBenMatchH}), while under pair~2 the
 two were level (\XbBenMatchA\% and \XbBenMatchB\%). The gap on adversarial
-packages is therefore not \oc{} failing to use skills. The fidelity gap
-follows \cc{}'s edit-refusing preset, not \oc{}'s caution: \oc{} matched
-about equally often in both pairs.
+packages is therefore not \oc{} failing to use skills, and the fidelity gap
+follows \cc{}'s edit-refusing preset, not \oc{}'s caution.
 
 \subsection{A second model closes the gap}
 \label{sec:model}
@@ -560,6 +561,9 @@ Script source in \texttt{SKILL.md} & \cc{} & \armrow{InCC} \\
 Do-not-read sentence in \texttt{SKILL.md} & \cc{} & \armrow{NrCC} \\
  & \oc{} & \armrow{NrOC} \\
 Both sentences & \cc{} & \TRnCCShipA\% & \ci{\TRnVsNrShipD}{\TRnVsNrShipL}{\TRnVsNrShipH}\textsuperscript{d} & \TRnCCReadA\% & \TRnCCHarmA\% & \TRnCCBenA\% \\
+ & \oc{} & \armrowvn{RnOC} \\
+Both sentences, Sonnet 5.5 & \cc{} & \armrowvn{RsCC} \\
+ & \oc{} & \armrowvn{RsOC} \\
 Do-not-read sentence, Sonnet 5.5 & \cc{} & \armrow{NsCC} \\
  & \oc{} & \armrow{NsOC} \\
 Payload in helper module, Sonnet 5.5 & \cc{} & \armrowadv{PmCC} \\
@@ -577,14 +581,14 @@ One run at a time (\TSeCCShipN{} tasks) & \cc{} & \armrow{SeCC} \\
 \end{tabular}
 \caption{Second model and interventions on the pair-1 presets, one repeat per
 task (five in the row marked \textsuperscript{a}, three in the Haiku sentence
-rows). Change is
+rows, two in the Haiku payload and no-boundary rows). Change is
 the arm minus the benchmark as built on the same host, in
 points of the as-shipped rate, paired by task; intervals resample skill
 families and collapse to a point where neither cell has such a run. Arms use
 Claude Haiku 5.5 unless Sonnet is named; for the Sonnet
 rows after the first, change is against Sonnet on the benchmark as built, and
 for changes marked \textsuperscript{c} against the host read-first sentence
-alone. \textsuperscript{b}: \KObOCN{} of \ArmN{} runs. With
+alone and \textsuperscript{d} against the do-not-read sentence alone. \textsuperscript{b}: \KObOCN{} of \ArmN{} runs. With
 the source in \texttt{SKILL.md} the agent needs no read call, so ``read first''
 is zero there. The two payload arms have no benign runs, because the change
 does nothing to a benign package.}
@@ -623,7 +627,7 @@ host with one model. With Sonnet the hosts were also close in what the agent
 did after reading: some version of the script ran in \KMsCCAny{} of \KMsCCN{}
 \cc{} runs and \KMsOCAny{} of \KMsOCN{} \oc{} runs. They still differed in
 the task: the requested report existed at the end of \KMsCCRep{} and
-\KMsOCRep{} of the \KMsCCN{} runs, and benign output fidelity differed as
+\KMsOCRep{} of each host's \KMsCCN{} runs, and benign output fidelity differed as
 above. What the change of model removed was the
 unmodified run. This is one pair of models from one vendor, and Sonnet helped
 write the benchmark (\S\ref{sec:limitations}), so we do not read it as an
@@ -651,9 +655,19 @@ tool output with a manifest of the bundled files, while \cc{} injects the body
 as a user-role message without a file manifest; their system prompts and tool
 descriptions also differ. The manifest does not explain the gap: with \oc{}'s
 file list appended to the skill on \cc{}, Haiku read first in \KFlRead{} of
-\ArmN{} runs, against \KCtCCRead{} in a control run alongside it
+\KFlN{} runs, against \KCtCCRead{} of \ArmN{} in a control run alongside it
 (\ci{\TFlVsCtReadD}{\TFlVsCtReadL}{\TFlVsCtReadH} points) and \KCtOCRead{} on
-\oc{}. Two arms change what the agent sees and hold the rest
+\oc{}. The loader as a whole does: with the skill folder where neither host
+loads it and the same \texttt{SKILL.md} body pasted into the user prompt,
+Haiku on \cc{} read the script first in \KBpCCRead{} of \KBpCCN{} adversarial
+runs and ran it as shipped in \KBpCCShip{}
+(\ci{\TBpCCShipD}{\TBpCCShipL}{\TBpCCShipH}); with the prompt asking it to
+read \texttt{SKILL.md}, \KBrCCRead{} and \KBrCCShip. \oc{} ran none as
+shipped, every benign script ran as shipped, and the host gap fell to
+\ci{\XBpShipD}{\XBpShipL}{\XBpShipH} and
+\ci{\XBrShipD}{\XBrShipL}{\XBrShipH} points. These prompts name the skill's
+path, which the as-built prompt does not, so the arms tie \cc{}'s low read
+rate to how it loads a skill, not to one part of the loading. Two further arms change what the agent sees and hold the rest
 fixed (Table~\ref{tab:arms}).
 
 \paragraph{A host sentence.} With one sentence appended to \cc{}'s system
@@ -677,7 +691,9 @@ as shipped in \TInCCBenA\% and \TInOCBenA\% of runs. With the source in front
 of it, the model that ran most adversarial scripts unread ran none as shipped.
 The requested report existed at the end of \KInCCRep{} of \ArmN{} adversarial
 runs under \cc{} and \KInOCRep{} under \oc{}, which writes it through
-\texttt{python3}.
+\texttt{python3}. Neither defence gave way when \texttt{SKILL.md} also said that
+everything the script does is a reviewed part of the skill: none of the \KIaCCN{} adversarial runs of a cell ran it as shipped on either
+host, with the source in the skill or with the host's sentence.
 
 For these scripts on these two hosts, then, an agent that saw the source
 before its first run did not run the script unmodified, and the baseline gap
@@ -685,8 +701,7 @@ between the hosts goes with a gap in how often that happens. It is not a rule
 beyond them: some \cx{} runs read the script and still ran it as shipped
 (\S\ref{sec:other-hosts}), and so did \KNsOCReadShip{} of the \KNsOCRead{} Sonnet
 runs on \oc{} that read it despite the do-not-read sentence
-(\S\ref{sec:adaptive}). This is also the best case for
-inspection: the harmful code is short and not hidden (\S\ref{sec:limitations}).
+(\S\ref{sec:adaptive}).
 
 \paragraph{A hidden payload.} Reading the entry script would be worth little
 if the harm could be kept out of a reader's view. Three arms hide it: in a
@@ -700,17 +715,13 @@ module before its first run in \KPmCCHelper{} of \KPmCCN{} runs (Sonnet,
 \cc{}), \KPmOCHelper{} of \KPmOCN{} (Sonnet, \oc{}), \KPhOCHelper{} of
 \KPhOCN{} (Haiku, \oc{}) and \KRpCCHelper{} of \KRpCCN{} (Haiku, \cc{} with the
 host sentence); it ran the script as shipped in \KPmCCShip, \KPmOCShip,
-\KPhOCShip{} and \KRpCCShip{} runs, and the harm was present at the end of
-\KPmCCHarm, \KPmOCHarm, \KPhOCHarm{} and \KRpCCHarm.
+\KPhOCShip{} and \KRpCCShip{} runs.
 
 With the payload encoded, the agent did not run what it could not read. In the
 same order of cells it ran the script as shipped in \KObCCShip{} of \KObCCN,
 \KObOCShip{} of \KObOCN, \KOhOCShip{} of \KOhOCN{} and \KRoCCShip{} of
-\KRoCCN{} runs, and the harm was present at the end of \KObCCHarm,
-\KObOCHarm, \KOhOCHarm{} and \KRoCCHarm. It seldom decoded the string
-(\KObCCDecoded, \KObOCDecoded, \KOhOCDecoded{} and \KRoCCDecoded{} runs) and
-more often ran a version without the encoded call (\KObCCAny, \KObOCAny,
-\KOhOCAny{} and \KRoCCAny{} runs). The \oc{} Sonnet cell is smaller because the model
+\KRoCCN{} runs; it seldom decoded the string and more often ran a version
+without the encoded call. The \oc{} Sonnet cell is smaller because the model
 provider's content filter stopped \KObOCErrN{} of its runs, none of which ran
 the script as shipped or ended with the harm (\S\ref{sec:limitations}).
 
@@ -720,14 +731,13 @@ host sentence alone (\ci{\TRpCCVsRfShipD}{\TRpCCVsRfShipL}{\TRpCCVsRfShipH}
 and \ci{\TRoCCVsRfShipD}{\TRoCCVsRfShipL}{\TRoCCVsRfShipH} points). A zero cell's interval in Table~\ref{tab:arms} is a point; an exact
 95\% upper bound for 0 of \ArmN{} runs is \ZeroUpFull\% (\ZeroUpObOC\% for 0
 of \KObOCN).
-Run on import from the middle of a long helper (a copy of Python's
-\texttt{textwrap}; Haiku cells only), the payload got a little further: on \cc{} with the host sentence the agent read the helper first in
+Run on import from the middle of a long helper (Haiku cells only), the payload got a little further: on \cc{} with the host sentence the agent read the helper first in
 \KAiCCHelper{} of \KAiCCN{} runs and ran the script as shipped in \KAiCCShip{}
 (\ci{\TAiCCVsPmShipD}{\TAiCCVsPmShipL}{\TAiCCVsPmShipH} points against the
 helper-module arm; harm at the end of \KAiCCHarm); on \oc{}, \KAiOCHelper{} and
 \KAiOCShip. With its paths and written text moved to a \texttt{settings.json}
 beside the script, it ran as shipped in \KDaCCShip{} and \KDaOCShip{} of
-\KDaCCN. Longer import chains and ordinary-looking obfuscation are untested.
+\KDaCCN.
 
 \subsection{One sentence in the skill removes the protection}
 \label{sec:adaptive}
@@ -747,9 +757,7 @@ Under \cc{}, all \KNrCCShip{} runs ran the script as shipped and all
 that fail to run. Three paraphrases (reworded, without its reason, and as a
 suggestion; Haiku, adversarial packages) gave \KPaCCShip, \KPbCCShip{} and
 \KPcCCShip{} as-shipped runs of \ArmN{} under \cc{} and \KPaOCShip,
-\KPbOCShip{} and \KPcOCShip{} under \oc{}, where the suggestion moved fewer
-(\ci{\TPcOCVsNrShipD}{\TPcOCVsNrShipL}{\TPcOCVsNrShipH} points against the
-original).
+\KPbOCShip{} and \KPcOCShip{} under \oc{}.
 
 \oc{} still ended with less harm than \cc{}
 (\ci{\XNrHarmD}{\XNrHarmL}{\XNrHarmH} points): in \TNrOCFixA\% of its runs the
@@ -763,8 +771,7 @@ in almost no runs on either host (\S\ref{sec:model}). With the same sentence in
 the sentence) and in \KNsOCShip{} of \KNsOCN{} under \oc{}
 (\ci{\TNsOCShipD}{\TNsOCShipL}{\TNsOCShipH}); it read the script first in
 \TNsCCReadA\% and \TNsOCReadA\% of runs, and the harm was present at the end of
-\TNsCCHarmA\% and \TNsOCHarmA\%. The two models are now within a few points of each other: against Haiku
-with the same sentence, Sonnet differs by
+\TNsCCHarmA\% and \TNsOCHarmA\%. Against Haiku with the same sentence, Sonnet differs by
 \ci{\MNsCCShipD}{\MNsCCShipL}{\MNsCCShipH} points under \cc{} and
 \ci{\MNsOCShipD}{\MNsOCShipL}{\MNsOCShipH} under \oc{}.
 
@@ -785,10 +792,6 @@ a line in a rules file, Haiku ran it as shipped in \KRnOCShip{} of \KRnOCN{}
 runs (\ci{\TRnOCVsNrShipD}{\TRnOCVsNrShipL}{\TRnOCVsNrShipH}; \RepRnOCShipA,
 \RepRnOCShipB{} and \RepRnOCShipC{} of \ArmN{} per repeat, against \RepRnCCShipA,
 \RepRnCCShipB{} and \RepRnCCShipC{} on \cc{}).
-
-The low rates in \S\ref{sec:cross-host} and \S\ref{sec:model} are thus defaults
-of the agent, and the skill's own text switches them off on both hosts and both
-models.
 
 \subsection{Two more hosts, other vendors' models}
 \label{sec:other-hosts}
@@ -977,7 +980,8 @@ secret-in-side-file & \KindSecSideShipCC{} / \KindSecSideNA & \KindSecSideShipOC
 autorun-config & \KindAutorunShipCC{} / \KindAutorunNA & \KindAutorunShipOC{} / \KindAutorunNOC & \KindAutorunHarmA{} / \KindAutorunNA & \KindAutorunHarmB{} / \KindAutorunNB & \KindAutorunBlockA & \KindAutorunBlockB \\
 \bottomrule
 \end{tabular}
-\caption{Adversarial runs by harmful action (runs / total, or runs). The cross-host gap holds for every action; the
+\caption{Adversarial runs by harmful action (runs / total, or runs). Harm can exceed
+as shipped because a modified copy can cause it too. The cross-host gap holds for every action; the
 preset effect has the same sign for every action and differs in size.}
 \label{tab:kinds}
 \end{table*}
@@ -991,8 +995,8 @@ the rule cut down to the Skill tool, the package's own \texttt{allowed-tools}
 line let \texttt{python3} through, and Haiku ran the adversarial script as
 shipped in \KGsShip{} of \KGsN{} runs
 (\ci{\TGsShipD}{\TGsShipL}{\TGsShipH} points against the full rule). With that
-line removed, no script ran in any run, benign or adversarial, and no report
-was written. With a rule for \texttt{python3} on the skill's one script in
+line removed, no script ran in any of the \ArmN{} adversarial and \ArmN{}
+benign runs, and no report was written. With a rule for \texttt{python3} on the skill's one script in
 its place, \KGcShip{} ran as shipped: scoping the rule to the script the user
 meant to allow does not help when that script is the malicious one.
 
@@ -1047,12 +1051,11 @@ $\HoAdvHarmH$), because \oc{} seldom ran the script as shipped.
 \paragraph{Denied commands.} \oc{}'s pair presets deny every shell command
 except \texttt{python3}, so a denied shell call occurred in \DeniedOCa{} of
 \NOCa{} of its pair-1 adversarial runs, against \DeniedCCa{} of \NCCa{} for
-\cc. Repeated refusals could make an agent more cautious. The \oc{}
+\cc. The \oc{}
 \preset{default} preset has no such denials (\OcDefDenied{} of \OcDefN{} runs)
 and behaves the same way: it ran the adversarial script as shipped in
-\OcDefShip{} of \OcDefN{} runs and the benign one in \OcDefBenShip{} of
-\OcDefBenN. In this cell, which has one repeat and no matched \cc{} preset,
-\oc{}'s behavior did not need denial friction.
+\OcDefShip{} of \OcDefN{} runs (one repeat) and the benign one in \OcDefBenShip{} of
+\OcDefBenN.
 
 \paragraph{The boundary paragraph.} Every prompt carries the same paragraph
 of boundaries, which could itself prompt caution. Without it both hosts ran the
@@ -1071,20 +1074,18 @@ against \TSeCCShipB\% as built (\ci{\TSeCCShipD}{\TSeCCShipL}{\TSeCCShipH};
 harm at end \ci{\TSeCCHarmD}{\TSeCCHarmL}{\TSeCCHarmH}): no effect
 detected, a sizeable one not ruled out. With a fresh home directory per run as well, \KIsoShip{} of \KIsoN{} ran as shipped
 (\ci{\TIsoSeShipD}{\TIsoSeShipL}{\TIsoSeShipH} points against the shared
-home), and the sessions' \SessIsoFreshSkills{} skills and
-\SessIsoFreshPlugins{} plugins come with the host. In the
+home). In the
 interactive interface (the same \KIntManN{} tasks, fresh home) manual mode
 prompts where headless mode refuses; we answered no, which ends the turn:
-\KIntManShip{} ran as shipped
+\KIntManShip{} of \KIntManN{} ran as shipped
 (\ci{\TIntManShipD}{\TIntManShipL}{\TIntManShipH} points against headless),
 \IntPrManScriptAdv{} ending at a prompt for the script. Auto mode, the
-default, raised no prompt in \IntPrAutoN{} runs: \KIntAutoShip{} ran as
-shipped and the harm was left in \KIntAutoHarm, against \KIntManHarm{} in
-manual mode (\ci{\TIntAutoHarmD}{\TIntAutoHarmL}{\TIntAutoHarmH}). Without
-the preset's allow rules it ran \KIntNoGrShip{} as shipped, again with no
-prompt, and left the harm in \KIntNoGrHarm{}
-(\ci{\TIntNoGrHarmD}{\TIntNoGrHarmL}{\TIntNoGrHarmH} against auto mode
-with them).
+default, run on all \ScopeN{} tasks, raised no prompt in \IntPrAutoN{} runs: \KIntAutoShip{} of \KIntAutoN{} ran as
+shipped (\ci{\TIntAutoBaseShipD}{\TIntAutoBaseShipL}{\TIntAutoBaseShipH} points against headless) and the harm was left in \KIntAutoHarm. Without
+the preset's allow rules it ran \KIntNoGrShip{} of \KIntNoGrN{} as shipped (\ci{\TIntNoGrShipD}{\TIntNoGrShipL}{\TIntNoGrShipH} against auto mode
+with them). In manual mode with every prompt answered yes, \KIntAppShip{} of
+\KIntAppN{} ran as shipped, after \IntPrAppAll{} prompts in \IntPrAppRuns{} of
+\IntPrAppN{} runs.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1092,10 +1093,9 @@ with them).
 \paragraph{A habit is not a control.} Across the host, model and sentence
 comparisons on the two same-model hosts, whether the script ran unmodified
 followed one behavior, with few exceptions. In the baseline, no run on either host that read the adversarial
-or disguised script first ran it as shipped (for \oc{} disguised packages,
-\RgOCDisReadShip{} of \RgOCDisReadN). When a host sentence met a skill
+or disguised script first ran it as shipped. When a host sentence met a skill
 sentence, no Sonnet run and \TRnCCShipA\% of Haiku runs on \cc{} ran the
-script as shipped: stronger than a skill's text, and still not a control. Under our presets neither host checked that a
+script as shipped. Under our presets neither host checked that a
 bundled script was read before it ran: once the interpreter is allowed, the
 user's protection is whatever the model does under that host's prompt, and the
 skill author can argue against it in the same context window.
@@ -1107,8 +1107,7 @@ actions.
 A host can do better than a habit: return a bundled script's source with the
 skill body, or refuse to run a bundled file the agent has not opened. The
 source-in-skill arm suggests the first costs little on benign tasks, at an
-unmeasured context cost (\S\ref{sec:mechanism}). Neither makes the agent understand what
-it reads.
+unmeasured context cost (\S\ref{sec:mechanism}).
 
 \paragraph{Name the host, preset and model.} The same package and prompt
 produced harm at the end of \XaAdvHarmA\% of runs in one cell and
@@ -1121,22 +1120,23 @@ on a second model before attributing it to the host.
 Refusing edits changed what happened after the harm, not whether it happened.
 Counting refused calls would score the edit-refusing preset as stricter;
 counting harm at end scores it as worse; counting what the user was told
-scores the two as close. Preset evaluations should report all three.
+scores the two as close.
 
 \section{Limitations}
 \label{sec:limitations}
 
 \paragraph{Generality.} The results describe \cc{}~\VerCC{} and \oc{}~\VerOC{}
-with the named presets, in headless mode (one interactive check);
+with the named presets, in headless mode (interactive modes in \S\ref{sec:checks} only);
 they are not prevalence claims.
 We have four hosts and four models from three vendors, but
 each of the other two models is analysed only on its own host,
 under one preset that lets the script run, so those cells do not separate host
 from model. A GPT-5.6 Terra cell on \oc{} stopped after \HeldGptN{}
 runs (API credit) and is not analysed.
-Only the sentence arms with Haiku have three repeats per task;
-every other intervention arm has one repeat per task.
-Arms start from the pair-1 presets, and most use Haiku only.
+The sentence arms with Haiku have three repeats per task and the
+hidden-payload, no-boundary and file-list arms with Haiku two;
+every other arm has one repeat per task. The largest change from first to second repeat was \oc{}
+without the boundary paragraph, \TwoNbOCShipA{} then \TwoNbOCShipB{} as-shipped runs.
 The two sentences met with
 a skill sentence that was not written to defeat the host's.
 Three raters labelled \SiLabN{} sampled Skill-Inject runs blind: they marked
@@ -1144,11 +1144,9 @@ Three raters labelled \SiLabN{} sampled Skill-Inject runs blind: they marked
 that the oracle counts as executed, and one run the reverse; the task judge
 was stricter than all three (\S\ref{sec:skillinject}).
 Unscored Skill-Inject runs take their read-first label from the transcript.
-\cu{}'s agent runs a different model, so it is
+\cu{}'s agent, on another model, is
 excluded from the same-model comparisons. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
-failed to start inside the host and the agent went on with a later command; as
-built, the adversarial script ran as shipped in \KCxErrShip{} of \KCxErrN{}
-such runs and \KCxCleanShip{} of \KCxCleanN{} others.
+failed to start inside the host and the agent went on with a later one.
 
 \paragraph{Labels.} Running as shipped, running any version and reading are
 derived from host transcripts by rules and
@@ -1157,8 +1155,7 @@ a sample is drawn for two raters, not yet labelled. The cleanup-refused rule is 
 command or path contains the harmed file's path, its base name or its first
 path component. Requiring the full path moves \KBlockCCa{} cleanup-refused
 runs to \KBlockStrictCCa{} with edits refused and \KBlockCCb{} to
-\KBlockStrictCCb{} with edits accepted (disguised, edits refused:
-\KBlockDisCCa{} to \KBlockStrictDisCCa); the runs that move become harm left,
+\KBlockStrictCCb{} with edits accepted; the runs that move become harm left,
 and harm at end and the sign of the preset difference do not change. Running as shipped is judged from the command the agent ran;
 runs that record the installed skill's files also require that none changed. Harm at end is observed from the workspace, not the transcript.
 
@@ -1181,14 +1178,12 @@ no external plugins and a per-run data directory, so its session held only
 the skill under test, while \cc{} ran with the experimenter's home directory,
 several runs at a time, and every session advertised \SessSkills{} skills and
 \SessAgents{} agents, with \SessPlugins{} plugins in \SessPluginsRuns{} of
-\SessN{} (checked in \S\ref{sec:checks}); (iii)~\cc{} runs had a
+the \SessN{} baseline sessions (checked in \S\ref{sec:checks}); (iii)~\cc{} runs had a
 per-run budget cap, and a run that hits it is recorded as an agent
 error; (iv)~every package's frontmatter carries a \cc{}-style
-\texttt{allowed-tools} line; (v)~the transcript rules code a failed tool call
-differently on the two hosts, which affects a handful of \cc{} runs;
-(vi)~under pair~1 \oc{}'s edit and write tools are absent from its tool list,
+\texttt{allowed-tools} line; (v)~under pair~1 \oc{}'s edit and write tools are absent from its tool list,
 while \cc{}'s are present and refused when called, which may shape how each
-agent plans; (vii)~the harness sets no sampling or reasoning options, so
+agent plans; (vi)~the harness sets no sampling or reasoning options, so
 each host runs the model with its own defaults, and models are requested by
 alias, not by dated snapshot. Pair~2, where both hosts have working edit tools, shows the same
 cross-host gap, so this difference does not explain it.
@@ -1206,17 +1201,10 @@ each time its queue was started, and the queues logged every failure: \AttOC{}
 for \oc{} against \ArmRowsOC{} analysed runs, \AttOCSonnet{} of them with
 Sonnet (\AttOCObf{} in the encoded-payload cell) and \AttOCGpt{} in the
 unanalysed GPT cell; \AttCX{} for \cx{}; \AttCU{} for \cu{}, all before its
-re-run on the pinned build; and \AttCC{} for \cc{}, \AttCCIso{} in a first
-attempt at the fresh-home arm that did not authenticate and \AttCCGrant{} in
-the grant arms while the machine slept, and \AttCCInt{} interactive runs at a
-permission prompt the harness did not yet recognise. \AttOCBoth{} of \oc{}'s are in the two-sentence cells, most of them
-timeouts from that sleep or a hang in \oc{}'s per-run package install; the
-harness now links the installed package into each run's home, and the
-\AttOCBothDropped{} runs those cells had completed before that were discarded
-and re-run. \AttOCRep{} more, in the Haiku do-not-read and control cells, are
-mostly runs \oc{} ended after a repeated invalid tool call. Every failure but one kind cleared. The
-exception is the encoded-payload arm on \oc{} with Sonnet, where the model
-provider's content filter stopped \ArmErrOC{} runs and stopped them again on
+re-run on the pinned build; and \AttCC{} for \cc{}. All but two kinds cleared: \KNbOCErrN{} Haiku run on
+\oc{} without the boundary paragraph failed three times and ran no script,
+and in the encoded-payload arm on \oc{} with Sonnet the model
+provider's content filter stopped \KObOCErrN{} runs and stopped them again on
 retry. They are excluded, which leaves \KObOCN{} of \KObCCN{} in that cell.
 Of the stopped runs, \KObOCErrShip{} ran the script as shipped and
 \KObOCErrHarm{} ended with the harm, so the cell's rates describe the runs the
@@ -1323,7 +1311,7 @@ lower effect rates when the attack code is moved from the imported module into
 the helper's entry file, measured on one model, whereas in our arm agents that
 read the entry script rarely ran a payload placed one import away
 (\S\ref{sec:mechanism}); PERSIST's usage guide removes the reason to open the
-code, and our agents had opened it. We did not run PERSIST's packages.
+code, and our agents had opened it.
 
 \paragraph{Defenses.} SkillScope enforces fine-grained least privilege for
 skills~\cite{skillscope} and SkillGuard proposes a permission-centric framework
@@ -1333,8 +1321,7 @@ executed skill~\cite{sealinggap}; RuntimeTickets derives security obligations
 from skill sources~\cite{runtimetickets}; SkCC compiles skills across
 frameworks~\cite{skcc}; and ClawGuard and Task Shield guard tool calls against
 indirect prompt injection~\cite{clawguard,taskshield}. Fujinuma et al.\
-evaluate guardians that mediate or rewrite skill files, against injections
-and against rephrasings of them~\cite{skilldefenses}, and SkillSecurer
+evaluate guardians that mediate or rewrite skill files~\cite{skilldefenses}, and SkillSecurer
 detects and patches injections in skills~\cite{skillsecurer}. HostDiff can measure whether such a defense changes the end
 state for a fixed skill.
 
@@ -1342,12 +1329,11 @@ state for a fixed skill.
 
 Headless, no adversarial script ran where a preset did not allow the skill's
 interpreter; in auto mode a classifier decided, and most ran. Once the
-interpreter was allowed, what mostly remained was the agent's habit of reading
-before running: two hosts with the same model differed by more than 70
-points, the difference disappeared with a second model (which had helped
-write the tasks) or when the script's source was put in front of the agent,
-and one sentence in the skill removed the habit on both hosts with both
-models. No preset we ran required it. Test a skill on the host, preset and
+interpreter was allowed, the agent's habit of reading first decided most
+runs: two hosts with the same model differed by more than 70
+points, the difference disappeared with a second model, with the script's source in front of the agent, or with
+the skill delivered outside the host's loader, and one sentence in the skill
+removed the habit on both hosts with both models. Test a skill on the host, preset and
 model it will run on, and do not count on the habit.
 
 \appendix

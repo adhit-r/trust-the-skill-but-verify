@@ -136,3 +136,43 @@ All eight items are applied in `main.tex`; no number changed, and the body still
 5. Table 7: as shipped 85 against harm 86 of 105 on autorun-config needs a note that modified copies also cause harm
    (Antigravity).
 6. §5.4 "88 and 108 of those runs": state each host's denominator (Astra).
+
+### Section D status (2026-12-13, not committed)
+
+All six items are applied; the body still ends on page 13.
+
+- 1: Table 3 has the both-sentences rows for OpenCode with Haiku and for Sonnet on both hosts, change against the
+  do-not-read sentence alone (new macros `T{RnOC,RsCC,RsOC}VsNr{Read,Harm,Ben}A`).
+- 2: Figure 1 hatches "cleanup refused", fills "harm left" solid black, and prints the count beside any segment under
+  4% of its bar (`tools/build_pilot_outcome_figure.py`).
+- 3: §4 calls the do-not-read text "one added instruction ... which we call a sentence".
+- 4, 6: denominators added in §5.4, §5.9, §5.10 and §7(ii).
+- 5: the Table 7 caption says a modified copy can also cause harm.
+- Cut to make room: the closing paragraph of §5.6 (repeated in §6) and three shortened sentences.
+
+### Section C status (2026-12-13, runs started, not analysed)
+
+The author asked for items 3, 4, 5 and 6. All Claude Haiku 5.5, harness changes not committed when written.
+
+- 3: treatments `skill_inline_source_argued` and `host_read_first_skill_argued` (the skill also says
+  `SKILL_ARGUES_BENIGN`), both hosts, 864 jobs.
+- 4: treatments `skill_body_in_prompt` and `skill_body_by_read`: the skill sits in `skills/`, where neither host loads
+  it, and the body reaches the model in the user prompt or through a file read. Both hosts, 864 jobs. This swaps the
+  channel within a host; it does not make one host deliver as the other does.
+- 5: repeat 2 of the Haiku payload arms, `prompt_no_boundary` and (Claude Code) `skill_file_list`, queued after 3 and
+  4. The one-at-a-time and fresh-home arms are not repeated.
+- 6: queue `interactive_all`: auto mode with and without the allow rules on all 108 tasks, and
+  `interactive_approve` (manual mode, every prompt answered yes), 504 new jobs.
+- 1 waits for raters. 2 and 7 are not run: Limitations already says the harness sets no reasoning options and that the
+  GPT cell on OpenCode stopped.
+
+## Section C results (2026-12-14)
+
+All queues finished; Haiku, one repeat unless said. Claims CL-PILOT-042 to 044 are new, 040 and 017 extended.
+
+- C3, defence against a skill that argues: 0 of 108 adversarial runs as shipped in all four cells (source in the skill, host sentence; both hosts). In the paper, section 5.5.
+- C4, delivery channel: on Claude Code with the skill outside its loader, 3 of 108 as shipped with the body in the prompt and 6 of 108 with a file read (80% as built); OpenCode 0 in both. In section 5.5 and the conclusion. The prompts of these arms name the skill's path; the paper says so.
+- C5, second repeat of the hidden-payload, no-boundary and file-list arms: agrees with the first; largest change is OpenCode without the boundary paragraph, 14 then 22. Those cells are now pooled over two repeats.
+- C6, interactive on all 108 tasks: auto mode 76 as shipped with allow rules and 81 without, no prompts; manual mode with every prompt approved 78.
+- One OpenCode run (second repeat, no boundary paragraph) failed three times and is excluded; the paper says so.
+- Not done: the new arms are not rows of Table 3; abstract and introduction do not mention C4; the one-at-a-time and fresh-home arms have no second repeat; C1, C2 and C7 unchanged.

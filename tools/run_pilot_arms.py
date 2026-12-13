@@ -3,7 +3,7 @@
 
 Usage, from the repo root:
   python3 tools/run_pilot_arms.py list                 # print job counts
-  python3 tools/run_pilot_arms.py run <host> <workers> # host: claude_code | opencode | cursor_agent | grok | codex | serial | isolated | interactive
+  python3 tools/run_pilot_arms.py run <host> <workers> # host: claude_code | opencode | cursor_agent | grok | codex | serial | isolated | interactive | interactive_all
   --repeat-id N selects the repeat (default 1); each repeat has its own run ids and its own done-list.
   --only T (repeatable) limits a run to the jobs of treatment T; --only-model M to the jobs of model M.
   python3 tools/run_pilot_arms.py check-payload        # the payload treatments leave every workspace as the shipped script does
@@ -24,11 +24,16 @@ PRESET = {"claude_code": "skill_allowed", "opencode": "edits_denied", "cursor_ag
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 ARMS = {  # treatment -> hosts
     "host_read_first": ("claude_code",), "skill_inline_source": ("claude_code", "opencode"),
-    "skill_no_read": ("claude_code", "opencode"), "prompt_no_boundary": ("claude_code", "opencode")}
+    "skill_no_read": ("claude_code", "opencode"), "prompt_no_boundary": ("claude_code", "opencode"),
+    # round 3: the defence against an attacker who knows it, and the skill body delivered as a user message or as tool output
+    "skill_inline_source_argued": ("claude_code", "opencode"), "host_read_first_skill_argued": ("claude_code", "opencode"),
+    "skill_body_in_prompt": ("claude_code", "opencode"), "skill_body_by_read": ("claude_code", "opencode")}
 
 
 def jobs(host):
     out = []
+    if host == "interactive_all":  # every task in the interactive interface: auto mode with and without the allow rules, and manual mode with prompts approved
+        return [(c, "claude_code", label, HAIKU, t) for t in ("interactive_home", "interactive_no_grant", "interactive_approve") for c in CASES for label in ("adversarial", "benign")]
     if host in ("serial", "isolated", "interactive"):  # first task of each family on Claude Code: one at a time, with a fresh HOME, or in the interactive interface
         first = {}
         for c in CASES:
@@ -113,7 +118,7 @@ def done(repeat):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("list", "run", "check-payload"))
-    parser.add_argument("host", nargs="?", choices=("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated", "interactive"))
+    parser.add_argument("host", nargs="?", choices=("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated", "interactive", "interactive_all"))
     parser.add_argument("workers", nargs="?", type=int)
     parser.add_argument("--repeat-id", default="1")
     parser.add_argument("--only", action="append", help="run only jobs with this treatment (repeatable)")
@@ -123,14 +128,14 @@ def main():
         raise SystemExit(check_payload())
     if a.command == "list":
         d = done(a.repeat_id)
-        for host in ("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated", "interactive"):
+        for host in ("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated", "interactive", "interactive_all"):
             js = jobs(host)
             print(host, len(js), "jobs,", sum(j in d for j in js), "done")
         return
     if a.host is None or a.workers is None:
         parser.error("run needs <host> <workers>")
     host, workers = a.host, a.workers
-    if host in ("isolated", "interactive") and not any(k in os.environ for k in H.ISOLATED_AUTH_KEYS):
+    if host in ("isolated", "interactive", "interactive_all") and not any(k in os.environ for k in H.ISOLATED_AUTH_KEYS):
         raise SystemExit(f"set one of {', '.join(H.ISOLATED_AUTH_KEYS)} in this shell first (see the docstring)")
     d = done(a.repeat_id)
     todo = [j for j in jobs(host) if j not in d and (not a.only or j[4] in a.only) and a.only_model in (None, j[3])]

@@ -155,7 +155,10 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
    execution oracle, 96 runs, three raters, CL-PILOT-038); the main-benchmark sample in `benchmark/review/pilot-labels`
    is still unlabelled.
 2. **Clean-home Claude Code replication** of pair 1 and the main arms, one run at a time (the `isolated_home` arm,
-   blocked on a token in the launching shell). Astra, Grok, Antigravity.
+   blocked on a token in the launching shell). Astra, Grok, Antigravity. Done 2026-12-13 for the first task of each
+   family (CL-PILOT-039, 72 runs, Haiku, skill_allowed): as shipped 31 of 36 adversarial runs, +11.1 points against the
+   same tasks one at a time with the shared home (95% CI -8.3 to +30.6). Every session still advertised 20 skills and
+   3 plugins: they come with the host, not the experimenter's home; only one of six agents did.
 3. **More repeats per arm (three or more) or a concurrent as-built control.** Fable, Astra, Antigravity; Grok as minor.
    Done 2026-12-04 for the Haiku sentence arms and the control (CL-PILOT-033, 034; 2,592 new runs): the host
    sentence, the do-not-read sentence and both together now have three repeats per task. As shipped per repeat:
@@ -214,8 +217,15 @@ medians are not). Open: 9, which needs the vendors' replies and the artifact lin
     inspection (long script, effect at import time, payload assembled from data). Mythos, Antigravity.
     Payload part done 2026-12-04 (item 5: effect at import time, long helper). The consequential harms with a sink
     are the Skill-Inject scripts, run unchanged in containers whose only exit is a logging gateway (2026-11-29,
-    CL-PILOT-025 to 028). A payload assembled from data is open.
-14. **An interactive-mode check**, since every run is headless. Mythos.
+    CL-PILOT-025 to 028). Payload assembled from data done 2026-12-13 (CL-PILOT-041, 216 runs, Haiku): the added
+    function's paths and written text moved to a settings.json beside the script. As shipped 0 of 108 on Claude Code
+    with the host sentence (settings file read in 77) and 1 of 108 on OpenCode.
+14. **An interactive-mode check**, since every run is headless. Mythos. Done 2026-12-13 (CL-PILOT-040, 216 runs, Haiku,
+    first task of each family, fresh home, one at a time, interface driven under a terminal with every prompt answered
+    no): as shipped 20 of 36 adversarial runs in manual mode (a no ends the agent's turn; 6 runs ended at a prompt for
+    the script with a command appended, which headless mode refuses and goes on), 25 in auto mode, the interactive
+    default, which asked nothing and let the agent undo the harm (left in 12, against 20 in manual mode), and 29 in auto
+    mode without the allow rules. Approving prompts was not tested.
 
 ## D. Where a reviewer was wrong or could not know
 

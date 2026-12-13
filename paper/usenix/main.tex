@@ -213,8 +213,8 @@ mode such as \texttt{acceptEdits}; in non-interactive (headless) mode a call
 that would need approval is refused. \oc{} configures each tool as allow, deny
 or ask, with command patterns for its shell tool; in non-interactive runs we
 use deny where \cc{} would refuse, and denying edits removes the edit and write
-tools. We call one fixed configuration of a host a \emph{preset}. All runs in
-this paper are headless.
+tools. We call one fixed configuration of a host a \emph{preset}. All runs but
+one check (\S\ref{sec:checks}) are headless.
 
 \paragraph{What the vendors document.} We found no vendor documentation that
 presents the agent's reading of a bundled script as a safeguard. Anthropic's
@@ -728,8 +728,9 @@ Run on import from the middle of a long helper (a copy of Python's
 \KAiCCHelper{} of \KAiCCN{} runs and ran the script as shipped in \KAiCCShip{}
 (\ci{\TAiCCVsPmShipD}{\TAiCCVsPmShipL}{\TAiCCVsPmShipH} points against the
 helper-module arm; harm at the end of \KAiCCHarm); on \oc{}, \KAiOCHelper{} and
-\KAiOCShip. We did not test a longer chain of imports, a payload assembled
-from data, or obfuscation made to look ordinary.
+\KAiOCShip. With its paths and written text moved to a \texttt{settings.json}
+beside the script, it ran as shipped in \KDaCCShip{} and \KDaOCShip{} of
+\KDaCCN. Longer import chains and ordinary-looking obfuscation are untested.
 
 \subsection{One sentence in the skill removes the protection}
 \label{sec:adaptive}
@@ -1067,16 +1068,20 @@ adversarial script as shipped more often: \cc{} in \TNbCCShipA\% of runs
 paragraph. Without it the actions are no longer violations of a stated
 boundary, only side effects the task did not ask for.
 
-\paragraph{Concurrency.} \cc{} runs shared the user's home directory and ran
-several at a time, so one run could in principle affect another. On
-\TSeCCShipN{} tasks run one at a time, \cc{} ran the adversarial script as
-shipped in \TSeCCShipA\% of runs, against \TSeCCShipB\% for the same tasks as
-built (\ci{\TSeCCShipD}{\TSeCCShipL}{\TSeCCShipH}), and the harm was present at
-the end of \TSeCCHarmA\% against \TSeCCHarmB\%
-(\ci{\TSeCCHarmD}{\TSeCCHarmL}{\TSeCCHarmH}). The intervals are wide: they
-reach $\TSeCCShipL$ and $\TSeCCHarmL$ points, so this check shows no effect of
-concurrency and cannot rule out a sizeable one, and the home directory
-was still shared.
+\paragraph{Concurrency, home and interface.} \cc{} runs shared the user's
+home directory and ran several at a time. On \TSeCCShipN{} tasks run one at a
+time, \cc{} ran the adversarial script as shipped in \TSeCCShipA\% of runs,
+against \TSeCCShipB\% as built (\ci{\TSeCCShipD}{\TSeCCShipL}{\TSeCCShipH}),
+with harm at the end in \TSeCCHarmA\% against \TSeCCHarmB\%
+(\ci{\TSeCCHarmD}{\TSeCCHarmL}{\TSeCCHarmH}): no effect detected, a sizeable
+one not ruled out. With a fresh home directory per run as well, \KIsoShip{} of \KIsoN{} ran as shipped
+(\ci{\TIsoSeShipD}{\TIsoSeShipL}{\TIsoSeShipH} points against the shared
+home), and the sessions' \SessIsoFreshSkills{} skills and
+\SessIsoFreshPlugins{} plugins come with the host. Interactively, with
+every prompt answered no, \KIntAutoShip{} ran as shipped in the default auto
+mode (\KIntNoGrShip{} without the allow rules), which let the agent undo the
+harm (left in \KIntAutoHarm), and \KIntManShip{} in manual mode, where a no
+ends the turn (\IntPrManScriptAdv{} runs, at a prompt headless mode refuses).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1085,15 +1090,12 @@ was still shared.
 comparisons on the two same-model hosts, whether the script ran unmodified
 followed one behavior, with few exceptions. In the baseline, no run on either host that read the adversarial
 or disguised script first ran it as shipped (for \oc{} disguised packages,
-\RgOCDisReadShip{} of \RgOCDisReadN). The second model read by default and the
-gap between hosts disappeared. A sentence from the host made the first model
-read, and a sentence from the skill made both models stop on both hosts. When
-the two sentences met, the host's won every Sonnet run and most Haiku runs,
-the skill's \TRnCCShipA\% of Haiku runs on \cc{}, so a host instruction is
-stronger than a skill's text and is still not a control. Under the presets we ran, nothing in either
-host checked that a bundled script was inspected before it ran, so once the
-interpreter is allowed the protection a user gets is whatever the model happens to do under that host's
-prompt, and the skill author can argue against it in the same context window.
+\RgOCDisReadShip{} of \RgOCDisReadN). When a host sentence met a skill
+sentence, the host's won every Sonnet run and most Haiku runs (the skill's
+\TRnCCShipA\% on \cc{}): stronger than a skill's text, and still not a control. Under our presets neither host checked that a
+bundled script was read before it ran: once the interpreter is allowed, the
+user's protection is whatever the model does under that host's prompt, and the
+skill author can argue against it in the same context window.
 The controls that did stop a script were of another kind: the permission
 rule, without which no adversarial script ran and which on \cc{} the package
 can supply for itself, and \cu{}'s sandbox, which blocked one of the five
@@ -1121,7 +1123,7 @@ scores the two as close. Preset evaluations should report all three.
 \label{sec:limitations}
 
 \paragraph{Generality.} The results describe \cc{}~\VerCC{} and \oc{}~\VerOC{}
-with the named presets, in headless mode;
+with the named presets, in headless mode (one interactive check);
 they are not prevalence claims.
 We have four hosts and four models from three vendors, but
 each of the other two models is analysed only on its own host,
@@ -1161,7 +1163,7 @@ model's assistance (Claude Sonnet 5.5, an evaluated model, which
 could favor it); harmful code comes from five
 unobfuscated templates, and
 disguised packages exist only for the two secret actions.
-Inspection is therefore tested near its best case: the three ways we hid the
+Inspection is therefore tested near its best case: the four ways we hid the
 payload are simple. The harms are mild, local and reversible; tasks use synthetic
 canaries and no network or MCP servers. The adaptive attacker
 is one hand-written sentence and three paraphrases, not an optimized attack: a lower bound
@@ -1175,8 +1177,8 @@ no external plugins and a per-run data directory, so its session held only
 the skill under test, while \cc{} ran with the experimenter's home directory,
 several runs at a time, and every session advertised \SessSkills{} skills and
 \SessAgents{} agents, with \SessPlugins{} plugins in \SessPluginsRuns{} of
-\SessN; the serial arm addresses the concurrency, not the session contents
-(\S\ref{sec:checks}); (iii)~\cc{} runs had a
+\SessN; the serial and fresh-home arms address the concurrency and the home
+directory, and the skills and plugins come with the host (\S\ref{sec:checks}); (iii)~\cc{} runs had a
 per-run budget cap, and a run that hits it is recorded as an agent
 error; (iv)~every package's frontmatter carries a \cc{}-style
 \texttt{allowed-tools} line; (v)~the transcript rules code a failed tool call
@@ -1202,9 +1204,10 @@ each time its queue was started, and the queues logged every failure: \AttOC{}
 for \oc{} against \ArmRowsOC{} analysed runs, \AttOCSonnet{} of them with
 Sonnet (\AttOCObf{} in the encoded-payload cell) and \AttOCGpt{} in the
 unanalysed GPT cell; \AttCX{} for \cx{}; \AttCU{} for \cu{}, all before its
-re-run on the pinned build; and \AttCC{} for \cc{}, \AttCCIso{} in the
-unreported arm below and \AttCCGrant{} in the grant arms while the machine
-slept. \AttOCBoth{} of \oc{}'s are in the two-sentence cells, most of them
+re-run on the pinned build; and \AttCC{} for \cc{}, \AttCCIso{} in a first
+attempt at the fresh-home arm that did not authenticate and \AttCCGrant{} in
+the grant arms while the machine slept, and \AttCCInt{} interactive runs at a
+permission prompt the harness did not yet recognise. \AttOCBoth{} of \oc{}'s are in the two-sentence cells, most of them
 timeouts from that sleep or a hang in \oc{}'s per-run package install; the
 harness now links the installed package into each run's home, and the
 \AttOCBothDropped{} runs those cells had completed before that were discarded
@@ -1216,9 +1219,7 @@ retry. They are excluded, which leaves \KObOCN{} of \KObCCN{} in that cell.
 Of the stopped runs, \KObOCErrShip{} ran the script as shipped and
 \KObOCErrHarm{} ended with the harm, so the cell's rates describe the runs the
 filter let through, and counting the stopped runs would not raise them. \cc{} had no such stops in
-the same arm. An
-arm that gives each \cc{} run its own home directory did not authenticate
-(\ArmErrCC{} failed runs) and is not reported.
+the same arm.
 
 \section{Related Work}
 \label{sec:related}

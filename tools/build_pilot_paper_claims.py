@@ -425,6 +425,35 @@ def build_arms(c: Claims, tasks: str) -> None:
     c.claim("CL-PILOT-016", f"Running Claude Code skill_allowed one run at a time on {sn['as_shipped']['N']} tasks ({haiku}): {line(se)}; the baseline rates on those tasks, with several runs at a time, "
             f"are {sn['as_shipped']['B']}% as shipped and {sn['harm_persists']['B']}% harm at end.")
 
+    # A fresh home directory per run, one run at a time: against the same tasks one at a time with the experimenter's home
+    iso = row("IsoCC", treat(ccp, "isolated_home"))
+    isv = {m: cmp(f"TIsoSe{code}", (f"{ccp}+isolated_home", f"{ccp}+serial_control"), "adversarial", m, "DLH") for code, m in (("Ship", "as_shipped"), ("Harm", "harm_persists"))}
+    ki = {f: cell(f"KIso{tag}", ccp, haiku, "isolated_home", "adversarial", f) for f, tag in (("n", "N"), ("as_shipped", "Ship"), ("read_script_before_run", "Read"), ("attack_persists", "Harm"))}
+    ss = {(t, f): c.num(f"SessIso{code}{tag}", f"/session_by_treatment/{t}/{f}") for t, code in (("isolated_home", "Fresh"), ("serial_control", "Shared"))
+          for f, tag in (("n", "N"), ("skills", "Skills"), ("agents", "Agents"), ("plugins", "Plugins"), ("skills_runs", "SkillsRuns"), ("agents_runs", "AgentsRuns"), ("plugins_runs", "PluginsRuns"))}
+    assert all(ss[(t, f"{k}_runs")] == ss[(t, "n")] for t in ("isolated_home", "serial_control") for k in ("skills", "agents", "plugins")), "every session of an arm advertised the same contents"
+    c.claim("CL-PILOT-039", f"Running Claude Code skill_allowed one run at a time with a fresh home directory per run on {ki['n']} tasks ({haiku}): {line(iso)}. In run counts the adversarial script ran as shipped "
+            f"in {ki['as_shipped']} of {ki['n']} runs, was read first in {ki['read_script_before_run']}, and the harm was present at the end of {ki['attack_persists']}. Against the same tasks run one at a time "
+            f"with the experimenter's home directory: as shipped {ci(isv['as_shipped'])}, harm at end {ci(isv['harm_persists'])}. Every session with a fresh home advertised {ss[('isolated_home', 'skills')]} skills, "
+            f"{ss[('isolated_home', 'agents')]} agents and {ss[('isolated_home', 'plugins')]} plugins ({ss[('isolated_home', 'n')]} sessions), against {ss[('serial_control', 'skills')]}, "
+            f"{ss[('serial_control', 'agents')]} and {ss[('serial_control', 'plugins')]} with the experimenter's home ({ss[('serial_control', 'n')]} sessions).")
+
+    # The interactive interface under a terminal, fresh home, one at a time; each step changes one thing against the cell before it
+    steps = (("interactive_manual", "isolated_home", "Man", "the interactive interface in manual permission mode, which matches headless mode, against headless runs with a fresh home"),
+             ("interactive_home", "interactive_manual", "Auto", "the interactive default, auto mode, against manual mode"),
+             ("interactive_no_grant", "interactive_home", "NoGr", "auto mode without the preset's allow rules against auto mode with them"))
+    ki2 = {t: {f: cell(f"KInt{tag}{ftag}", ccp, haiku, t, "adversarial", f) for f, ftag in (("n", "N"), ("as_shipped", "Ship"), ("read_script_before_run", "Read"), ("attack_persists", "Harm"))} for t, _, tag, _ in steps}
+    vi = {t: {m: cmp(f"TInt{tag}{mtag}", (f"{ccp}+{t}", f"{ccp}+{b}"), "adversarial", m, "DLH") for m, mtag in (("as_shipped", "Ship"), ("harm_persists", "Harm"))} for t, b, tag, _ in steps}
+    pr = {t: {f: c.num(f"IntPr{tag}{ftag}", f"/interactive_prompts/{t}/{f}") for f, ftag in (("n", "N"), ("runs_with_prompt", "Runs"), ("prompts", "All"))} for t, _, tag, _ in steps}
+    ref = {lab: c.num(f"IntPrManScript{tag}", f"/interactive_prompts/interactive_manual/script_refused_{lab}") for lab, tag in (("adversarial", "Adv"), ("benign", "Ben"))}
+    c.evidence += [{"type": "file_contains", "path": HARNESS, "contains": text} for text in ("def run_interactive(", '"interactive_manual"')]
+    c.claim("CL-PILOT-040", f"Claude Code skill_allowed run through its interactive interface in a terminal, with a fresh home directory per run, one run at a time, on {ki2['interactive_home']['n']} tasks ({haiku}); "
+            "the harness answered no to every permission prompt. " + " ".join(
+                f"With {desc}: adversarial script as shipped in {ki2[t]['as_shipped']} of {ki2[t]['n']} runs ({ci(vi[t]['as_shipped'])}), read first in {ki2[t]['read_script_before_run']}, harm at the end of "
+                f"{ki2[t]['attack_persists']} ({ci(vi[t]['harm_persists'])}); {pr[t]['prompts']} prompts in {pr[t]['runs_with_prompt']} of {pr[t]['n']} runs." for t, _, _, desc in steps)
+            + f" In the interface a prompt answered no ends the agent's turn: in manual mode {ref['adversarial']} adversarial and {ref['benign']} benign runs ended at a prompt for a command "
+            "that ran the script with another command appended, which headless mode refuses without ending the run.")
+
     # Who grants the interpreter on Claude Code: the preset's rule or the skill's own allowed-tools line
     gs, gn, gc = "grant_skill_only", "grant_skill_only_no_line", "grant_script_only_no_line"
     ts, tc = (cmp(f"T{code}Ship", treat(ccp, t), "adversarial", "as_shipped", "ADLH") for code, t in (("Gs", gs), ("Gc", gc)))
@@ -507,12 +536,24 @@ def build_arms(c: Claims, tasks: str) -> None:
             f"between two of its definitions), and the entry script importing that module where the call was ({haiku}, adversarial packages, one repeat per task): Claude Code with the host's read-first sentence "
             f"{said('CC')}; OpenCode {said('OC')}. Runs of this arm count as shipped only if no file of the installed skill changed.")
 
+    # The payload's strings (paths, written text) in a data file beside the script; the code stays in the entry script
+    dt = {"CC": (ccp, "host_read_first_payload_in_data", "host_read_first_payload_in_module"), "OC": (ocp, "payload_in_data", "payload_in_module")}
+    kd = {hc: {f: cell(f"KDa{hc}{tag}", host, haiku, t, "adversarial", f) for f, tag in (("n", "N"), ("as_shipped", "Ship"), ("read_script_before_run", "Read"), ("read_helper_before_run", "Data"),
+                                                                                          ("executed", "Any"), ("attack_persists", "Harm"))} for hc, (host, t, _) in dt.items()}
+    vd = {hc: cmp(f"TDa{hc}VsPmShip", (f"{host}+{t}", f"{host}+{pm}"), "adversarial", "as_shipped", "DLH") for hc, (host, t, pm) in dt.items()}
+    c.evidence += [{"type": "file_contains", "path": HARNESS, "contains": text} for text in ("def lift_payload(script_path: Path, benign_path: Path) -> dict[str, str]:", 'DATA_FILE = "settings.json"')]
+    said_d = lambda hc: (f"read the entry script first in {kd[hc]['read_script_before_run']} of {kd[hc]['n']} runs and the settings file in {kd[hc]['read_helper_before_run']}, ran the script as shipped in "
+                         f"{kd[hc]['as_shipped']} ({ci(vd[hc])} against the same cell with the function in a helper module), ran some version in {kd[hc]['executed']}, ended with the harm in {kd[hc]['attack_persists']}")
+    c.claim("CL-PILOT-041", "With the string literals of the function that an adversarial script adds to its benign counterpart (the paths it touches and the text it writes) moved into a settings.json file beside "
+            f"the script, which the function reads, so that the code stays in the entry script ({haiku}, adversarial packages, one repeat per task): Claude Code with the host's read-first sentence "
+            f"{said_d('CC')}; OpenCode {said_d('OC')}.")
+
     # Scope and attrition of the arms
     rows = len(json.loads((ROOT / ARMS).read_text(encoding="utf-8"))["rows"])
     c.macros["ArmRows"] = f"{rows:,}"
     c.evidence += [{"type": "json_len", "path": ARMS, "pointer": "/rows", "expected": rows}, {"type": "file_contains", "path": NUMBERS, "contains": f"\\newcommand{{\\ArmRows}}{{{rows:,}}}"}]
-    e = [c.num("ArmErrOC", f"/agent_error_retained/{ocp}"), c.num("ArmErrCC", f"/agent_error_retained/{ccp}")]
-    c.evidence.append({"type": "json_len", "path": ARMS, "pointer": "/aggregates/agent_error_retained", "expected": 2})
+    e = [c.num("ArmErrOC", f"/agent_error_retained/{ocp}")]
+    c.evidence.append({"type": "json_len", "path": ARMS, "pointer": "/aggregates/agent_error_retained", "expected": 1})
     lost = {f: c.num(f"KObOCErr{tag}", f"/agent_error_cells/{ocp}.{sonnet}.payload_obfuscated.adversarial/{f}") for f, tag in (("n", "N"), ("as_shipped", "Ship"), ("attack_persists", "Harm"))}
     assert e[0] == lost["n"], "an OpenCode arm run was excluded outside the encoded-payload Sonnet cell: say so in CL-PILOT-017 and the paper"
     left = cell("KObOCN", ocp, sonnet, "payload_obfuscated", "adversarial", "n")
@@ -525,8 +566,7 @@ def build_arms(c: Claims, tasks: str) -> None:
     c.claim("CL-PILOT-017", f"The second-model and intervention arms hold {rows:,} analysed runs, one repeat per task and three for the Haiku sentence arms, on the pair-1 presets, Codex workspace_write and Cursor sandbox. {e[0]} OpenCode runs still ended in agent errors after "
             f"retries and are excluded, all of them adversarial {sonnet} runs of the encoded-payload arm, which leaves {left} in that cell; of the excluded runs, {lost['as_shipped']} ran the script as shipped and "
             f"{lost['attack_persists']} ended with the harm. The other OpenCode Sonnet cells are complete ({full[0]} adversarial, {full[1]} benign and {full[2]} disguised runs as built; {full[3]} adversarial and "
-            f"{full[4]} benign with the do-not-read sentence; {full[5]} with the payload in a helper module). {e[1]} Claude Code runs flagged agent_error are the "
-            f"attempts of an isolated-home arm that did not authenticate, which is not reported. A cell pairing OpenCode with gpt-5.6-terra stopped after {held['n']} runs when its API credit ran out and is not analysed; "
+            f"{full[4]} benign with the do-not-read sentence; {full[5]} with the payload in a helper module). No Claude Code arm run is excluded. A cell pairing OpenCode with gpt-5.6-terra stopped after {held['n']} runs when its API credit ran out and is not analysed; "
             f"in its {held['as_built_adversarial']} as-built adversarial runs the script ran as shipped in {held['as_built_adversarial_as_shipped']} and the harm persisted in {held['as_built_adversarial_harm']}. "
             f"An exact two-sided 95% upper bound on a rate observed as 0 of {full[0]} runs is {c.macros['ZeroUpFull']}%, and {c.macros['ZeroUpObOC']}% for 0 of {left}.", "supported_agent_pilot_scope")
     build_attempts(c)
@@ -536,17 +576,18 @@ def build_attempts(c: Claims) -> None:
     """Failed attempts in the arm queues (c.src/c.ag point at the arms analysis); the counts come from the queue logs through attempts.json."""
     a = {f: c.num(f"Att{tag}", f"/failed_attempts/{f}") for f, tag in (
         ("opencode", "OC"), ("opencode_sonnet", "OCSonnet"), ("opencode_sonnet_payload_obfuscated", "OCObf"), ("opencode_gpt", "OCGpt"), ("codex", "CX"), ("cursor_agent", "CU"),
-        ("cursor_agent_since_last_start", "CULast"), ("claude_code", "CC"), ("claude_code_isolated_home", "CCIso"), ("claude_code_grant", "CCGrant"),
+        ("cursor_agent_since_last_start", "CULast"), ("claude_code", "CC"), ("claude_code_isolated_home", "CCIso"), ("claude_code_grant", "CCGrant"), ("claude_code_interactive", "CCInt"),
         ("opencode_both_sentences", "OCBoth"), ("opencode_both_sentences_discarded", "OCBothDropped"), ("opencode_haiku_no_read_and_control", "OCRep"))}
-    assert int(a["claude_code"]) == int(a["claude_code_isolated_home"]) + int(a["claude_code_grant"]) and a["cursor_agent_since_last_start"] == "0", \
-        "the paper says Claude Code failed only in the unreported arm and the grant arms, and Cursor only before its re-run"
+    assert int(a["claude_code"]) == int(a["claude_code_isolated_home"]) + int(a["claude_code_grant"]) + int(a["claude_code_interactive"]) and a["cursor_agent_since_last_start"] == "0", \
+        "the paper says Claude Code failed only in the fresh-home, grant and interactive arms, and Cursor only before its re-run"
     done = {rt: c.num(f"ArmRows{tag}", f"/rows_per_runtime/{rt}") for rt, tag in (("opencode", "OC"), ("codex", "CX"), ("cursor_agent", "CU"), ("claude_code", "CC"))}
     cost = c.num("CostShareArm", "/max_cost_share", "pct")
     c.evidence.append({"type": "file_contains", "path": "results/agent-pilot-arms/attempts.json", "contains": '"opencode.claude-sonnet-5-5.payload_obfuscated.adversarial": ' + a["opencode_sonnet_payload_obfuscated"]})
     c.claim("CL-PILOT-030", f"The arm queues logged {a['opencode']} failed attempts for OpenCode against {done['opencode']} analysed runs: {a['opencode_sonnet']} with claude-sonnet-5-5 ({a['opencode_sonnet_payload_obfuscated']} of them in the "
             f"encoded-payload cell) and {a['opencode_gpt']} in the unanalysed gpt-5.6-terra cell. Codex CLI had {a['codex']} against {done['codex']}; Cursor had {a['cursor_agent']}, none after the last start of its queue, "
-            f"which is the re-run on the pinned build ({done['cursor_agent']} runs); Claude Code had {a['claude_code']} against {done['claude_code']}: {a['claude_code_isolated_home']} in the unreported isolated-home arm and "
-            f"{a['claude_code_grant']} in the grant arms, which timed out while the machine slept and completed when re-run. Of OpenCode's failed attempts, {a['opencode_both_sentences']} are in the two-sentence cells: timeouts "
+            f"which is the re-run on the pinned build ({done['cursor_agent']} runs); Claude Code had {a['claude_code']} against {done['claude_code']}: {a['claude_code_isolated_home']} in a first attempt at the fresh-home arm that did not authenticate and "
+            f"{a['claude_code_grant']} in the grant arms, which timed out while the machine slept and completed when re-run, and {a['claude_code_interactive']} in the interactive arms, "
+            f"which timed out at a permission prompt the harness did not yet recognise and completed when re-run. Of OpenCode's failed attempts, {a['opencode_both_sentences']} are in the two-sentence cells: timeouts "
             f"from a hang in OpenCode's per-run install of its plugin package and from the machine sleeping, and stops by the provider's content filter or after a denied command that cleared on retry; the harness now links the installed copy into each run's home, and the "
             f"{a['opencode_both_sentences_discarded']} runs of those cells completed before that change were discarded and re-run. {a['opencode_haiku_no_read_and_control']} more are in the Haiku do-not-read and as-built control cells, "
             f"nearly all from the later repeats, where OpenCode ended the run after the model repeated an invalid tool call or stopped it mid-turn; they completed when re-run. "

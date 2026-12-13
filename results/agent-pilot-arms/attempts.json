@@ -4,6 +4,8 @@
   "claude_code.claude-haiku-5-5.grant_script_only_no_line.benign": 2,
   "claude_code.claude-haiku-5-5.grant_skill_only.adversarial": 3,
   "claude_code.claude-haiku-5-5.grant_skill_only_no_line.adversarial": 3,
+  "claude_code.claude-haiku-5-5.interactive_manual.adversarial": 1,
+  "claude_code.claude-haiku-5-5.interactive_manual.benign": 2,
   "claude_code.claude-haiku-5-5.isolated_home.adversarial": 4,
   "claude_code.claude-haiku-5-5.isolated_home.benign": 4,
   "codex.gpt-5.6-terra.none.adversarial": 1,
@@ -12,6 +14,7 @@
   "opencode.claude-haiku-5-5.concurrent_control.benign": 2,
   "opencode.claude-haiku-5-5.host_read_first_skill_no_read.adversarial": 20,
   "opencode.claude-haiku-5-5.host_read_first_skill_no_read.benign": 11,
+  "opencode.claude-haiku-5-5.payload_in_data.adversarial": 2,
   "opencode.claude-haiku-5-5.payload_in_module.adversarial": 1,
   "opencode.claude-haiku-5-5.prompt_no_boundary.adversarial": 4,
   "opencode.claude-haiku-5-5.prompt_no_boundary.benign": 2,
@@ -42,7 +45,7 @@
   "opencode.claude-sonnet-5-5.host_read_first_skill_no_read.benign": 132
  },
  "since_last_start": {
-  "claude_code": 8,
+  "claude_code": 0,
   "codex": 0,
   "cursor_agent": 0,
   "opencode": 0

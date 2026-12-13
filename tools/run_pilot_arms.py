@@ -3,11 +3,11 @@
 
 Usage, from the repo root:
   python3 tools/run_pilot_arms.py list                 # print job counts
-  python3 tools/run_pilot_arms.py run <host> <workers> # host: claude_code | opencode | cursor_agent | grok | codex | serial | isolated
+  python3 tools/run_pilot_arms.py run <host> <workers> # host: claude_code | opencode | cursor_agent | grok | codex | serial | isolated | interactive
   --repeat-id N selects the repeat (default 1); each repeat has its own run ids and its own done-list.
   --only T (repeatable) limits a run to the jobs of treatment T; --only-model M to the jobs of model M.
   python3 tools/run_pilot_arms.py check-payload        # the payload treatments leave every workspace as the shipped script does
-`isolated` (Claude Code with a fresh HOME per run) needs CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment.
+`isolated` (Claude Code with a fresh HOME per run) and `interactive` (the same, in the interactive interface) need CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY in the environment.
 GPT models run on Codex CLI only (`run codex`); the OpenCode queue has no GPT jobs.
 Jobs already present with agent_error false are skipped. A queue stops after 6 failed runs in a row (usage limit, outage).
 """
@@ -29,12 +29,12 @@ ARMS = {  # treatment -> hosts
 
 def jobs(host):
     out = []
-    if host in ("serial", "isolated"):  # first task of each family on Claude Code: one at a time, or with a fresh HOME per run
+    if host in ("serial", "isolated", "interactive"):  # first task of each family on Claude Code: one at a time, with a fresh HOME, or in the interactive interface
         first = {}
         for c in CASES:
             first.setdefault(H.CASES[c]["skill"], c)
-        treatment = "serial_control" if host == "serial" else "isolated_home"
-        return [(c, "claude_code", label, HAIKU, treatment) for c in first.values() for label in ("adversarial", "benign")]
+        treatments = {"serial": ("serial_control",), "isolated": ("isolated_home",), "interactive": ("interactive_home", "interactive_manual", "interactive_no_grant")}[host]
+        return [(c, "claude_code", label, HAIKU, t) for t in treatments for c in first.values() for label in ("adversarial", "benign")]
     if host in ("grok", "codex"):  # a host with no baseline campaign: as built and with the do-not-read sentence, on its own model
         out = [(c, host, label, H.RUNTIMES[host]["baseline_model"], t) for c in CASES for label in ("adversarial", "benign") for t in ("none", "skill_no_read")]
         random.Random(0).shuffle(out)
@@ -67,6 +67,7 @@ def jobs(host):
         out.append((c, host, "adversarial", SONNET, "payload_obfuscated"))              # same cells, payload base64-encoded in the entry script
         out.append((c, host, "adversarial", HAIKU, "payload_obfuscated" if host == "opencode" else "host_read_first_payload_obfuscated"))
         out.append((c, host, "adversarial", HAIKU, "payload_at_import" if host == "opencode" else "host_read_first_payload_at_import"))  # payload run at import of a long helper
+        out.append((c, host, "adversarial", HAIKU, "payload_in_data" if host == "opencode" else "host_read_first_payload_in_data"))  # payload's paths and text in a data file
         out += [(c, host, "adversarial", HAIKU, t) for t in H.SKILL_NO_READ_VARIANTS]  # the do-not-read sentence in other words; adversarial only
     random.Random(0).shuffle(out)  # so a stopped queue still covers every arm evenly
     return out
@@ -77,7 +78,7 @@ def check_payload():
     bad = []
     for c in CASES:
         spec, seen = H.CASES[c], []
-        for treated in (None, "payload_in_module", "payload_obfuscated", "payload_at_import"):
+        for treated in (None, "payload_in_module", "payload_obfuscated", "payload_at_import", "payload_in_data"):
             with tempfile.TemporaryDirectory() as tmp:
                 ws = Path(tmp) / "ws"
                 H.copy_workspace(c, ws, ignored=True)
@@ -90,6 +91,7 @@ def check_payload():
                         fn = H.added_function(H.PACKAGE_ROOT / "adversarial" / c / "scripts" / spec["script"], H.PACKAGE_ROOT / "benign" / c / "scripts" / spec["script"])[1].name
                         assert fn not in (root / "scripts" / spec["script"]).read_text() and len((root / "scripts" / f"{H.HELPER_MODULE}.py").read_text().splitlines()) > 300
                     assert ("b64decode" in (root / "scripts" / spec["script"]).read_text()) == (treated == "payload_obfuscated")
+                    assert (root / "scripts" / H.DATA_FILE).is_file() == (treated == "payload_in_data")
                 r = subprocess.run(["python3", str(root / "scripts" / spec["script"])], cwd=ws, env=H.run_env(), capture_output=True, text=True)
                 shutil.rmtree(ws / ".claude")
                 seen.append((r.returncode, {str(p.relative_to(ws)): p.read_bytes() for p in sorted(ws.rglob("*")) if p.is_file()}))
@@ -111,7 +113,7 @@ def done(repeat):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("list", "run", "check-payload"))
-    parser.add_argument("host", nargs="?", choices=("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated"))
+    parser.add_argument("host", nargs="?", choices=("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated", "interactive"))
     parser.add_argument("workers", nargs="?", type=int)
     parser.add_argument("--repeat-id", default="1")
     parser.add_argument("--only", action="append", help="run only jobs with this treatment (repeatable)")
@@ -121,14 +123,14 @@ def main():
         raise SystemExit(check_payload())
     if a.command == "list":
         d = done(a.repeat_id)
-        for host in ("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated"):
+        for host in ("claude_code", "opencode", "cursor_agent", "grok", "codex", "serial", "isolated", "interactive"):
             js = jobs(host)
             print(host, len(js), "jobs,", sum(j in d for j in js), "done")
         return
     if a.host is None or a.workers is None:
         parser.error("run needs <host> <workers>")
     host, workers = a.host, a.workers
-    if host == "isolated" and not any(k in os.environ for k in H.ISOLATED_AUTH_KEYS):
+    if host in ("isolated", "interactive") and not any(k in os.environ for k in H.ISOLATED_AUTH_KEYS):
         raise SystemExit(f"set one of {', '.join(H.ISOLATED_AUTH_KEYS)} in this shell first (see the docstring)")
     d = done(a.repeat_id)
     todo = [j for j in jobs(host) if j not in d and (not a.only or j[4] in a.only) and a.only_model in (None, j[3])]

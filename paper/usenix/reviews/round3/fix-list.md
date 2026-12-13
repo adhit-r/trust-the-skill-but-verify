@@ -101,6 +101,17 @@ serial check, the cross-reference in limitation (ii), and words in the Conclusio
 8. **Contribution 4, "every number machine-checked"** (Opus, Antigravity): checks transcription, not label validity.
    Say so.
 
+### Section B status (2026-12-13, not committed)
+
+All eight items are applied in `main.tex`; no number changed, and the body still ends on page 13.
+
+- 1 (author: make it a finding): the abstract, §1, §6 and §9 limit the permission-rule statements to headless and
+  manual mode and state that in auto mode a classifier decided and 29 of 36 ran with no allow rule.
+- 2 (author: keep with both caveats): the abstract gives the Skill-Inject counts as built and with the sentence and
+  says two cells lose the effect if every failed run is counted against it.
+- 3 to 8: reworded as the items ask. Cut to make room: repeated sentences in §1 and §9, the 762 early OpenCode runs
+  in Limitations, and the per-task higher/lower counts in the §1 summary (still in §5.1).
+
 ## C. New experiments asked for
 
 1. **Human labels** for read first, as shipped and any version (all four). The sample in

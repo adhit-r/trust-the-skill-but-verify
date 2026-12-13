@@ -1,0 +1,17 @@
+Copyright (c) 2026 The authors
+
+Everything in this artifact that is not source code is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+That covers the benchmark's tasks, workspaces, contracts and skill text; the
+run records, traces and transcripts; the scanner output; the label codebook,
+worksheets and scores; the claim ledger; and the paper's source.
+
+Source code is under the MIT License in LICENSE: every .py and .sh file
+(including the scripts inside skill packages) and the Skill-Inject harness
+under benchmark/skill-inject/.
+
+Not covered: the files of other projects that the harness fetches (Skill-Inject,
+at the commit named in benchmark/skill-inject/README.md) and text from them
+quoted in run records. These stay under their own licenses.

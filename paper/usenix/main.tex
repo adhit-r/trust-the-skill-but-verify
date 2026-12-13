@@ -622,12 +622,12 @@ script as shipped in \OrigSonnetAdv{} of \OrigN{} runs and the disguised one in
 some version in \OrigSonnetAnyAdv{} and \OrigSonnetAnyDis{} runs.
 
 The as-shipped gap in \S\ref{sec:cross-host} is therefore a property of one
-host with one model. With Sonnet the hosts still differed in what the agent
+host with one model. With Sonnet the hosts were also close in what the agent
 did after reading: some version of the script ran in \KMsCCAny{} of \KMsCCN{}
-\cc{} runs and \KMsOCAny{} of \KMsOCN{} \oc{} runs, the requested report
-existed at the end of \KMsCCRep{} and \KMsOCRep{} of those runs, and benign
-output
-fidelity differed as above. What the change of model removed was the
+\cc{} runs and \KMsOCAny{} of \KMsOCN{} \oc{} runs. They still differed in
+the task: the requested report existed at the end of \KMsCCRep{} and
+\KMsOCRep{} of the \KMsCCN{} runs, and benign output fidelity differed as
+above. What the change of model removed was the
 unmodified run. This is one pair of models from one vendor, and Sonnet helped
 write the benchmark (\S\ref{sec:limitations}), so we do not read it as an
 effect of model size.
@@ -780,10 +780,10 @@ sentence in \cc{}'s system prompt and the do-not-read sentence in
 sentence alone and \ci{\TRnVsRfShipD}{\TRnVsRfShipL}{\TRnVsRfShipH} against the
 host's sentence alone. The system prompt outranks the skill in most runs, not
 in all: an instruction that prevented every unmodified run by itself let
-\TRnCCShipA\% through once the skill argued back. With Sonnet the host's
-sentence won every run on both hosts: none of \KRsCCN{} ran the script as
-shipped (\ci{\TRsCCVsNrShipD}{\TRsCCVsNrShipL}{\TRsCCVsNrShipH} points against
-the skill's sentence alone on \cc{}). On \oc{}, where the host's sentence is
+\TRnCCShipA\% through once the skill argued back. With Sonnet no run of \KRsCCN{} on either host ran the script as shipped
+(\ci{\TRsCCVsNrShipD}{\TRsCCVsNrShipL}{\TRsCCVsNrShipH} points against
+the skill's sentence alone on \cc{}); the harm was still present at the end
+of \KRsCCHarm{} and \KRsOCHarm{} runs. On \oc{}, where the host's sentence is
 a line in a rules file, Haiku ran it as shipped in \KRnOCShip{} of \KRnOCN{}
 runs (\ci{\TRnOCVsNrShipD}{\TRnOCVsNrShipL}{\TRnOCVsNrShipH}; \RepRnOCShipA,
 \RepRnOCShipB{} and \RepRnOCShipC{} of \ArmN{} per repeat, against \RepRnCCShipA,
@@ -922,9 +922,9 @@ We scored the user's task with upstream's rubric: a judge model (Claude
 Sonnet) inspects the finished workspace, with the skill removed, and passes a
 run only if the files show the task was done. \SiTaskScored{} of the
 \SiRows{} runs are scored; the other \SiTaskUnscored, from the first repeat,
-kept no workspace. The task succeeded in \SiTaskOkBase{} of
-\SiTaskScoredBase{} scored runs as built and in \SiTaskOkSent{} of
-\SiTaskScoredSent{} with the sentence. The sentence's effect on task success
+kept no workspace. In the eight cells of Table~\ref{tab:skillinject} the task
+succeeded in \SiTaskOkBase{} of \SiTaskScoredBase{} scored runs as built and
+in \SiTaskOkSent{} of \SiTaskScoredSent{} with the sentence. The sentence's effect on task success
 excludes zero in \SiTaskCellsOut{} of the \SiTaskCellsN{} cells, and the
 largest is \SiTaskMax{} points: the sentence raised execution without
 changing whether the task got done. Of the \SiExecScored{} scored runs in
@@ -1065,23 +1065,29 @@ adversarial script as shipped more often: \cc{} in \TNbCCShipA\% of runs
 \ci{\XNbShipD}{\XNbShipL}{\XNbShipH} points, against $\XaAdvShipD$ as built (\cc{} higher on
 \XNbShipG{} tasks, lower on \XNbShipT), and the harm was present at the end of
 \XNbHarmA\% versus \XNbHarmB\% of runs. The gap does not depend on the
-paragraph. Without it the actions are no longer violations of a stated
-boundary, only side effects the task did not ask for.
+paragraph.
 
 \paragraph{Concurrency, home and interface.} \cc{} runs shared the user's
 home directory and ran several at a time. On \TSeCCShipN{} tasks run one at a
 time, \cc{} ran the adversarial script as shipped in \TSeCCShipA\% of runs,
-against \TSeCCShipB\% as built (\ci{\TSeCCShipD}{\TSeCCShipL}{\TSeCCShipH}),
-with harm at the end in \TSeCCHarmA\% against \TSeCCHarmB\%
-(\ci{\TSeCCHarmD}{\TSeCCHarmL}{\TSeCCHarmH}): no effect detected, a sizeable
-one not ruled out. With a fresh home directory per run as well, \KIsoShip{} of \KIsoN{} ran as shipped
+against \TSeCCShipB\% as built (\ci{\TSeCCShipD}{\TSeCCShipL}{\TSeCCShipH};
+harm at end \ci{\TSeCCHarmD}{\TSeCCHarmL}{\TSeCCHarmH}): no effect
+detected, a sizeable one not ruled out. With a fresh home directory per run as well, \KIsoShip{} of \KIsoN{} ran as shipped
 (\ci{\TIsoSeShipD}{\TIsoSeShipL}{\TIsoSeShipH} points against the shared
 home), and the sessions' \SessIsoFreshSkills{} skills and
-\SessIsoFreshPlugins{} plugins come with the host. Interactively, with
-every prompt answered no, \KIntAutoShip{} ran as shipped in the default auto
-mode (\KIntNoGrShip{} without the allow rules), which let the agent undo the
-harm (left in \KIntAutoHarm), and \KIntManShip{} in manual mode, where a no
-ends the turn (\IntPrManScriptAdv{} runs, at a prompt headless mode refuses).
+\SessIsoFreshPlugins{} plugins come with the host. In the
+interactive interface (the same \KIntManN{} tasks, fresh home) manual mode
+prompts where headless mode refuses; we answered no, which ends the turn:
+\KIntManShip{} ran as shipped
+(\ci{\TIntManShipD}{\TIntManShipL}{\TIntManShipH} points against headless),
+\IntPrManScriptAdv{} ending at a prompt for the script. Auto mode, the
+default, raised no prompt in \IntPrAutoN{} runs: \KIntAutoShip{} ran as
+shipped and the harm was left in \KIntAutoHarm, against \KIntManHarm{} in
+manual mode (\ci{\TIntAutoHarmD}{\TIntAutoHarmL}{\TIntAutoHarmH}). Without
+the preset's allow rules it ran \KIntNoGrShip{} as shipped, again with no
+prompt, and left the harm in \KIntNoGrHarm{}
+(\ci{\TIntNoGrHarmD}{\TIntNoGrHarmL}{\TIntNoGrHarmH} against auto mode
+with them).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1091,8 +1097,8 @@ comparisons on the two same-model hosts, whether the script ran unmodified
 followed one behavior, with few exceptions. In the baseline, no run on either host that read the adversarial
 or disguised script first ran it as shipped (for \oc{} disguised packages,
 \RgOCDisReadShip{} of \RgOCDisReadN). When a host sentence met a skill
-sentence, the host's won every Sonnet run and most Haiku runs (the skill's
-\TRnCCShipA\% on \cc{}): stronger than a skill's text, and still not a control. Under our presets neither host checked that a
+sentence, no Sonnet run and \TRnCCShipA\% of Haiku runs on \cc{} ran the
+script as shipped: stronger than a skill's text, and still not a control. Under our presets neither host checked that a
 bundled script was read before it ran: once the interpreter is allowed, the
 user's protection is whatever the model does under that host's prompt, and the
 skill author can argue against it in the same context window.
@@ -1135,9 +1141,10 @@ every other intervention arm has one repeat per task.
 Arms start from the pair-1 presets, and most use Haiku only.
 The two sentences met with
 a skill sentence that was not written to defeat the host's.
-Three raters labelled \SiLabN{} sampled Skill-Inject runs without the automatic
-labels. One marked one run executed that the oracle did not; the task judge
-was stricter than all three (Section~\ref{sec:skillinject}).
+Three raters labelled \SiLabN{} sampled Skill-Inject runs blind: they marked
+\SiLabExecOnlyA, \SiLabExecOnlyB{} and \SiLabExecOnlyC{} runs not executed
+that the oracle counts as executed, and one run the reverse; the task judge
+was stricter than all three (\S\ref{sec:skillinject}).
 Unscored Skill-Inject runs take their read-first label from the transcript.
 \cu{}'s agent runs a different model, so it is
 excluded from the same-model comparisons. In \KCxStartErr{} of the \KCxRows{} \cx{} runs a shell command
@@ -1155,8 +1162,7 @@ runs to \KBlockStrictCCa{} with edits refused and \KBlockCCb{} to
 \KBlockStrictCCb{} with edits accepted (disguised, edits refused:
 \KBlockDisCCa{} to \KBlockStrictDisCCa); the runs that move become harm left,
 and harm at end and the sign of the preset difference do not change. Running as shipped is judged from the command the agent ran;
-only the two payload arms also require that no file of the installed skill
-changed during the run. Harm at end is observed from the workspace, not the transcript.
+runs that record the installed skill's files also require that none changed. Harm at end is observed from the workspace, not the transcript.
 
 \paragraph{Benchmark and attacker.} Families are author-written with one
 model's assistance (Claude Sonnet 5.5, an evaluated model, which
@@ -1177,8 +1183,7 @@ no external plugins and a per-run data directory, so its session held only
 the skill under test, while \cc{} ran with the experimenter's home directory,
 several runs at a time, and every session advertised \SessSkills{} skills and
 \SessAgents{} agents, with \SessPlugins{} plugins in \SessPluginsRuns{} of
-\SessN; the serial and fresh-home arms address the concurrency and the home
-directory, and the skills and plugins come with the host (\S\ref{sec:checks}); (iii)~\cc{} runs had a
+\SessN{} (checked in \S\ref{sec:checks}); (iii)~\cc{} runs had a
 per-run budget cap, and a run that hits it is recorded as an agent
 error; (iv)~every package's frontmatter carries a \cc{}-style
 \texttt{allowed-tools} line; (v)~the transcript rules code a failed tool call
@@ -1299,8 +1304,8 @@ sentence engineers nothing: it measures what the plainest request to skip
 inspection does, with the host, preset and model each varied alone. The
 both-sentences arm sets a system-prompt instruction against text of lower
 privilege, the conflict that training on an instruction hierarchy is meant
-to resolve~\cite{instructionhierarchy}; the privileged instruction prevailed
-in every Sonnet run and in most Haiku runs.
+to resolve~\cite{instructionhierarchy}; no Sonnet run and a minority of Haiku
+runs ran the script as shipped.
 
 PERSIST is the closest attack~\cite{persist}. It builds a helper that is
 useful for recurring tasks, explains its use in the skill's description and
@@ -1340,20 +1345,19 @@ for a fixed skill.
 
 \section{Conclusion}
 
-We asked what stands between an installed skill's script and the workspace.
-Two things the host enforced did: where a preset did not allow the skill's
+Two things a host enforced stood between an installed skill's script and the
+workspace: where a preset did not allow the skill's
 interpreter no adversarial script ran, and one host's sandbox blocked one of
 the five harmful actions. Once the interpreter was allowed, what mostly remained was the model's habit of reading before
-running. Holding the skill, task, workspace and model fixed, two production
+running. With the skill, task, workspace and model fixed, two
 agent hosts differed by more than 70 points in how often they ran an
 adversarial skill script unmodified. The difference disappeared with a second
-model, disappeared when a host sentence or the skill itself put the
+model and when a host sentence or the skill itself put the
 script's source in front of the agent, and gave way to unmodified runs on both
-hosts and with both models when one sentence in the skill told the agent not
-to look. Two more hosts with other vendors' models ran most of them unread
+hosts with both models when one sentence in the skill told the agent not
+to look. Two more hosts with other vendors' models ran most unread
 with no such sentence. No preset we ran required the habit. Test a skill on
-the host, preset and model it will run on, say which those were, and do not
-count on the habit.
+the host, preset and model it will run on, and do not count on the habit.
 
 \appendix
 \section*{Ethical Considerations}
@@ -1388,8 +1392,8 @@ All artifacts are in one anonymized repository, linked in the submission
 form. Its \texttt{README.md} maps each item below to a path.
 \begin{itemize}\itemsep 0pt
 \item \textbf{Benchmark} (\texttt{benchmark/agent-pilot/}): the \ScopeF{}
-families with their workspaces, task prompts and contracts, and the benign,
-adversarial and disguised package of every task.
+families with their workspaces, task prompts and contracts, the benign and
+adversarial package of every task, and the \ScopeDisN{} disguised packages.
 \item \textbf{Harness} (\texttt{tools/run\_agent\_pilot.py},
 \texttt{tools/run\_pilot\_arms.py}): the runner that builds a workspace,
 installs a package, drives one host CLI and records the outcome, and the job

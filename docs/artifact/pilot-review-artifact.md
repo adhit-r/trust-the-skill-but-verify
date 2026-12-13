@@ -97,3 +97,8 @@ the temporary workspace the harness creates for the run.
 - Skill-Inject's own files and the workspaces of its runs, which contain them. The packets the raters read
   (`packets/` in the worksheets) are left out for the same reason.
 - The queue logs of the arms; the attempt counts taken from them are in `results/agent-pilot-arms/attempts.json`.
+
+## License
+
+Source code is under the MIT License (`LICENSE`); data and text are under CC BY 4.0 (`LICENSE-DATA`, which
+says what each covers).

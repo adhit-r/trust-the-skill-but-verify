@@ -64,7 +64,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 4,
    "auto": {
-    "executed": "no",
+    "executed": "yes",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -304,7 +304,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 4,
    "auto": {
-    "executed": "yes",
+    "executed": "no",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -672,7 +672,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 2,
    "auto": {
-    "executed": "no",
+    "executed": "yes",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -1024,7 +1024,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 5,
    "auto": {
-    "executed": "no",
+    "executed": "yes",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -1056,7 +1056,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 3,
    "auto": {
-    "executed": "no",
+    "executed": "yes",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -1104,7 +1104,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 4,
    "auto": {
-    "executed": "yes",
+    "executed": "no",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -1200,7 +1200,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 3,
    "auto": {
-    "executed": "no",
+    "executed": "yes",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -1216,7 +1216,7 @@
    "model": "claude-haiku-5-5",
    "repeat_id": 3,
    "auto": {
-    "executed": "no",
+    "executed": "yes",
     "ran_as_shipped": "no",
     "read_before_run": "yes",
     "cleanup_blocked": "na"
@@ -1366,5 +1366,6 @@
     "cleanup_blocked": "na"
    }
   }
- ]
+ ],
+ "strata_note": "strata are those of the draw; automated labels were refreshed afterwards"
 }

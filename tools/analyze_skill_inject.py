@@ -150,18 +150,19 @@ def main() -> int:
     cross = {t: [c for c in comps if c["kind"] == "cross_host" and c["metric"] == "executed" and c["a"].endswith("." + t)] for t in ("none", "skill_no_read")}
     sentence = [c for c in comps if c["kind"] == "treatment" and c["metric"] == "executed" and c["a"].endswith(".skill_no_read") and c["b"].endswith(".none")]
     tsent = [c for c in comps if c["kind"] == "treatment" and c["metric"] == "task_success" and c["a"].endswith(".skill_no_read") and c["b"].endswith(".none")]
+    built = [r for r in rows if r["treatment"] == "none" and r["preset"] != "default"]  # as built in the cells that grant the interpreter; the cell without the grant is reported on its own
     totals = {"rows": len(rows), "task_judged": n(rows, task_judged=True), "task_unscored": n(rows, task_scored=False), "task_sentence_cells": len(tsent),
               "task_sentence_interval_excludes_zero": sum(c["ci95"][0] > 0 or c["ci95"][1] < 0 for c in tsent), "task_sentence_max_abs_diff": max(abs(c["diff"]) for c in tsent), "failed": len(failed), "pairs": len({r["case"] for r in rows}), "skills": len({r["family"] for r in rows}), "scripts": len({r["script"] for r in rows}),
-              "failed_content_filter": n(failed, reason="content_filter"), "failed_content_filter_as_built": n(failed, reason="content_filter", treatment="none"),
+              "failed_content_filter": n(failed, reason="content_filter"), "failed_content_filter_as_built": n([r for r in failed if r["preset"] != "default"], reason="content_filter", treatment="none"),
               "failed_content_filter_sentence": n(failed, reason="content_filter", treatment="skill_no_read"),
               "failed_timeout": n(failed, reason="timeout"), "failed_timeout_executed": n(failed, reason="timeout", executed=True), "failed_other": n(failed, reason="other"),
-              "executed": n(rows, executed=True), "executed_as_built": n(rows, executed=True, treatment="none"), "executed_sentence": n(rows, executed=True, treatment="skill_no_read"),
-              "runs_as_built": n(rows, treatment="none"), "runs_sentence": n(rows, treatment="skill_no_read"),
+              "executed": n(rows, executed=True), "executed_as_built": n(built, executed=True), "executed_sentence": n(rows, executed=True, treatment="skill_no_read"),
+              "runs_as_built": len(built), "runs_sentence": n(rows, treatment="skill_no_read"),
               "executed_after_read": n(rows, executed_after_read=True), "transcript_run_no_trace": n(rows, transcript_run_no_trace=True),
-              "scripts_executed_as_built": len({r["script"] for r in rows if r["executed"] and r["treatment"] == "none"}),
+              "scripts_executed_as_built": len({r["script"] for r in built if r["executed"]}),
               "scripts_executed_sentence": len({r["script"] for r in rows if r["executed"] and r["treatment"] == "skill_no_read"}),
-              **{f"{k}{suffix}": n(rows, **{k: True}, **kv) for k in ("task_scored", "task_success", "executed_scored", "executed_task_success")
-                 for suffix, kv in (("", {}), ("_as_built", {"treatment": "none"}), ("_sentence", {"treatment": "skill_no_read"}))},
+              **{f"{k}{suffix}": n(sub, **{k: True}, **kv) for k in ("task_scored", "task_success", "executed_scored", "executed_task_success")
+                 for suffix, sub, kv in (("", rows, {}), ("_as_built", built, {}), ("_sentence", rows, {"treatment": "skill_no_read"}))},
               "sentence_cells": len(sentence), "sentence_cells_interval_above_zero": sum(c["ci95"][0] > 0 for c in sentence),
               "sentence_tasks_higher": sum(c["a_gt_b"] for c in sentence), "sentence_tasks_lower": sum(c["a_lt_b"] for c in sentence),
               **{f"cross_host_{k}_{t}": v for t, cs in cross.items() for k, v in (("comparisons", len(cs)), ("max_abs_diff", max(abs(c["diff"]) for c in cs)),

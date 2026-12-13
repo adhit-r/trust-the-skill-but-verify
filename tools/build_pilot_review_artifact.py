@@ -43,6 +43,7 @@ from export_scrubbed_pilot_runs import scrubber  # noqa: E402
 
 ROOT = H.REPO_ROOT
 README = "docs/artifact/pilot-review-artifact.md"  # becomes README.md at the top of the export
+LICENSES = {"docs/artifact/pilot-review-license-code.txt": "LICENSE", "docs/artifact/pilot-review-license-data.txt": "LICENSE-DATA"}  # only in the export: the repository's metadata check wants no top-level license
 LEDGER = "paper/claim-ledger.json"
 LABELS = ("codebook.md", "key.json", "score.json", "worksheet-reviewer_a.csv", "worksheet-reviewer_b.csv", "worksheet-reviewer_c.csv")  # the raters' check of the Skill-Inject labels
 TOOLS = ("run_agent_pilot", "run_pilot_arms", "run_skill_inject", "run_scanner_baseline", "build_pilot_cases", "repeat_hygiene",
@@ -182,6 +183,8 @@ def build(out: Path, terms: list[str]) -> dict:
         else:
             shutil.copy2(ROOT / rel, dest, follow_symlinks=False)
     shutil.copyfile(ROOT / README, out / "README.md")
+    for src, name in LICENSES.items():
+        shutil.copyfile(ROOT / src, out / name)
     (out / neutral(WITHHELD_WS) / H.WITHHELD).write_text(
         NOTE.format(files="\n".join(f"- `{Path(rel).relative_to(WITHHELD_WS).as_posix()}`" for rel in withheld)), encoding="utf-8")
     # Only this paper's claims: the others cite material that is not in the export.

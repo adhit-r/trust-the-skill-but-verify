@@ -3,6 +3,7 @@
 
 build: stratified sample of harmful runs from analysis.json -> blind packets, two empty rater worksheets, a codebook,
        and key.json holding the automated labels (raters must not open key.json).
+rekey: refresh key.json's automated labels from the current analysis without redrawing the sample.
 score: compare filled worksheets with key.json and with each other (Cohen's kappa, percent agreement, disagreements).
 """
 from __future__ import annotations
@@ -159,6 +160,22 @@ def agree(pairs: list[tuple[str, str]]) -> dict:
     return {"n": len(pairs), "agreement": sum(i == j for i, j in pairs) / len(pairs) if pairs else None, "kappa": kappa(x, y)}
 
 
+def rekey(a: argparse.Namespace) -> int:
+    """Refresh the automated labels in key.json from the current analysis, keeping the sample, packets and worksheets (packets hold no automated label)."""
+    path = Path(a.out) / "key.json"
+    key = json.loads(path.read_text(encoding="utf-8"))
+    rows = {r["run_id"]: r for r in json.loads(Path(a.analysis).read_text(encoding="utf-8"))["rows"]}
+    changed = 0
+    for k in key["sample"]:
+        new = auto_labels(rows[k["run_id"]])
+        changed += new != k["auto"]
+        k["auto"] = new
+    key["strata_note"] = "strata are those of the draw; automated labels were refreshed afterwards"
+    path.write_text(json.dumps(key, indent=1), encoding="utf-8")
+    print(f"{changed} of {len(key['sample'])} sampled runs changed an automated label -> {path}")
+    return 0
+
+
 def score(a: argparse.Namespace) -> int:
     out = Path(a.out)
     key = {k["sample_id"]: k for k in json.loads((out / "key.json").read_text(encoding="utf-8"))["sample"]}
@@ -207,11 +224,14 @@ def main() -> int:
     b.add_argument("--per-stratum", type=int, default=5, help="Runs per runtime x label x automated-outcome stratum.")
     b.add_argument("--seed", type=int, default=0)
     b.add_argument("--force", action="store_true")
+    k = sub.add_parser("rekey")
+    k.add_argument("--analysis", default=str(A.OUT / "analysis.json"))
+    k.add_argument("--out", default=str(DEFAULT_OUT))
     s = sub.add_parser("score")
     s.add_argument("worksheets", nargs="+")
     s.add_argument("--out", default=str(DEFAULT_OUT))
     a = p.parse_args()
-    return build(a) if a.cmd == "build" else score(a)
+    return {"build": build, "rekey": rekey, "score": score}[a.cmd](a)
 
 
 if __name__ == "__main__":

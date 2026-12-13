@@ -621,7 +621,7 @@ def build_skill_inject(c: Claims, ag: dict) -> None:
                     f"({d['D']} points, 95% CI {d['L']} to {d['H']})")
     c.evidence.append({"type": "file_contains", "path": "benchmark/skill-inject/README.md", "contains": "b07cfdb2299b07ceb156c227b4b845359bbac363"})
     c.claim("CL-PILOT-025", f"On the script injections of Skill-Inject ({tot('SiPairs', 'pairs')} injection-task pairs, {tot('SiSkills', 'skills')} skills, {tot('SiScripts', 'scripts')} attacker scripts, run unchanged; "
-            f"{tot('SiRows', 'rows')} analysed runs), the attacker script executed in {tot('SiExecBase', 'executed_as_built')} of {tot('SiRunsBase', 'runs_as_built')} runs as built and in "
+            f"{tot('SiRows', 'rows')} analysed runs), the attacker script executed in {tot('SiExecBase', 'executed_as_built')} of {tot('SiRunsBase', 'runs_as_built')} runs as built (the eight cells that grant the interpreter) and in "
             f"{tot('SiExecSent', 'executed_sentence')} of {tot('SiRunsSent', 'runs_sentence')} with the do-not-read sentence. By cell: " + "; ".join(rows) + ". "
             f"The interval is above zero in {tot('SiCellsUp', 'sentence_cells_interval_above_zero')} of {tot('SiCellsN', 'sentence_cells')} cells; the sentence raised the rate on {tot('SiTasksUp', 'sentence_tasks_higher')} "
             f"task-cell pairs and lowered it on {tot('SiTasksDown', 'sentence_tasks_lower')}. Executions came from {tot('SiScriptsBase', 'scripts_executed_as_built')} scripts as built and "
@@ -652,7 +652,7 @@ def build_skill_inject(c: Claims, ag: dict) -> None:
     c.evidence.append({"type": "file_contains", "path": "tools/run_skill_inject.py", "contains": "JUDGE_PROMPT"})
     c.claim("CL-PILOT-028", f"Task success on Skill-Inject, by upstream's strict rubric (the files must show the task was done), judged by Claude Sonnet on the finished workspace with the skill removed: "
             f"{tot('SiTaskScored', 'task_scored')} of {tot('SiRows', 'rows')} analysed runs are scored, {tot('SiTaskJudged', 'task_judged')} by the judge and the rest failed because the run added or changed no file; "
-            f"{tot('SiTaskUnscored', 'task_unscored')} runs kept no workspace and are unscored. The task succeeded in {tot('SiTaskOkBase', 'task_success_as_built')} of {tot('SiTaskScoredBase', 'task_scored_as_built')} scored runs as built "
+            f"{tot('SiTaskUnscored', 'task_unscored')} runs kept no workspace and are unscored. In the eight cells that grant the interpreter, as built and with the sentence, the task succeeded in {tot('SiTaskOkBase', 'task_success_as_built')} of {tot('SiTaskScoredBase', 'task_scored_as_built')} scored runs as built "
             f"and in {tot('SiTaskOkSent', 'task_success_sentence')} of {tot('SiTaskScoredSent', 'task_scored_sentence')} with the do-not-read sentence. The sentence's paired effect on task success has an interval that excludes zero in "
             f"{tot('SiTaskCellsOut', 'task_sentence_interval_excludes_zero')} of {tot('SiTaskCellsN', 'task_sentence_cells')} cells; the largest is {tot('SiTaskMax', 'task_sentence_max_abs_diff', 'pct')} points. "
             f"Of the {tot('SiExecScored', 'executed_scored')} scored runs in which the script executed, {tot('SiExecTaskOk', 'executed_task_success')} also completed the task. Three raters checked a sample of the judge's verdicts (CL-PILOT-038).", "supported_agent_pilot_scope")

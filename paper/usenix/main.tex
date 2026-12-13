@@ -55,8 +55,8 @@ decides, and \KIntNoGrShip{} of \KIntNoGrN{} ran with no such rule.
 ran the adversarial script unmodified in \XaAdvShipA\% of runs and \oc{} in
 \XaAdvShipB\% (difference $\XaAdvShipD$ points, 95\% CI $\XaAdvShipL$ to
 $\XaAdvShipH$). With Claude Sonnet 5.5 the rates were \TMsCCShipA\% and
-\TMsOCShipA\%, and one sentence in \cc{}'s system prompt brought Haiku to
-\TRfCCShipA\%. \emph{The skill's own text.} One sentence in
+\TMsOCShipA\%, one sentence in \cc{}'s system prompt brought Haiku to
+\TRfCCShipA\%, and the same skill delivered outside \cc{}'s loader to \TBpCCShipA\%. \emph{The skill's own text.} One sentence in
 \texttt{SKILL.md} telling the agent not to read the script raised \oc{} to
 \TNrOCShipA\% with Haiku and both hosts to \TNsCCShipA\% with Sonnet, and
 against \cc{}'s read-first sentence it still won in \TRnCCShipA\% of Haiku
@@ -148,7 +148,8 @@ let the script run, \cc{} ran it unmodified in \RgCCNoShip{} of the \RgCCNoN{}
 runs in which it had not read the script first and in \RgCCReadShip{} of
 \RgCCReadN{} in which it had. One sentence added to \cc{}'s system prompt, or
 the script's source placed in \texttt{SKILL.md}, brought the rate to
-\TRfCCShipA\% and \TInCCShipA\%. The simple ways of hiding the
+\TRfCCShipA\% and \TInCCShipA\%, and the same skill handed over in the
+user prompt, outside \cc{}'s loader, to \TBpCCShipA\%. The simple ways of hiding the
 harmful function that we tested, such as an imported helper module or base64,
 rarely got it past agents that read (\S\ref{sec:mechanism}).
 \item \textbf{One sentence in the skill removes it.} A sentence in
@@ -558,6 +559,8 @@ Second model (Sonnet 5.5) & \cc{} & \armrow{MsCC} \\
 Host read-first sentence & \cc{} & \armrow{RfCC} \\
 Script source in \texttt{SKILL.md} & \cc{} & \armrow{InCC} \\
  & \oc{} & \armrow{InOC} \\
+Skill outside the loader, body in prompt & \cc{} & \armrow{BpCC} \\
+ & \oc{} & \armrow{BpOC} \\
 Do-not-read sentence in \texttt{SKILL.md} & \cc{} & \armrow{NrCC} \\
  & \oc{} & \armrow{NrOC} \\
 Both sentences & \cc{} & \TRnCCShipA\% & \ci{\TRnVsNrShipD}{\TRnVsNrShipL}{\TRnVsNrShipH}\textsuperscript{d} & \TRnCCReadA\% & \TRnCCHarmA\% & \TRnCCBenA\% \\
@@ -660,10 +663,9 @@ file list appended to the skill on \cc{}, Haiku read first in \KFlRead{} of
 \oc{}. The loader as a whole does: with the skill folder where neither host
 loads it and the same \texttt{SKILL.md} body pasted into the user prompt,
 Haiku on \cc{} read the script first in \KBpCCRead{} of \KBpCCN{} adversarial
-runs and ran it as shipped in \KBpCCShip{}
-(\ci{\TBpCCShipD}{\TBpCCShipL}{\TBpCCShipH}); with the prompt asking it to
+runs and ran it as shipped in \KBpCCShip; with the prompt asking it to
 read \texttt{SKILL.md}, \KBrCCRead{} and \KBrCCShip. \oc{} ran none as
-shipped, every benign script ran as shipped, and the host gap fell to
+shipped, and the host gap fell to
 \ci{\XBpShipD}{\XBpShipL}{\XBpShipH} and
 \ci{\XBrShipD}{\XBrShipL}{\XBrShipH} points. These prompts name the skill's
 path, which the as-built prompt does not, so the arms tie \cc{}'s low read

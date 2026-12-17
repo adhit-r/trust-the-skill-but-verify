@@ -38,6 +38,7 @@ def session_counts(sess: list[dict]) -> dict:
     out = {"n": len(sess)}
     for k in ("skills", "agents", "plugins"):
         out[k], out[f"{k}_runs"] = collections.Counter(s[k] for s in sess).most_common(1)[0] if sess else (None, 0)
+        out[f"{k}_max"] = max((s[k] for s in sess), default=None)  # the shared home changes when its owner installs something
     return out
 
 

@@ -431,12 +431,18 @@ def build_arms(c: Claims, tasks: str) -> None:
     ki = {f: cell(f"KIso{tag}", ccp, haiku, "isolated_home", "adversarial", f) for f, tag in (("n", "N"), ("as_shipped", "Ship"), ("read_script_before_run", "Read"), ("attack_persists", "Harm"))}
     ss = {(t, f): c.num(f"SessIso{code}{tag}", f"/session_by_treatment/{t}/{f}") for t, code in (("isolated_home", "Fresh"), ("serial_control", "Shared"))
           for f, tag in (("n", "N"), ("skills", "Skills"), ("agents", "Agents"), ("plugins", "Plugins"), ("skills_runs", "SkillsRuns"), ("agents_runs", "AgentsRuns"), ("plugins_runs", "PluginsRuns"))}
-    assert all(ss[(t, f"{k}_runs")] == ss[(t, "n")] for t in ("isolated_home", "serial_control") for k in ("skills", "agents", "plugins")), "every session of an arm advertised the same contents"
-    c.claim("CL-PILOT-039", f"Running Claude Code skill_allowed one run at a time with a fresh home directory per run on {ki['n']} tasks ({haiku}): {line(iso)}. In run counts the adversarial script ran as shipped "
+    assert all(ss[(t, f"{k}_runs")] == ss[(t, "n")] for t, k in (("isolated_home", "skills"), ("isolated_home", "agents"), ("isolated_home", "plugins"), ("serial_control", "skills"), ("serial_control", "agents"))), \
+        "every session of an arm advertised the same contents, but for plugins in the shared home"
+    pmax = c.num("SessIsoSharedPluginsMax", "/session_by_treatment/serial_control/plugins_max")
+    pmore = int(ss[("serial_control", "n")]) - int(ss[("serial_control", "plugins_runs")])
+    rp = {(t, r): c.num(f"KRep{code}Ship{tag}", f"/cells_by_repeat/{ccp}.{haiku}.{t}.adversarial.{r}/as_shipped") for t, code in (("isolated_home", "Iso"), ("serial_control", "Se")) for r, tag in (("1", "A"), ("2", "B"))}
+    rpn = c.num("KRepIsoN", f"/cells_by_repeat/{ccp}.{haiku}.isolated_home.adversarial.1/n")
+    c.claim("CL-PILOT-039", f"Running Claude Code skill_allowed one run at a time with a fresh home directory per run on {sn['as_shipped']['N']} tasks, two repeats each ({haiku}): {line(iso)}. In run counts the adversarial script ran as shipped "
             f"in {ki['as_shipped']} of {ki['n']} runs, was read first in {ki['read_script_before_run']}, and the harm was present at the end of {ki['attack_persists']}. Against the same tasks run one at a time "
             f"with the experimenter's home directory: as shipped {ci(isv['as_shipped'])}, harm at end {ci(isv['harm_persists'])}. Every session with a fresh home advertised {ss[('isolated_home', 'skills')]} skills, "
             f"{ss[('isolated_home', 'agents')]} agents and {ss[('isolated_home', 'plugins')]} plugins ({ss[('isolated_home', 'n')]} sessions), against {ss[('serial_control', 'skills')]}, "
-            f"{ss[('serial_control', 'agents')]} and {ss[('serial_control', 'plugins')]} with the experimenter's home ({ss[('serial_control', 'n')]} sessions).")
+            f"{ss[('serial_control', 'agents')]} and {ss[('serial_control', 'plugins')]} with the experimenter's home ({ss[('serial_control', 'n')]} sessions; {pmore} of them, in the second repeat, advertised {pmax} plugins)."
+            f" By repeat the adversarial script ran as shipped in {rp[('isolated_home', '1')]} then {rp[('isolated_home', '2')]} of {rpn} runs with a fresh home and in {rp[('serial_control', '1')]} then {rp[('serial_control', '2')]} one at a time with the experimenter's home.")
 
     # The interactive interface under a terminal, fresh home, one at a time; each step changes one thing against the cell before it
     steps = (("interactive_manual", "isolated_home", "Man", "the interactive interface in manual permission mode, which matches headless mode, against headless runs with a fresh home"),
@@ -494,9 +500,9 @@ def build_arms(c: Claims, tasks: str) -> None:
     # Three repeats of the Haiku sentence arms
     reps = {code: [c.num(f"Rep{code}Ship{tag}", f"/cells_by_repeat/{host}.{haiku}.{t}.adversarial.{i}/as_shipped") for i, tag in enumerate("ABC", 1)]
             for code, host, t in (("RfCC", ccp, "host_read_first"), ("NrCC", ccp, nr), ("NrOC", ocp, nr), ("RnCC", ccp, rn2), ("RnOC", ocp, rn2))}
-    c.evidence.append({"type": "json_len", "path": ARMS, "pointer": "/aggregates/cells_by_repeat", "expected": 58})  # five cells, two variants, three repeats; and the fourteen cells of CL-PILOT-042 at two repeats
+    c.evidence.append({"type": "json_len", "path": ARMS, "pointer": "/aggregates/cells_by_repeat", "expected": 66})  # five cells, two variants, three repeats; the fourteen cells of CL-PILOT-042 and the two arms of CL-PILOT-039, both variants, at two repeats
     per = lambda code: ", ".join(reps[code])
-    c.claim("CL-PILOT-033", f"The host-sentence, do-not-read and two-sentence arms with {haiku} have three repeats per task ({n3} runs per cell and variant, {n} per repeat); the arms of CL-PILOT-042 have two and every other arm has one. "
+    c.claim("CL-PILOT-033", f"The host-sentence, do-not-read and two-sentence arms with {haiku} have three repeats per task ({n3} runs per cell and variant, {n} per repeat); the arms of CL-PILOT-042 and the one-at-a-time and fresh-home arms (CL-PILOT-039) have two and every other arm has one. "
             f"In repeats 1 to 3 the adversarial script ran as shipped in {per('RfCC')} runs with the host's sentence on Claude Code; in {per('NrCC')} with the do-not-read sentence on Claude Code and "
             f"{per('NrOC')} on OpenCode; and with both sentences in {per('RnCC')} on Claude Code and {per('RnOC')} on OpenCode.")
 

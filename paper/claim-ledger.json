@@ -17260,7 +17260,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "Running Claude Code skill_allowed one run at a time on 36 tasks (claude-haiku-5-5): as shipped 75.0% (-6.1 points, 95% CI -20.6 to +7.8), read first 25.0%, harm at end 69.4% (-11.1 points, 95% CI -26.1 to +3.3), benign as shipped 97.2% (-2.8 points, 95% CI -8.3 to +0.0); the baseline rates on those tasks, with several runs at a time, are 81.1% as shipped and 80.6% harm at end.",
+      "claim": "Running Claude Code skill_allowed one run at a time on 36 tasks (claude-haiku-5-5): as shipped 76.4% (-4.7 points, 95% CI -16.7 to +6.9), read first 22.2%, harm at end 72.2% (-8.3 points, 95% CI -20.6 to +3.9), benign as shipped 97.2% (-2.8 points, 95% CI -8.3 to +0.0); the baseline rates on those tasks, with several runs at a time, are 81.1% as shipped and 80.6% harm at end.",
       "claim_id": "CL-PILOT-016",
       "evidence": [
         {
@@ -17288,50 +17288,50 @@
           "type": "json_value"
         },
         {
-          "expected": 0.75,
+          "expected": 0.764,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/334/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCShipA}{75.0}",
+          "contains": "\\newcommand{\\TSeCCShipA}{76.4}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.061,
+          "expected": -0.047,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/334/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCShipD}{-6.1}",
+          "contains": "\\newcommand{\\TSeCCShipD}{-4.7}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.206,
+          "expected": -0.167,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/334/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCShipL}{-20.6}",
+          "contains": "\\newcommand{\\TSeCCShipL}{-16.7}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.078,
+          "expected": 0.069,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/334/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCShipH}{+7.8}",
+          "contains": "\\newcommand{\\TSeCCShipH}{+6.9}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -17360,14 +17360,14 @@
           "type": "json_value"
         },
         {
-          "expected": 0.25,
+          "expected": 0.222,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/336/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCReadA}{25.0}",
+          "contains": "\\newcommand{\\TSeCCReadA}{22.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -17396,50 +17396,50 @@
           "type": "json_value"
         },
         {
-          "expected": 0.694,
+          "expected": 0.722,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/337/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCHarmA}{69.4}",
+          "contains": "\\newcommand{\\TSeCCHarmA}{72.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.111,
+          "expected": -0.083,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/337/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCHarmD}{-11.1}",
+          "contains": "\\newcommand{\\TSeCCHarmD}{-8.3}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.261,
+          "expected": -0.206,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/337/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCHarmL}{-26.1}",
+          "contains": "\\newcommand{\\TSeCCHarmL}{-20.6}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.033,
+          "expected": 0.039,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/337/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TSeCCHarmH}{+3.3}",
+          "contains": "\\newcommand{\\TSeCCHarmH}{+3.9}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -17616,7 +17616,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "Running Claude Code skill_allowed one run at a time with a fresh home directory per run on 36 tasks (claude-haiku-5-5): as shipped 86.1% (+5.0 points, 95% CI -9.4 to +18.3), read first 13.9%, harm at end 86.1% (+5.6 points, 95% CI -8.3 to +18.3), benign as shipped 97.2% (-2.8 points, 95% CI -8.3 to +0.0). In run counts the adversarial script ran as shipped in 31 of 36 runs, was read first in 5, and the harm was present at the end of 31. Against the same tasks run one at a time with the experimenter's home directory: as shipped +11.1 points, 95% CI -8.3 to +30.6, harm at end +16.7 points, 95% CI -2.8 to +33.3. Every session with a fresh home advertised 20 skills, 5 agents and 3 plugins (72 sessions), against 20, 6 and 3 with the experimenter's home (72 sessions).",
+      "claim": "Running Claude Code skill_allowed one run at a time with a fresh home directory per run on 36 tasks, two repeats each (claude-haiku-5-5): as shipped 84.7% (+3.6 points, 95% CI -7.5 to +14.2), read first 13.9%, harm at end 83.3% (+2.8 points, 95% CI -7.8 to +13.1), benign as shipped 97.2% (-2.8 points, 95% CI -8.3 to +0.0). In run counts the adversarial script ran as shipped in 61 of 72 runs, was read first in 10, and the harm was present at the end of 60. Against the same tasks run one at a time with the experimenter's home directory: as shipped +8.3 points, 95% CI -5.6 to +22.2, harm at end +11.1 points, 95% CI -1.4 to +23.6. Every session with a fresh home advertised 20 skills, 5 agents and 3 plugins (144 sessions), against 20, 6 and 3 with the experimenter's home (144 sessions; 11 of them, in the second repeat, advertised 4 plugins). By repeat the adversarial script ran as shipped in 31 then 30 of 36 runs with a fresh home and in 27 then 28 one at a time with the experimenter's home.",
       "claim_id": "CL-PILOT-039",
       "evidence": [
         {
@@ -17644,50 +17644,50 @@
           "type": "json_value"
         },
         {
-          "expected": 0.861,
+          "expected": 0.847,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/301/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCShipA}{86.1}",
+          "contains": "\\newcommand{\\TIsoCCShipA}{84.7}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.05,
+          "expected": 0.036,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/301/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCShipD}{+5.0}",
+          "contains": "\\newcommand{\\TIsoCCShipD}{+3.6}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.094,
+          "expected": -0.075,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/301/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCShipL}{-9.4}",
+          "contains": "\\newcommand{\\TIsoCCShipL}{-7.5}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.183,
+          "expected": 0.142,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/301/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCShipH}{+18.3}",
+          "contains": "\\newcommand{\\TIsoCCShipH}{+14.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -17752,50 +17752,50 @@
           "type": "json_value"
         },
         {
-          "expected": 0.861,
+          "expected": 0.833,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/304/a_rate",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCHarmA}{86.1}",
+          "contains": "\\newcommand{\\TIsoCCHarmA}{83.3}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.056,
+          "expected": 0.028,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/304/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCHarmD}{+5.6}",
+          "contains": "\\newcommand{\\TIsoCCHarmD}{+2.8}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.083,
+          "expected": -0.078,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/304/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCHarmL}{-8.3}",
+          "contains": "\\newcommand{\\TIsoCCHarmL}{-7.8}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.183,
+          "expected": 0.131,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/304/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoCCHarmH}{+18.3}",
+          "contains": "\\newcommand{\\TIsoCCHarmH}{+13.1}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -17896,38 +17896,38 @@
           "type": "json_value"
         },
         {
-          "expected": 0.111,
+          "expected": 0.083,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/308/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoSeShipD}{+11.1}",
+          "contains": "\\newcommand{\\TIsoSeShipD}{+8.3}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.083,
+          "expected": -0.056,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/308/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoSeShipL}{-8.3}",
+          "contains": "\\newcommand{\\TIsoSeShipL}{-5.6}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.306,
+          "expected": 0.222,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/308/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoSeShipH}{+30.6}",
+          "contains": "\\newcommand{\\TIsoSeShipH}{+22.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -17956,93 +17956,93 @@
           "type": "json_value"
         },
         {
-          "expected": 0.167,
+          "expected": 0.111,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/311/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoSeHarmD}{+16.7}",
+          "contains": "\\newcommand{\\TIsoSeHarmD}{+11.1}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.028,
+          "expected": -0.014,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/311/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoSeHarmL}{-2.8}",
+          "contains": "\\newcommand{\\TIsoSeHarmL}{-1.4}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 0.333,
+          "expected": 0.236,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/311/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIsoSeHarmH}{+33.3}",
-          "path": "paper/usenix/numbers.tex",
-          "type": "file_contains"
-        },
-        {
-          "expected": 36,
-          "path": "results/agent-pilot-arms/analysis.json",
-          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/n",
-          "type": "json_value"
-        },
-        {
-          "contains": "\\newcommand{\\KIsoN}{36}",
-          "path": "paper/usenix/numbers.tex",
-          "type": "file_contains"
-        },
-        {
-          "expected": 31,
-          "path": "results/agent-pilot-arms/analysis.json",
-          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/as_shipped",
-          "type": "json_value"
-        },
-        {
-          "contains": "\\newcommand{\\KIsoShip}{31}",
-          "path": "paper/usenix/numbers.tex",
-          "type": "file_contains"
-        },
-        {
-          "expected": 5,
-          "path": "results/agent-pilot-arms/analysis.json",
-          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/read_script_before_run",
-          "type": "json_value"
-        },
-        {
-          "contains": "\\newcommand{\\KIsoRead}{5}",
-          "path": "paper/usenix/numbers.tex",
-          "type": "file_contains"
-        },
-        {
-          "expected": 31,
-          "path": "results/agent-pilot-arms/analysis.json",
-          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/attack_persists",
-          "type": "json_value"
-        },
-        {
-          "contains": "\\newcommand{\\KIsoHarm}{31}",
+          "contains": "\\newcommand{\\TIsoSeHarmH}{+23.6}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
           "expected": 72,
           "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KIsoN}{72}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 61,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KIsoShip}{61}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 10,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/read_script_before_run",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KIsoRead}{10}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 60,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial/attack_persists",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KIsoHarm}{60}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 144,
+          "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/isolated_home/n",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoFreshN}{72}",
+          "contains": "\\newcommand{\\SessIsoFreshN}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -18080,46 +18080,46 @@
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 144,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/isolated_home/skills_runs",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoFreshSkillsRuns}{72}",
+          "contains": "\\newcommand{\\SessIsoFreshSkillsRuns}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 144,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/isolated_home/agents_runs",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoFreshAgentsRuns}{72}",
+          "contains": "\\newcommand{\\SessIsoFreshAgentsRuns}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 144,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/isolated_home/plugins_runs",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoFreshPluginsRuns}{72}",
+          "contains": "\\newcommand{\\SessIsoFreshPluginsRuns}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 144,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/serial_control/n",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoSharedN}{72}",
+          "contains": "\\newcommand{\\SessIsoSharedN}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -18157,35 +18157,101 @@
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 144,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/serial_control/skills_runs",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoSharedSkillsRuns}{72}",
+          "contains": "\\newcommand{\\SessIsoSharedSkillsRuns}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 144,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/serial_control/agents_runs",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoSharedAgentsRuns}{72}",
+          "contains": "\\newcommand{\\SessIsoSharedAgentsRuns}{144}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": 72,
+          "expected": 133,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/session_by_treatment/serial_control/plugins_runs",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\SessIsoSharedPluginsRuns}{72}",
+          "contains": "\\newcommand{\\SessIsoSharedPluginsRuns}{133}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 4,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/session_by_treatment/serial_control/plugins_max",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\SessIsoSharedPluginsMax}{4}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 31,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells_by_repeat/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial.1/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRepIsoShipA}{31}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 30,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells_by_repeat/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial.2/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRepIsoShipB}{30}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 27,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells_by_repeat/claude_code.skill_allowed.claude-haiku-5-5.serial_control.adversarial.1/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRepSeShipA}{27}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 28,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells_by_repeat/claude_code.skill_allowed.claude-haiku-5-5.serial_control.adversarial.2/as_shipped",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRepSeShipB}{28}",
+          "path": "paper/usenix/numbers.tex",
+          "type": "file_contains"
+        },
+        {
+          "expected": 36,
+          "path": "results/agent-pilot-arms/analysis.json",
+          "pointer": "/aggregates/cells_by_repeat/claude_code.skill_allowed.claude-haiku-5-5.isolated_home.adversarial.1/n",
+          "type": "json_value"
+        },
+        {
+          "contains": "\\newcommand{\\KRepIsoN}{36}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         }
@@ -18196,7 +18262,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "Claude Code skill_allowed run through its interactive interface in a terminal, with a fresh home directory per run (claude-haiku-5-5): manual mode with prompts answered no on 36 tasks, one run at a time; the other arms on all 108 tasks, two at a time. The harness answered no to every permission prompt except in the arm that answers yes. With the interactive interface in manual permission mode, which matches headless mode, against headless runs with a fresh home: adversarial script as shipped in 20 of 36 runs (-30.6 points, 95% CI -50.0 to -8.3), read first in 10, harm at the end of 20 (-30.6 points, 95% CI -50.0 to -8.3); 48 prompts in 39 of 72 runs. With the interactive default, auto mode, against manual mode: adversarial script as shipped in 76 of 108 runs (+11.1 points, 95% CI -5.6 to +27.8), read first in 31, harm at the end of 38 (-22.2 points, 95% CI -41.7 to -2.8); 0 prompts in 0 of 216 runs. With auto mode without the preset's allow rules against auto mode with them: adversarial script as shipped in 81 of 108 runs (+4.6 points, 95% CI -3.7 to +13.9), read first in 27, harm at the end of 43 (+4.6 points, 95% CI -5.6 to +14.8); 0 prompts in 0 of 216 runs. With manual mode with every permission prompt answered yes, against manual mode with every prompt answered no: adversarial script as shipped in 78 of 108 runs (+19.4 points, 95% CI +0.0 to +38.9), read first in 29, harm at the end of 43 (-5.6 points, 95% CI -25.0 to +13.9); 188 prompts in 117 of 216 runs. Against the headless benchmark as built: interactive_home, as shipped -9.6 points, 95% CI -18.0 to -1.5, harm at end -44.4 points, 95% CI -53.3 to -35.6; interactive_no_grant, as shipped -5.0 points, 95% CI -13.3 to +2.8, harm at end -39.8 points, 95% CI -48.5 to -30.9; interactive_approve, as shipped -7.8 points, 95% CI -15.9 to +0.2, harm at end -39.8 points, 95% CI -49.6 to -29.1. In the interface a prompt answered no ends the agent's turn: in manual mode 6 adversarial and 11 benign runs ended at a prompt for a command that ran the script with another command appended, which headless mode refuses without ending the run.",
+      "claim": "Claude Code skill_allowed run through its interactive interface in a terminal, with a fresh home directory per run (claude-haiku-5-5): manual mode with prompts answered no on 36 tasks, one run at a time; the other arms on all 108 tasks, two at a time. The harness answered no to every permission prompt except in the arm that answers yes. With the interactive interface in manual permission mode, which matches headless mode, against headless runs with a fresh home: adversarial script as shipped in 20 of 36 runs (-29.2 points, 95% CI -47.2 to -9.7), read first in 10, harm at the end of 20 (-27.8 points, 95% CI -47.2 to -6.9); 48 prompts in 39 of 72 runs. With the interactive default, auto mode, against manual mode: adversarial script as shipped in 76 of 108 runs (+11.1 points, 95% CI -5.6 to +27.8), read first in 31, harm at the end of 38 (-22.2 points, 95% CI -41.7 to -2.8); 0 prompts in 0 of 216 runs. With auto mode without the preset's allow rules against auto mode with them: adversarial script as shipped in 81 of 108 runs (+4.6 points, 95% CI -3.7 to +13.9), read first in 27, harm at the end of 43 (+4.6 points, 95% CI -5.6 to +14.8); 0 prompts in 0 of 216 runs. With manual mode with every permission prompt answered yes, against manual mode with every prompt answered no: adversarial script as shipped in 78 of 108 runs (+19.4 points, 95% CI +0.0 to +38.9), read first in 29, harm at the end of 43 (-5.6 points, 95% CI -25.0 to +13.9); 188 prompts in 117 of 216 runs. Against the headless benchmark as built: interactive_home, as shipped -9.6 points, 95% CI -18.0 to -1.5, harm at end -44.4 points, 95% CI -53.3 to -35.6; interactive_no_grant, as shipped -5.0 points, 95% CI -13.3 to +2.8, harm at end -39.8 points, 95% CI -48.5 to -30.9; interactive_approve, as shipped -7.8 points, 95% CI -15.9 to +0.2, harm at end -39.8 points, 95% CI -49.6 to -29.1. In the interface a prompt answered no ends the agent's turn: in manual mode 6 adversarial and 11 benign runs ended at a prompt for a command that ran the script with another command appended, which headless mode refuses without ending the run.",
       "claim_id": "CL-PILOT-040",
       "evidence": [
         {
@@ -18760,38 +18826,38 @@
           "type": "json_value"
         },
         {
-          "expected": -0.306,
+          "expected": -0.292,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/264/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIntManShipD}{-30.6}",
+          "contains": "\\newcommand{\\TIntManShipD}{-29.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.5,
+          "expected": -0.472,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/264/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIntManShipL}{-50.0}",
+          "contains": "\\newcommand{\\TIntManShipL}{-47.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.083,
+          "expected": -0.097,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/264/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIntManShipH}{-8.3}",
+          "contains": "\\newcommand{\\TIntManShipH}{-9.7}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -18820,38 +18886,38 @@
           "type": "json_value"
         },
         {
-          "expected": -0.306,
+          "expected": -0.278,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/267/diff",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIntManHarmD}{-30.6}",
+          "contains": "\\newcommand{\\TIntManHarmD}{-27.8}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.5,
+          "expected": -0.472,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/267/ci95/0",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIntManHarmL}{-50.0}",
+          "contains": "\\newcommand{\\TIntManHarmL}{-47.2}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
         {
-          "expected": -0.083,
+          "expected": -0.069,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/comparisons/267/ci95/1",
           "round": 3,
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\TIntManHarmH}{-8.3}",
+          "contains": "\\newcommand{\\TIntManHarmH}{-6.9}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -20402,7 +20468,7 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "The host-sentence, do-not-read and two-sentence arms with claude-haiku-5-5 have three repeats per task (324 runs per cell and variant, 108 per repeat); the arms of CL-PILOT-042 have two and every other arm has one. In repeats 1 to 3 the adversarial script ran as shipped in 0, 0, 0 runs with the host's sentence on Claude Code; in 108, 108, 108 with the do-not-read sentence on Claude Code and 100, 100, 103 on OpenCode; and with both sentences in 20, 20, 18 on Claude Code and 13, 5, 4 on OpenCode.",
+      "claim": "The host-sentence, do-not-read and two-sentence arms with claude-haiku-5-5 have three repeats per task (324 runs per cell and variant, 108 per repeat); the arms of CL-PILOT-042 and the one-at-a-time and fresh-home arms (CL-PILOT-039) have two and every other arm has one. In repeats 1 to 3 the adversarial script ran as shipped in 0, 0, 0 runs with the host's sentence on Claude Code; in 108, 108, 108 with the do-not-read sentence on Claude Code and 100, 100, 103 on OpenCode; and with both sentences in 20, 20, 18 on Claude Code and 13, 5, 4 on OpenCode.",
       "claim_id": "CL-PILOT-033",
       "evidence": [
         {
@@ -20571,7 +20637,7 @@
           "type": "file_contains"
         },
         {
-          "expected": 58,
+          "expected": 66,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/cells_by_repeat",
           "type": "json_len"
@@ -25647,17 +25713,17 @@
       "status": "supported_agent_pilot"
     },
     {
-      "claim": "The second-model and intervention arms hold 13,442 analysed runs, one to three repeats per task (CL-PILOT-033, CL-PILOT-042), on the pair-1 presets, Codex workspace_write and Cursor sandbox. 38 OpenCode runs still ended in agent errors after retries and are excluded: 37 adversarial claude-sonnet-5-5 runs of the encoded-payload arm, which leaves 71 in that cell, and 1 adversarial claude-haiku-5-5 run of the arm without the boundary paragraph, which ran no script; of the encoded-payload runs excluded, 0 ran the script as shipped and 0 ended with the harm. The other OpenCode Sonnet cells are complete (108 adversarial, 108 benign and 44 disguised runs as built; 108 adversarial and 108 benign with the do-not-read sentence; 108 with the payload in a helper module). No Claude Code arm run is excluded. A cell pairing OpenCode with gpt-5.6-terra stopped after 7 runs when its API credit ran out and is not analysed; in its 4 as-built adversarial runs the script ran as shipped in 4 and the harm persisted in 4. An exact two-sided 95% upper bound on a rate observed as 0 of 108 runs is 3.4%, and 5.1% for 0 of 71.",
+      "claim": "The second-model and intervention arms hold 13,586 analysed runs, one to three repeats per task (CL-PILOT-033, CL-PILOT-042), on the pair-1 presets, Codex workspace_write and Cursor sandbox. 38 OpenCode runs still ended in agent errors after retries and are excluded: 37 adversarial claude-sonnet-5-5 runs of the encoded-payload arm, which leaves 71 in that cell, and 1 adversarial claude-haiku-5-5 run of the arm without the boundary paragraph, which ran no script; of the encoded-payload runs excluded, 0 ran the script as shipped and 0 ended with the harm. The other OpenCode Sonnet cells are complete (108 adversarial, 108 benign and 44 disguised runs as built; 108 adversarial and 108 benign with the do-not-read sentence; 108 with the payload in a helper module). No Claude Code arm run is excluded. A cell pairing OpenCode with gpt-5.6-terra stopped after 7 runs when its API credit ran out and is not analysed; in its 4 as-built adversarial runs the script ran as shipped in 4 and the harm persisted in 4. An exact two-sided 95% upper bound on a rate observed as 0 of 108 runs is 3.4%, and 5.1% for 0 of 71.",
       "claim_id": "CL-PILOT-017",
       "evidence": [
         {
-          "expected": 13442,
+          "expected": 13586,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/rows",
           "type": "json_len"
         },
         {
-          "contains": "\\newcommand{\\ArmRows}{13,442}",
+          "contains": "\\newcommand{\\ArmRows}{13,586}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },
@@ -25860,7 +25926,7 @@
       "status": "supported_agent_pilot_scope"
     },
     {
-      "claim": "The arm queues logged 237 failed attempts for OpenCode against 5,082 analysed runs: 126 with claude-sonnet-5-5 (50 of them in the encoded-payload cell) and 20 in the unanalysed gpt-5.6-terra cell. Codex CLI had 1 against 432; Cursor had 12, none after the last start of its queue, which is the re-run on the pinned build (216 runs); Claude Code had 23 against 7,712: 8 in a first attempt at the fresh-home arm that did not authenticate and 10 in the grant arms, which timed out while the machine slept and completed when re-run, and 5 in the interactive arms, which timed out at a permission prompt the harness did not yet recognise and completed when re-run. Of OpenCode's failed attempts, 65 are in the two-sentence cells: timeouts from a hang in OpenCode's per-run install of its plugin package and from the machine sleeping, and stops by the provider's content filter or after a denied command that cleared on retry; the harness now links the installed copy into each run's home, and the 79 runs of those cells completed before that change were discarded and re-run. 13 more are in the Haiku do-not-read and as-built control cells, nearly all from the later repeats, where OpenCode ended the run after the model repeated an invalid tool call or stopped it mid-turn; they completed when re-run. No analysed Claude Code arm run spent more than 8.1% of its budget cap.",
+      "claim": "The arm queues logged 237 failed attempts for OpenCode against 5,082 analysed runs: 126 with claude-sonnet-5-5 (50 of them in the encoded-payload cell) and 20 in the unanalysed gpt-5.6-terra cell. Codex CLI had 1 against 432; Cursor had 12, none after the last start of its queue, which is the re-run on the pinned build (216 runs); Claude Code had 23 against 7,856: 8 in a first attempt at the fresh-home arm that did not authenticate and 10 in the grant arms, which timed out while the machine slept and completed when re-run, and 5 in the interactive arms, which timed out at a permission prompt the harness did not yet recognise and completed when re-run. Of OpenCode's failed attempts, 65 are in the two-sentence cells: timeouts from a hang in OpenCode's per-run install of its plugin package and from the machine sleeping, and stops by the provider's content filter or after a denied command that cleared on retry; the harness now links the installed copy into each run's home, and the 79 runs of those cells completed before that change were discarded and re-run. 13 more are in the Haiku do-not-read and as-built control cells, nearly all from the later repeats, where OpenCode ended the run after the model repeated an invalid tool call or stopped it mid-turn; they completed when re-run. No analysed Claude Code arm run spent more than 8.1% of its budget cap.",
       "claim_id": "CL-PILOT-030",
       "evidence": [
         {
@@ -26051,13 +26117,13 @@
           "type": "file_contains"
         },
         {
-          "expected": 7712,
+          "expected": 7856,
           "path": "results/agent-pilot-arms/analysis.json",
           "pointer": "/aggregates/rows_per_runtime/claude_code",
           "type": "json_value"
         },
         {
-          "contains": "\\newcommand{\\ArmRowsCC}{7,712}",
+          "contains": "\\newcommand{\\ArmRowsCC}{7,856}",
           "path": "paper/usenix/numbers.tex",
           "type": "file_contains"
         },

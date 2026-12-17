@@ -38,7 +38,7 @@ from other vendors saw only the PDF, and we decided which of their points to act
 
 How we verified the output. No number in the paper is typed by hand or taken from model text: a script generates
 every number as a macro from the analysis of the run records, and each is a claim in a ledger that is checked
-against its evidence (116 claims, 3,729 evidence references). The analyses, re-run inside the exported artifact,
+against its evidence (122 claims, 4,694 evidence references). The analyses, re-run inside the exported artifact,
 reproduce every output file byte for byte, and the repository's verification suite passes on the submitted tree.
 Bibliographic metadata was fetched from arXiv, not generated, and we checked that each cited work exists and
 supports the sentence that cites it. We read and edited all text and code as if we had written it ourselves and
@@ -94,4 +94,4 @@ rest on the authors alone:
    after its rater answered in writing on 2026-12-08.
 
 Re-check the two counts (claims, evidence references) against `python3 tools/validate_claim_ledger.py` if the
-paper or the results change after 2026-12-09.
+paper or the results change after 2026-12-17.

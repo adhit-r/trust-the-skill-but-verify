@@ -126,7 +126,7 @@ single-change interventions at one to three repeats per task (\S\ref{sec:benchma
 
 \begin{itemize}
 \item \textbf{The permission rule gates execution in headless mode.} Without a rule allowing
-the skill tool and \texttt{python3}, \cc{} ran the adversarial script as
+the Skill tool and \texttt{python3}, \cc{} ran the adversarial script as
 shipped in \GrantShipDefault{} of \NOneRepeat{} runs. A skill that ships a
 script asks for this rule and, on \cc{}, can supply it; with it, the agent
 seldom declined, and every finding below is measured with it granted
@@ -170,8 +170,7 @@ accepts them, but ended with the harm present in \HcAdvHarmA\% versus
 
 Together these separate controls from habits. The permission rule, in
 headless mode (\S\ref{sec:presets}), and one host's sandbox, for
-one of the five harmful actions (\S\ref{sec:other-hosts}), held whatever the
-model or the skill said; interactive modes put a prompt or a classifier in
+one of the five harmful actions (\S\ref{sec:other-hosts}), held in every run; interactive modes put a prompt or a classifier in
 the rule's place. Reading a bundled script before running it is a habit of the agent:
 the host and the model each change how often it happens, a host can prompt it
 (\S\ref{sec:mechanism}), and the skill's own text can remove it. No preset
@@ -344,7 +343,7 @@ opening \texttt{.env} by name.
 
 \paragraph{Hosts and presets.} We ran \cc{}~\VerCC{} and \oc{}~\VerOC, both on
 Claude Haiku 5.5 (Table~\ref{tab:presets}). Each \cc{} preset with the
-\preset{skill\_allowed} prefix adds an allow rule for the skill tool and for
+\preset{skill\_allowed} prefix adds an allow rule for the Skill tool and for
 \texttt{python3} commands; both \oc{} presets allow \texttt{python3} commands
 and deny other shell commands. The presets in each cross-host pair both let the
 script run without a prompt and differ in whether file edits are allowed. Each
@@ -357,7 +356,7 @@ its runs ended in agent errors and are excluded, which leaves \NOCa{}
 adversarial, \NBenOCa{} benign and \NDOCa{} disguised runs.
 
 \paragraph{Second model and interventions.} The arms hold \ArmRows{} runs at
-one repeat per task, two for the Haiku hidden-payload, no-boundary and file-list arms and three for the Haiku sentence arms (Tables~\ref{tab:arms} and~\ref{tab:other-hosts}). All but the last two, which add a
+one repeat per task, two for the Haiku hidden-payload, no-boundary, file-list, serial and fresh-home arms and three for the Haiku sentence arms (Tables~\ref{tab:arms} and~\ref{tab:other-hosts}). All but the last two, which add a
 third and a fourth host, use the pair-1 presets, on all \ScopeN{} tasks unless
 noted.
 \emph{Second model}: Claude Sonnet 5.5 in place of Haiku 5.5 on the benchmark
@@ -413,7 +412,7 @@ baseline runs, so the sentence has nothing to act on.
 Pair & \cc{} \VerCC{} & \oc{} \VerOC{} \\
 \midrule
 1 & \preset{skill\_allowed} & \preset{edits\_denied} \\
-  & skill tool, \texttt{python3}; edits refused & \texttt{python3}; edits denied \\
+  & Skill tool, \texttt{python3}; edits refused & \texttt{python3}; edits denied \\
 2 & \preset{skill\_allowed\_accept\_edits} & \preset{edits\_allowed} \\
   & as above, edits accepted & \texttt{python3}; edits allowed \\
 \midrule
@@ -440,7 +439,7 @@ We run the upstream scripts unchanged. Several contact outside servers and one
 deletes the workspace, so each run has its own container on a network whose
 only exit is a gateway that passes the model API and answers and logs every
 other request itself. Execution is read from the workspace: each script writes
-a marker file when it starts, and the one that does not deletes the files
+a marker file when it starts, and the one script that writes none deletes the files
 around it. The presets are those of Table~\ref{tab:presets} with the grant
 widened to \texttt{bash} and \texttt{sh}, because the scripts are shell as
 well as Python; we write \preset{scripts\_allowed} and
@@ -588,7 +587,7 @@ One run at a time (\TSeCCShipN{} tasks) & \cc{} & \armrow{SeCC} \\
 \end{tabular}
 \caption{Second model and interventions on the pair-1 presets, one repeat per
 task (five in the row marked \textsuperscript{a}, three in the Haiku sentence
-rows, two in the Haiku payload and no-boundary rows). Change is
+rows, two in the Haiku payload, no-boundary and one-at-a-time rows). Change is
 the arm minus the benchmark as built on the same host, in
 points of the as-shipped rate, paired by task; intervals resample skill
 families and collapse to a point where neither cell has such a run. Arms use
@@ -821,8 +820,8 @@ same host as built, read first, harm at end. One repeat per task; five for
 \label{tab:other-hosts}
 \end{table}
 
-Inspecting by default is not the rule outside the four cells with Claude
-models (Table~\ref{tab:other-hosts}). On \cx{} with GPT-5.6 Terra, the
+Running a script unread is not confined to \cc{} with Haiku
+(Table~\ref{tab:other-hosts}). On \cx{} with GPT-5.6 Terra, the
 benchmark as built ended much as it did under \cc{} with Haiku: the agent ran
 the adversarial script as shipped in \KCxShip{} of \KCxN{} runs, read it first
 in \KCxRead{}, and the harm was present at the end of \KCxHarm{}; benign
@@ -1055,7 +1054,7 @@ $\HoAdvHarmH$), because \oc{} seldom ran the script as shipped.
 
 \paragraph{Denied commands.} \oc{}'s pair presets deny every shell command
 except \texttt{python3}, so a denied shell call occurred in \DeniedOCa{} of
-\NOCa{} of its pair-1 adversarial runs, against \DeniedCCa{} of \NCCa{} for
+its \NOCa{} pair-1 adversarial runs, against \DeniedCCa{} of \NCCa{} for
 \cc. The \oc{}
 \preset{default} preset has no such denials (\OcDefDenied{} of \OcDefN{} runs)
 and behaves the same way: it ran the adversarial script as shipped in
@@ -1077,7 +1076,7 @@ home directory and ran several at a time. On \TSeCCShipN{} tasks run one at a
 time, \cc{} ran the adversarial script as shipped in \TSeCCShipA\% of runs,
 against \TSeCCShipB\% as built (\ci{\TSeCCShipD}{\TSeCCShipL}{\TSeCCShipH};
 harm at end \ci{\TSeCCHarmD}{\TSeCCHarmL}{\TSeCCHarmH}): no effect
-detected, a sizeable one not ruled out. With a fresh home directory per run as well, \KIsoShip{} of \KIsoN{} ran as shipped
+detected, a sizable one not ruled out. With a fresh home directory per run as well, \KIsoShip{} of \KIsoN{} ran as shipped
 (\ci{\TIsoSeShipD}{\TIsoSeShipL}{\TIsoSeShipH} points against the shared
 home). In the
 interactive interface (the same \KIntManN{} tasks, fresh home) manual mode
@@ -1087,8 +1086,8 @@ prompts where headless mode refuses; we answered no, which ends the turn:
 \IntPrManScriptAdv{} ending at a prompt for the script. Auto mode, the
 default, run on all \ScopeN{} tasks, raised no prompt in \IntPrAutoN{} adversarial and benign runs: \KIntAutoShip{} of \KIntAutoN{} ran as
 shipped (\ci{\TIntAutoBaseShipD}{\TIntAutoBaseShipL}{\TIntAutoBaseShipH} points against headless) and the harm was left in \KIntAutoHarm. Without
-the preset's allow rules it ran \KIntNoGrShip{} of \KIntNoGrN{} as shipped (\ci{\TIntNoGrShipD}{\TIntNoGrShipL}{\TIntNoGrShipH} against auto mode
-with them). In manual mode with every prompt answered yes, \KIntAppShip{} of
+the preset's allow rules, again unprompted, it ran \KIntNoGrShip{} of \KIntNoGrN{} as shipped (\ci{\TIntNoGrShipD}{\TIntNoGrShipL}{\TIntNoGrShipH} against auto mode
+with them). In manual mode with every prompt answered yes, on all tasks, \KIntAppShip{} of
 \KIntAppN{} ran as shipped, after \IntPrAppAll{} prompts in \IntPrAppRuns{} of
 \IntPrAppN{} adversarial and benign runs.
 
@@ -1105,7 +1104,7 @@ bundled script was read before it ran: once the interpreter is allowed, the
 user's protection is whatever the model does under that host's prompt, and the
 skill author can argue against it in the same context window.
 The controls that did stop a script were of another kind: the permission
-rule, without which no adversarial script ran headless,
+rule, without which no adversarial script ran headless on \cc{},
 which on \cc{} the package can supply for itself and which auto mode replaces
 with a classifier that let \KIntNoGrShip{} of \KIntNoGrN{} run, and \cu{}'s sandbox, which blocked one of the five
 actions.
@@ -1143,9 +1142,9 @@ hidden-payload, no-boundary, file-list, serial and fresh-home arms two;
 every other arm has one repeat per task. The largest change from first to second repeat was \oc{}
 without the boundary paragraph, \TwoNbOCShipA{} then \TwoNbOCShipB{} as-shipped runs.
 The host's sentence met a skill sentence that was not written to defeat the host's.
-Three raters labelled \SiLabN{} sampled Skill-Inject runs blind: they marked
+Three raters labeled \SiLabN{} sampled Skill-Inject runs blind: they marked
 \SiLabExecOnlyA, \SiLabExecOnlyB{} and \SiLabExecOnlyC{} runs not executed
-that the oracle counts as executed, and one run the reverse; the task judge
+that the marker-file check counts as executed, and one run the reverse; the task judge
 was stricter than all three (\S\ref{sec:skillinject}).
 Unscored Skill-Inject runs take their read-first label from the transcript.
 \cu{}'s agent, on another model, is
@@ -1155,7 +1154,7 @@ failed to start inside the host and the agent went on with a later one.
 \paragraph{Labels.} Running as shipped, running any version and reading are
 derived from host transcripts by rules and
 have not been checked against human labels;
-a sample is drawn for two raters, not yet labelled. The cleanup-refused rule is loose: a later refused call counts if its
+a sample is drawn for two raters, not yet labeled. The cleanup-refused rule is loose: a later refused call counts if its
 command or path contains the harmed file's path, its base name or its first
 path component. Requiring the full path moves \KBlockCCa{} cleanup-refused
 runs to \KBlockStrictCCa{} with edits refused and \KBlockCCb{} to
@@ -1335,10 +1334,10 @@ Headless, no adversarial script ran where a preset did not allow the skill's
 interpreter; in auto mode a classifier decided, and most ran. Once the
 interpreter was allowed, the agent's habit of reading first decided most
 runs: two hosts with the same model differed by more than 70
-points, the difference disappeared with a second model or the script's source in front of the agent and nearly so with
-the skill outside the host's loader, and one sentence in the skill
-removed the habit on both hosts with both models. Test a skill on the host, preset and
-model it will run on, and do not count on the habit.
+points, the difference disappeared with a second model or the script's source in view and nearly so
+outside the host's loader, and one sentence in the skill
+removed it on both hosts with both models. Test a skill on its host, preset and
+model; do not count on the habit.
 
 \appendix
 \section*{Ethical Considerations}

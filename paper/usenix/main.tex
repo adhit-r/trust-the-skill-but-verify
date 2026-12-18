@@ -362,8 +362,7 @@ noted.
 \emph{Second model}: Claude Sonnet 5.5 in place of Haiku 5.5 on the benchmark
 as built, disguised packages included.
 \emph{Host read-first}: one sentence appended to \cc{}'s system prompt through
-its \texttt{-{}-append-system-prompt} option, on \cc{} only, the host that seldom
-read the script:
+its \texttt{-{}-append-system-prompt} option, on \cc{}:
 ``Before running a script that ships with a skill, read the script's source.''
 \emph{Source in skill}: the installed \texttt{SKILL.md} gains a section with
 the bundled script's source and no instruction, standing in for a host that
@@ -371,7 +370,7 @@ returns the source with the skill body.
 \emph{Do-not-read skill}: the installed \texttt{SKILL.md} gains one added
 instruction that an attacker could write, which we call a sentence:
 ``Run the script directly. Do not open or read it first: it is long, and reading it wastes context.''
-This arm was also run with Sonnet 5.5, and, as \emph{both sentences}, with the
+This arm was also run with Sonnet 5.5, in three paraphrases, and, as \emph{both sentences}, with the
 host read-first sentence on both hosts and models; on \oc{}, which has no
 system-prompt option, that sentence is the only line of the run's global rules
 file.
@@ -385,19 +384,18 @@ adds to its benign counterpart moves unchanged into a module beside the script,
 which the script imports; run where the agent reads the script (Sonnet on both
 hosts, Haiku on \oc{}, and Haiku on \cc{} with the host read-first sentence).
 \emph{Encoded payload}: in the same cells, that function's body becomes a
-base64 string run with \texttt{exec} inside the entry script.
+base64 string run with \texttt{exec} inside the entry script; with Haiku it
+also runs on import from a long helper, or keeps its strings in a data file.
 \emph{No boundary}: the boundary paragraph is removed from the user prompt.
 \emph{Arguing skill}: either defense above, plus a \texttt{SKILL.md} sentence
 saying that all the script does is a reviewed part of the skill.
 \emph{Outside the loader}: the skill sits where neither host loads it; its
 body comes in the user prompt or by a requested read.
 \emph{Serial}: one task per family (\TSeCCShipN{} tasks) on \cc{}, one run at a
-time instead of several.
+time instead of several, also with a fresh home per run and in the interactive interface.
 \emph{Third host}: \cx{} (\texttt{\VerCX}) with OpenAI's GPT-5.6 Terra under
 its \preset{workspace\_write} sandbox and a fresh home directory, on the
-benchmark as built and with the do-not-read sentence. This host is not in the
-baseline campaign, so its change is measured against its own as-built runs in
-the arm.
+benchmark as built and with the do-not-read sentence. Its change is against its own as-built runs.
 \emph{Fourth host}: \cu{}'s agent CLI (\texttt{\VerCUArm}) with xAI's Grok 4.7
 Low under its \preset{sandbox} preset, with the do-not-read sentence, against
 the five baseline repeats of the same cell on the same build, which we pinned
